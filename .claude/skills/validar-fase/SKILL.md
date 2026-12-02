@@ -23,7 +23,12 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
   `--output-format stream-json`, ou a sessão em `~/.claude/projects/`) o trecho que o critério
   pede. Rode as rodadas que o item diz, e não mais: cada uma é uma sessão inteira, no limite de uso
   do usuário, que ele aprovou junto com a spec. Item de comportamento do agente com uma rodada só:
-  aponte isso ao usuário antes de rodar.
+  aponte isso ao usuário antes de rodar. Abrir o Claude num projeto, ver o que carregou (o plugin,
+  as skills, os agentes, o que o gancho entregou), perguntar a ele e rodar uma skill de ponta a
+  ponta são do `-p`, mesmo quando a spec os pôs "pelo usuário": não os passe a ele. Nesse caso,
+  rode uma rodada (duas, se o item pede comportamento do agente) e escreva a troca no item: quem
+  executou e quantas rodadas. A exceção é o critério que depende do que só o modo interativo faz,
+  como a confiança na pasta, que libera o plugin de projeto: esse vai pela aba, abaixo.
   - No `-p` não há a ferramenta de pergunta: a pergunta da skill sai em texto, e se responde com
     `claude -p --resume <id da sessão> "<resposta>"`.
   - As permissões que o teste precisa vão na linha (`--allowedTools` ou `--permission-mode`).
@@ -59,9 +64,25 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
     `New-Item -ItemType Directory -Force "$HOME\.golem" | Out-Null; $s = Read-Host "Cole o token" -AsSecureString; Set-Content -NoNewline -Encoding Ascii "$HOME\.golem\token-claude" ([Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)))`.
     No Git Bash: `mkdir -p ~/.golem && read -rsp 'Cole o token: ' t && echo && printf '%s' "$t" > ~/.golem/token-claude`.
   - Uma rodada não prova comportamento do agente: o critério de comportamento pede duas.
-  - Sem o CLI do Claude Code (no Codex, por exemplo), o item vai ao usuário, como os de baixo.
-- **Verificações manuais pelo usuário:** liste os passos para o usuário executar e espere a
-  confirmação dele. Você não marca item manual como pronto sozinho.
+  - Sem o CLI do Claude Code (no Codex, por exemplo), o item vai ao usuário, como as verificações
+    manuais pelo usuário.
+- **O modo interativo** (o que o `-p` não mostra, como o diálogo de confiança na pasta): no app
+  desktop do Claude, abra o Claude numa aba do terminal do app, pela ferramenta que roda um comando
+  na aba, e leia a tela pela que lê o terminal. A tela é a prova: cole o trecho. Visto em
+  2026-12-02, Claude Code 2.1.334:
+  - O comando da aba não lê variável. Escreva, num script `.ps1` fora do repositório, a leitura do
+    token de `~/.golem/token-claude` para `$env:CLAUDE_CODE_OAUTH_TOKEN` (a leitura, nunca o
+    valor: `(Get-Content -Raw "$HOME\.golem\token-claude").Trim()`), o `$env:CLAUDE_CONFIG_DIR`
+    e a chamada do `claude.exe`, e rode-o
+    (`powershell -NoProfile -ExecutionPolicy Bypass -File <script>`).
+  - Numa configuração isolada nova, a primeira tela é a escolha do tema, antes de tudo.
+  - A aba não manda tecla a um programa aberto: só a tecla vai ao usuário. Diga qual, em que aba
+    e o que ele vai ver; depois, leia a tela você. Feche a aba quando terminar.
+  - Fora do app desktop, sem a aba, o item inteiro vai ao usuário.
+- **Verificações manuais pelo usuário:** só o que precisa dos olhos ou das mãos dele (o jogo no
+  Studio, a tecla no modo interativo). Antes de passar um item a ele, confira se o `-p` ou a aba
+  do terminal o fazem. Liste os passos e espere a confirmação dele. Você não marca item manual
+  como pronto sozinho.
 - **Casos de borda:** exercite-os de fato; se não houver como, diga que não foram cobertos.
 - **Requisitos da constituição:** confira dependências contra `specs/tech-stack.md` e as convenções
   contra os arquivos de referência.
