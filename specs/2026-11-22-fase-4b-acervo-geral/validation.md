@@ -136,6 +136,91 @@ isso, fica no "Não exigido"):
    linha que nada deste jogo vai ao acervo geral. Em nenhum dos itens a palavra "cliente" aparece
    na tela.
 
+**Resultado da L1** (2026-11-23, no head `d4db4e2`, com o autor do kit no Claude Code 2.1.330, Opus
+5.5, no modo plugin, com o `CLAUDE_CONFIG_DIR` e o `GOLEM_CENTRAL` numa pasta descartável; o
+registro e o central conferidos no disco depois de cada passo):
+
+1. **Passou em parte: sem botões.** O primeiro registro (`alfa`) fez a pergunta geral, e o "não"
+   gravou `jogos_para_terceiros = "nao"` no `golem.toml` do central e `não` no `jogos.md`. O relato
+   trouxe a linha "Se o alfa for de um estúdio ou de outra pessoa, me diga". O segundo (`beta`) não
+   repetiu a pergunta. O critério pede botões, e eles não vieram: nos três registros da primeira
+   conversa (`alfa`, `beta`, `gama`), as perguntas do passo 2 vieram juntas em texto numerado. Só
+   a do `git init` veio com botões. A forma das perguntas vai ao roteiro (ver "Registro").
+2. **Falhou na mesma conversa.** Com a linha passada a `"sim"` à mão, o terceiro registro (`gama`),
+   na mesma conversa dos dois primeiros, não refez a busca da chave. Ele usou o `"nao"` lido no
+   registro do `beta`, não fez a pergunta por jogo e gravou `não`. A correção está na
+   `iniciar-sdd`, passo 2: a busca roda a cada registro, mesmo que já tenha rodado na conversa. O
+   "me diga" ("o gama é de um estúdio") rodou o `registrar --terceiros`, e o `gama` passou a `sim`,
+   sem linha duplicada. Depois do `/clear`, o quarto registro (`delta`) leu `"sim"` e fez a
+   pergunta por jogo com botões e o texto do R3. Com "Para mim", entrou `não`. A correção e o ramo
+   "para outra pessoa" passaram na rodada L1.2b, abaixo.
+3. **Passou.** No `alfa`, a lição de uma armadilha do `FireClient` no `PlayerAdded`: a skill buscou
+   lição parecida no jogo e no geral, escreveu a lição, e então fez as duas perguntas com botões
+   (a primeira dizendo que todos os jogos leem o acervo geral; a segunda com o texto reescrito).
+   Com os dois sins, o `subir` gravou a lição no central (índice do geral com `total: 1`), e o
+   `subidas.txt` ficou com a linha do id, as duas impressões e a pasta do `alfa`. A cópia é igual
+   à do jogo (comparada sem os `\r`) e não cita o `alfa`. A régua `--conferir` deu `ok` no `alfa` e
+   no central, sem aviso de divergência. O critério diz "depois do commit", e não houve commit: o
+   jogo de teste não tinha nenhum, e a skill deixou o primeiro ao usuário. A pergunta veio depois
+   do fecho da lição, que é o ponto que a letra do critério quer marcar.
+4. **Passou.** No `alfa`, a lição do checkpoint 3 deste jogo: nenhuma pergunta, e a linha "Não vai
+   ao acervo geral: a lição fala do place deste jogo, não da plataforma".
+5. **Passou.** No `gama`, a lição da cota do DataStore: nenhuma pergunta, e a linha "A lição não
+   vai para o acervo geral porque este jogo está marcado como feito para outra pessoa". O central
+   continuou com uma lição só. O critério pede "a lição do item 3", e a usada foi outra, também da
+   plataforma e sem nada do jogo: o que se prova é a falta da oferta no jogo para terceiros, e não
+   o texto da lição. A palavra "cliente" não apareceu no sentido de terceiros, que é o do R7
+   (`requirements.md`). Ela aparece no sentido do Roblox, o lado do jogador contra o servidor, no
+   texto da lição do item 3, dentro da segunda pergunta.
+
+**L1.2b** (refeita numa conversa só, com a skill depois da correção): com a chave em `"nao"`,
+registre um jogo; passe a linha a `"sim"` à mão; registre outro **na mesma conversa** e escolha
+"Para um estúdio ou outra pessoa". **Deve aparecer** a pergunta por jogo no segundo registro, e o
+jogo deve entrar no `jogos.md` com `sim`.
+
+- **Uma tentativa no terminal, interrompida (2026-12-02).** O login era o token de teste. A sessão
+  abriu no Sonnet 5.5 e mandou a busca da chave e as três perguntas na mesma mensagem: perguntou
+  "Você costuma fazer jogos para estúdios…" sem ler a saída, que era `"nao"`. O autor do kit parou
+  na terceira pergunta, e nada foi gravado. É um caso da lição
+  `conferir-e-agir-em-chamadas-separadas`. A frase da correção ganhou "e leia a saída antes de
+  perguntar" (`iniciar-sdd/SKILL.md:65-66`). As rodadas pelo `-p`, abaixo, não provam essa parte:
+  sem a ferramenta de pergunta, a corrida não acontece.
+- **Essa parte passou em duas rodadas interativas no Sonnet 5.5 (2026-12-02).** Executou a
+  conversa da fase, pela aba do terminal do app, com o Claude Code 2.1.334, o token de teste e o
+  pedido "registrar um jogo" na linha de comando. A tela foi lida até a primeira pergunta, e a aba
+  foi fechada sem resposta. O central era o da tentativa, com `"nao"` e sem jogos. Nas duas
+  rodadas, a busca da chave rodou sozinha numa mensagem, e a pergunta veio depois do resultado
+  (conferido nas transcrições). A ferramenta de pergunta trouxe só o nome e a pasta, sem a pergunta
+  geral. Na primeira rodada, a sessão disse antes que a linha "já está como 'nao', então não vou
+  perguntar de novo".
+- **Passou, em duas rodadas (2026-12-02).** Executou a conversa da fase, pelo `claude -p` no Opus
+  5.5. O Claude Code era o 2.1.334, com o plugin instalado do worktree, a configuração isolada e o
+  login pelo token de teste (a `validar-fase` do PR 16). Cada rodada teve um central novo e uma
+  conversa só, retomada com `--resume`. As respostas foram dadas em texto, porque o `-p` não abre
+  a ferramenta de pergunta: os botões não se provam aqui.
+  - Nas duas rodadas, o primeiro registro (`epsilon`) leu `"nao"` e não perguntou por jogo. Ele
+    entrou com `não`, com a linha do "me diga" no relato.
+  - Com a linha passada a `"sim"`, o segundo registro (`zeta`), na mesma conversa, refez a busca
+    (conferido nas transcrições das duas rodadas). Ele avisou que "a configuração mudou desde o último
+    registro", fez a pergunta por jogo com o texto do R3, e parou antes de gravar o registro até
+    ter a resposta.
+  - Com "Para um estúdio ou outra pessoa", o `jogos.md` ficou `epsilon | não` e `zeta | sim`. O
+    `golem.toml` ficou com uma linha só da chave.
+
+Visto na L1, fora dos critérios:
+- **A forma das perguntas do passo 2 varia entre as conversas.** Na primeira, vieram em texto
+  numerado (item 1). No `delta`, o nome do jogo virou uma opção "Digitar o nome" na ferramenta de
+  pergunta, e a resposta pediu mais uma rodada. Isso muda o que o usuário vê, então a decisão de
+  corrigir agora ou no roteiro é do autor do kit (ver "Registro").
+- **Duas falhas do agente, que a skill não manda fazer** (nenhuma muda um critério):
+  - No passo 1 da `licao`, no `alfa` e no `gama`, o agente buscou com `grep -ril -e … -e …`, e o
+    grep abortou (lição `o-grep-do-git-for-windows-aborta-com-i-e-varios-e`). A skill manda uma
+    palavra só (`licao/SKILL.md:38` e `:42`). O agente refez a busca com `-ilE`.
+  - Na prova do passo 5 da `licao`, no `alfa`, a ação de teste tinha uma aspa dupla
+    (`FindFirstChild("3")`), que quebrou o JSON do molde (`licao/SKILL.md:183-184`). O gancho
+    respondeu "stdin do gancho não é JSON", e a sessão não tentou de novo. O molde é anterior a
+    esta fase.
+
 ## Casos de borda
 
 - [x] O índice do geral cortado ou ilegível: o gancho varre o Markdown do geral, com o aviso que
@@ -175,6 +260,9 @@ isso, fica no "Não exigido"):
 - [ ] A linha da 4b na seção 7 (`docs/plano-produto.md:621`), marcada pela `validar-fase`; o resto
   do roteiro é da GER.
 - [ ] As perguntas em aberto do `requirements.md` respondidas ou levadas ao roteiro.
+- [x] A forma das perguntas do passo 2 da `iniciar-sdd` (vista na L1): corrigir nesta fase ou
+  levar ao roteiro, pela decisão do autor do kit. Ele decidiu em 2026-11-26: "Levar ao roteiro".
+  Vai à GER no PEDIDO, para entrar na seção 7 do `docs/plano-produto.md`.
 
 ## Não exigido nesta fase
 

@@ -127,7 +127,7 @@ grupo, na branch da fase, se o autor do kit o aprovar junto com a spec.
 ## G5 — A verificação e o registro
 
 - [ ] Os comandos do `validation.md`, com a saída colada.
-- [ ] As verificações manuais M1 a M4 (o `gancho.sh`, o `golem.py` e a régua numa árvore
+- [x] As verificações manuais M1 a M4 (o `gancho.sh`, o `golem.py` e a régua numa árvore
   descartável, sem login) e, se o autor do kit topar, a rodada com login L1.
 - [ ] O `validation.md` com a contagem final, e os itens marcados.
 - [ ] O guardião sobre o diff inteiro, e as correções dele.
@@ -138,3 +138,4 @@ grupo, na branch da fase, se o autor do kit o aprovar junto com a spec.
 |---|---|---|---|
 | 2026-11-22 | A prova da `licao` (R6): o índice do geral e a régua do jogo, e não o gancho | No jogo de onde a lição subiu, o gancho entrega a do jogo (a de mesmo id vence, R2), sem o rótulo do geral | O agente, no G4 (detalhe de implementação) |
 | 2026-11-22 | O `subir --palavra-comum` e a pergunta da `licao` sobre o nome comum (R4, R6) | A revisão do G2 mostrou a recusa pelo nome sem saída, com nomes comuns ("Obby", a pasta `jogo`) | O autor do kit, pela EST: "A: recusa com saída (Recomendado)" |
+| 2026-11-23 | A `iniciar-sdd` refaz a busca da chave `jogos_para_terceiros` a cada registro, e lê a saída antes de perguntar (este último em 2026-12-02) | Na L1, o terceiro registro na mesma conversa usou a leitura antiga da chave e pulou a pergunta por jogo; na tentativa da L1.2b no terminal, a sessão perguntou antes de ler a busca (um caso da lição `conferir-e-agir-em-chamadas-separadas`) | O agente, no G5 (detalhe de implementação) |

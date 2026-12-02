@@ -62,6 +62,9 @@ grep -E '^\s*jogos_para_terceiros\s*=' "${GOLEM_CENTRAL:-$HOME/Golem}/golem.toml
     || echo "sem a linha: pergunte uma vez"
 ```
 
+Rode a busca a cada registro, mesmo que ela já tenha rodado nesta conversa, e leia a saída antes de
+perguntar: a linha pode ter mudado à mão desde então, e os itens abaixo dependem dela.
+
 3. **Sem a linha** (o primeiro registro): **"Você costuma fazer jogos para estúdios ou outras
    pessoas?"** ("Não, só para mim (Recomendado)" e "Sim, às vezes"). Grave a resposta como a
    última linha do `golem.toml` do central: `jogos_para_terceiros = "nao"` ou `"sim"`. Ela não se
