@@ -8,7 +8,8 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 - `TMP` é uma pasta descartável no scratchpad da conversa. As verificações manuais rodam numa cópia
   do kit feita ali com `git archive HEAD`, com um central e dois jogos de teste ali dentro, e nunca
   mexem no worktree nem no `~/Golem` da máquina (o `GOLEM_CENTRAL` aponta para `$TMP/Golem`).
-- `BASE` é a base comum com a `main`: `git merge-base origin/main HEAD`.
+- `BASE` é a base comum com a `main`: `git merge-base origin/main HEAD`. Depois do merge da `main`
+  `5b54dfb` (o PR 16, só na `validar-fase`), em `e290ed6`, a `BASE` é `5b54dfb`.
 
 ## Verificações automatizadas
 
@@ -22,13 +23,17 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
   - G5, em `ba4d722`: `252 passed in 139.73s (0:02:19)`, sem falhas nem puladas.
   - Do guardião (dois jogos com o mesmo id): 1 novo (no `test_regua.py`) → `253 passed in
     142.35s (0:02:22)`.
+  - Depois do merge da `main` `5b54dfb` (nenhum teste novo nela): `253 passed in 99.44s` em
+    `e290ed6`, e `253 passed in 97.43s` em `ba7c841`, sem falhas nem puladas.
 - [x] `"$PYR" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`,
   sai 0, sem nenhuma linha `AVISO`. Em `ba4d722`: a única linha é `ok       .claude/indice/licoes.yaml`, `rc=0`.
 - [x] `git diff "$BASE"..HEAD --stat -- .claude/indice/ docs/licoes/*.md` → vazio, fora o
   `docs/licoes/README.md`: a fase não cria nem muda lição do kit. Saiu só `docs/licoes/README.md | 10 ++++++++++`.
-- [x] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000: `2604` e `2552`.
-- [x] `git diff "$BASE"..HEAD --name-only | grep -v -e '^specs/' -e '^docs/licoes/README\.md$' -e '^\.claude/' -e '^README\.md$' -e '^docs/guia-configuracao\.md$'`
-  → vazio: a fase não mexe fora do que a spec cita. Vazio.
+- [x] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000: `2604` e `2552`. Nesta
+  máquina, depois do merge da `main`: `2573` e `2521`.
+- [x] `git diff "$BASE"..HEAD --name-only | grep -v -e '^specs/' -e '^docs/licoes/README\.md$' -e '^\.claude/' -e '^README\.md$' -e '^docs/guia-configuracao\.md$' -e '^docs/plano-produto\.md$'`
+  → vazio: a fase não mexe fora do que a spec cita (o `docs/plano-produto.md` é a linha da 4b no
+  roteiro, do "Registro"). Vazio, de novo na base `5b54dfb`.
 
 ## Verificações manuais
 
@@ -256,10 +261,10 @@ Visto na L1, fora dos critérios:
 
 ## Registro
 
-- [ ] O `CHANGELOG.md` do kit, se a `validar-fase` o pedir.
-- [ ] A linha da 4b na seção 7 (`docs/plano-produto.md:621`), marcada pela `validar-fase`; o resto
+- [x] O `CHANGELOG.md` do kit, se a `validar-fase` o pedir: o kit não tem um na raiz, como na fase 4.
+- [x] A linha da 4b na seção 7 (`docs/plano-produto.md:621`), marcada pela `validar-fase`; o resto
   do roteiro é da GER.
-- [ ] As perguntas em aberto do `requirements.md` respondidas ou levadas ao roteiro.
+- [x] As perguntas em aberto do `requirements.md` respondidas ou levadas ao roteiro.
 - [x] A forma das perguntas do passo 2 da `iniciar-sdd` (vista na L1): corrigir nesta fase ou
   levar ao roteiro, pela decisão do autor do kit. Ele decidiu em 2026-11-26: "Levar ao roteiro".
   Vai à GER no PEDIDO, para entrar na seção 7 do `docs/plano-produto.md`.

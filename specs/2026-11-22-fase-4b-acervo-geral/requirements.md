@@ -379,7 +379,9 @@ suas recomendações, então." O que ele aceitou:
 
 ## Perguntas em aberto
 
-- **A rodada com login** (validation.md, L1), para ver a `iniciar-sdd` e a `licao` numa sessão de
-  verdade: pergunta-se na hora do G5, como na fase 3.
+- ~~**A rodada com login** (validation.md, L1), para ver a `iniciar-sdd` e a `licao` numa sessão de
+  verdade: pergunta-se na hora do G5, como na fase 3.~~ Feita no G5: ver o `validation.md`, L1 e
+  L1.2b. A forma das perguntas do registro, vista ali, vai ao roteiro pela decisão do autor do
+  kit (2026-11-26, "Levar ao roteiro").
 - ~~A conferir no G2: como a chave `jogos_para_terceiros` entra no `onde` e no guia (R3).~~
   Conferido no G2: ver o R3, "A leitura".

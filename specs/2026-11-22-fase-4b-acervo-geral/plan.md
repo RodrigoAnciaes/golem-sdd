@@ -126,11 +126,11 @@ grupo, na branch da fase, se o autor do kit o aprovar junto com a spec.
 
 ## G5 — A verificação e o registro
 
-- [ ] Os comandos do `validation.md`, com a saída colada.
+- [x] Os comandos do `validation.md`, com a saída colada.
 - [x] As verificações manuais M1 a M4 (o `gancho.sh`, o `golem.py` e a régua numa árvore
   descartável, sem login) e, se o autor do kit topar, a rodada com login L1.
-- [ ] O `validation.md` com a contagem final, e os itens marcados.
-- [ ] O guardião sobre o diff inteiro, e as correções dele.
+- [x] O `validation.md` com a contagem final, e os itens marcados.
+- [x] O guardião sobre o diff inteiro, e as correções dele.
 
 ## Alterações de escopo durante a fase
 
