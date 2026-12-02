@@ -29,6 +29,35 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
   - As permissões que o teste precisa vão na linha (`--allowedTools` ou `--permission-mode`).
   - O `-p` lê o `CLAUDE.md` global do usuário: não é uma máquina limpa. Registre isso no item
     quando o critério depende da configuração.
+  - **A configuração isolada** (`CLAUDE_CONFIG_DIR` numa pasta nova) nasce sem login. O login vem
+    do token de um ano que o usuário gera uma vez (`claude setup-token`) e guarda em
+    `~/.golem/token-claude`, fora de todo repositório. Passe-o só ao processo do teste (sem
+    `--bare`, que ignora o token):
+    `CLAUDE_CODE_OAUTH_TOKEN="$(tr -d '\r\n' < ~/.golem/token-claude)" CLAUDE_CONFIG_DIR=<pasta> claude -p …`.
+    Sem o `claude` no PATH, use o do app desktop, que fica em
+    `%LOCALAPPDATA%\Claude-Data\<id>\claude-code\<versão>\<hash>\` (a pasta muda a cada versão):
+    `cc=$(ls -t "$LOCALAPPDATA"/Claude-Data/*/claude-code/*/*/claude.exe | head -1)` e `"$cc" -p …`.
+    "Não está no PATH" não é "não está instalado" (lição
+    `sem-python-no-path-nao-e-maquina-sem-python`, item 4).
+    Nunca o imprima (nem `echo`, nem a lista do ambiente), e não cole do `stream-json` trecho com
+    a lista do ambiente da sessão filha. O `authMethod` igual a `oauth_token` no `claude auth
+    status`, rodado do mesmo jeito, prova só que o token chegou ao processo e que nenhuma chave de
+    API passou à frente: ele dá `oauth_token` até com um token errado. Um 401 "OAuth access token
+    is invalid" na rodada quer dizer token vencido ou errado: peça ao usuário que o gere de novo.
+    Nunca o ponha na variável de
+    ambiente do usuário: ali ele passa à frente do login das sessões dele, e o login por token não
+    abre o Remote Control nem traz os conectores do claude.ai (`code.claude.com/docs/en/iam`).
+  - Com o arquivo do token, a rodada com login não pede um sim à parte: as rodadas vieram aprovadas
+    com a spec. Sem o arquivo (`test -s ~/.golem/token-claude` falha), peça ao usuário que o crie
+    uma vez, ou passe o item a ele. Quem cria é ele, no terminal dele e fora da conversa: o
+    `claude setup-token` imprime o token na tela, e o token colado na conversa fica na transcrição.
+    Você não roda o `setup-token` e não recebe o token. Os comandos que ele roda no PowerShell
+    (o 5.1 do Windows ou o 7), achando o `claude` do app desktop (com o `claude` no PATH, basta
+    `claude setup-token`):
+    `$cc = Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\claude-code\*\*\claude.exe" | Sort-Object LastWriteTime | Select-Object -Last 1 -ExpandProperty FullName; & $cc setup-token`
+    e, depois,
+    `New-Item -ItemType Directory -Force "$HOME\.golem" | Out-Null; $s = Read-Host "Cole o token" -AsSecureString; Set-Content -NoNewline -Encoding Ascii "$HOME\.golem\token-claude" ([Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)))`.
+    No Git Bash: `mkdir -p ~/.golem && read -rsp 'Cole o token: ' t && echo && printf '%s' "$t" > ~/.golem/token-claude`.
   - Uma rodada não prova comportamento do agente: o critério de comportamento pede duas.
   - Sem o CLI do Claude Code (no Codex, por exemplo), o item vai ao usuário, como os de baixo.
 - **Verificações manuais pelo usuário:** liste os passos para o usuário executar e espere a
