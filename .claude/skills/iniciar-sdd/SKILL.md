@@ -226,7 +226,8 @@ Se o `--gerar` recusar porque nenhuma lição está no git, faltou o `git add`.
   com as cinco células, com a data no formato `AAAA-MM-DD`: a quarta é `sim` se o projeto é para
   terceiros, e a quinta é `sim` se ele é um jogo do Roblox. Sem o `projetos.md`, crie-o antes com o
   cabeçalho `| Projeto | Pasta | Registrado em | Para terceiros | Roblox |` e a linha
-  `|---|---|---|---|---|`.
+  `|---|---|---|---|---|`. Com o projeto já no registro, não acrescente outra linha: troque a
+  célula da linha que existe (a quinta, `sim`, no "sim" da pergunta 3 da conferência).
 Pule o índice e o `aplicar`, e diga ao usuário que pulou: o bloco do `AGENTS.md` fica com a receita
 `economico` do modelo até o `aplicar` rodar.
 

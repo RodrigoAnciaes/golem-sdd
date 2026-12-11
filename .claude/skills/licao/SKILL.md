@@ -223,11 +223,16 @@ python3 "${CLAUDE_SKILL_DIR}/../../golem.py" onde     # no Windows, python ou py
   registro**: pule o passo, sem dizer nada.
 - **`para terceiros: sim`** (um estúdio ou outra pessoa): pule o passo e diga em uma linha que nada
   deste projeto vai ao acervo geral, porque ele é feito para outra pessoa.
-- **`para terceiros: não`**: julgue pelo que a lição ensina. A armadilha da plataforma, da API ou
-  da ferramenta (o `DataStore` sem `pcall`, o Git Bash que troca o `/c`) **parece valer para
-  qualquer projeto**: siga. A que só existe por causa deste projeto (a chave do save dele, um NPC dele)
-  não parece: diga em uma linha que ela fica só aqui, e por quê. **Na dúvida, pergunte**: uma
-  pergunta a mais não atrapalha, desde que deixe óbvio o que se decide.
+- **`para terceiros: não`**: julgue pelo que a lição ensina. A armadilha da ferramenta ou da API
+  que todo projeto usa (o Git Bash que troca o `/c`) **parece valer para qualquer projeto**: siga.
+  A que só existe por causa deste projeto (a chave do save dele, um NPC dele) não parece: diga em
+  uma linha que ela fica só aqui, e por quê. **Na dúvida, pergunte**: uma pergunta a mais não
+  atrapalha, desde que deixe óbvio o que se decide.
+- **A armadilha de uma plataforma** (num jogo do Roblox, com `roblox: sim` no `onde`: o `DataStore`
+  sem `pcall`) vale para os projetos daquela plataforma, mas o acervo geral chega a **todos** os
+  projetos do usuário, também aos que não são dela. Não a dê por geral: pergunte, e diga isso no
+  texto da primeira pergunta ("o acervo geral chega também aos seus projetos que não são do
+  Roblox"), sem o "(Recomendado)" na cópia.
 
 **A primeira pergunta**, com botões (no Claude Code, a ferramenta de pergunta; onde não houver
 botões, em texto numerado). Ela diz o que é o acervo geral, porque quem a lê pode não saber:

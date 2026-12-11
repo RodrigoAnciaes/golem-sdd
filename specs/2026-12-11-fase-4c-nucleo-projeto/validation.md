@@ -143,7 +143,7 @@ que é da fase 5 (decisão 16).
   padrão, ou nada.
 - [x] Nenhum nome de cliente, de outro projeto ou de pessoa além do autor do kit, fora do crédito.
   Os exemplos usam nomes genéricos (`notas`, `obby`, `geral`).
-- [ ] Revisor e validador por grupo, no Opus (o G3 só com o revisor, pelo caminho rápido), e o
+- [x] Revisor e validador por grupo, no Opus (o G3 só com o revisor, pelo caminho rápido), e o
   guardião sobre o diff inteiro antes do PEDIDO.
 
 ## Registro
@@ -164,13 +164,13 @@ suíte e a régua rodaram de novo nele (ver o PR).
 - A suíte, a cada grupo e no head do G4 (`7a71097`): `262 passed in 95.74s (0:01:35)`, sem falhas
   nem puladas. A conta: 253 − 1 + 10 = 262 (as linhas por grupo, acima).
 - A régua: `  ok       .claude/indice/licoes.yaml`, saída 0, sem `AVISO`.
-- O vocabulário: 80 linhas (eram 489 em `b58e0bd`), todas nos cinco casos. Por arquivo:
+- O vocabulário: 82 linhas (eram 489 em `b58e0bd`), todas nos cinco casos. Por arquivo:
   - caso 1 (o Roblox): `revisor.md` (4) e `validador.md` (14), nas seções do place que começam por
     "Só num projeto do Roblox", e a `:16` e a `:99` do validador, que dizem "place do Roblox";
     `golem.py` (6), `licoes_relevantes.py` (4), `regua.py` (2); as skills `constituicao` (1),
     `iniciar-sdd` (12, a pergunta, o passo 5, os ids das lições do Studio sob o comentário das
-    quatro do Roblox, o fecho e a cópia), `licao` (4) e `validar-fase` (1); os testes do Studio MCP
-    em `test_gancho.py` (6), `test_golem.py:140` e `:687`, `test_regua.py:307`; o `README.md` (11),
+    quatro do Roblox, o fecho e a cópia), `licao` (5) e `validar-fase` (1); os testes do Studio MCP
+    em `test_gancho.py` (6), `test_golem.py:140` e `:687`, `test_regua.py:307`; o `README.md` (12),
     o `WORKFLOW.md` (2) e o `templates/fase/validation.md` (1);
   - caso 2: o `README.md:366` (o id) e a lição `o-claude-md-…` (3: o id e a nota da pasta);
   - caso 3: o gatilho "registrar um jogo" na descrição da `iniciar-sdd` (1);
@@ -221,8 +221,9 @@ três ramos testados numa pasta descartável); a cópia (passo 9) copia todas as
 **Constituição:** o `git diff b58e0bd..HEAD -- .claude/ | grep '^+import\|^+from'` sai vazio; o
 diff não acrescenta nome de pessoa fora do crédito. Revisor e validador por grupo, no Opus: G1 sem
 bloqueio e valida; G2 com bloqueio, corrigido, sem bloqueio e valida; G3 (caminho rápido) com
-bloqueio, corrigido, sem bloqueio; G4 sem bloqueio e valida. O guardião, sobre o diff inteiro, no
-PR.
+bloqueio, corrigido, sem bloqueio; G4 sem bloqueio e valida. O guardião, sobre o diff inteiro do PR: com bloqueio (a `licao`
+dava a armadilha do `DataStore` por geral), corrigido, e sem bloqueio depois da contagem
+atualizada.
 
 **Registro:** o kit não tem `CHANGELOG.md` na raiz. A linha da 4c no roteiro está marcada. As
 perguntas em aberto do `requirements.md` estão respondidas, com as palavras e a data.
