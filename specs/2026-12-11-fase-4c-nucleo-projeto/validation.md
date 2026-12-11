@@ -13,7 +13,7 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 
 ## Verificações automatizadas
 
-- [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem
+- [x] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem
   falhas nem puladas. **N** é 253 (a contagem em `b58e0bd`), mais os testes novos e menos os que
   saem, anotados aqui ao fim de cada grupo. Se a `main` andar, a contagem dela entra no lugar do 253.
   - G1: sai 1 (o registro de três colunas), entram 10 (o `--roblox`, os seis valores da coluna
@@ -21,9 +21,9 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
   - G2: nenhum teste novo (só conferências a mais nos que existem) → **262**.
   - G3: só documentação (as skills e uma lição) → **262**.
   - G4: nenhum teste novo (o `test_conciliar.py` e o `test_credito.py` só mudam o texto) → **262**.
-- [ ] `"$PYR" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai
+- [x] `"$PYR" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai
   0, sem nenhuma linha `AVISO`.
-- [ ] **O vocabulário do núcleo** (R5):
+- [x] **O vocabulário do núcleo** (R5):
 
   ```bash
   git grep -n -i -E '\bjogos?\b|\bplace\b|\bstudio\b' -- . ':!specs' ':!docs/plano-produto.md' \
@@ -49,17 +49,17 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
      fica, R5).
 
   O revisor do G4 lê a lista contra estes cinco casos.
-- [ ] **Os nomes internos** (R1), que o `\b` da busca acima não acha, porque o `_` conta como letra:
+- [x] **Os nomes internos** (R1), que o `\b` da busca acima não acha, porque o `_` conta como letra:
   `git grep -n -i -E '_jogos?|jogos?_' -- .claude`. Em `b58e0bd`, dá 80 linhas. **Esperado:** só as
   dos testes do caso 4 acima, e as do Studio MCP (caso 1), se houver.
-- [ ] `git grep -n -E 'jogos\.md|jogos_para_terceiros|"jogos"|jogos/' -- .claude ':!.claude/tests' ':!.claude/indice' README.md WORKFLOW.md docs/guia-configuracao.md docs/licoes/README.md`
+- [x] `git grep -n -E 'jogos\.md|jogos_para_terceiros|"jogos"|jogos/' -- .claude ':!.claude/tests' ':!.claude/indice' README.md WORKFLOW.md docs/guia-configuracao.md docs/licoes/README.md`
   → vazio: nada do núcleo fala mais do registro, da pasta ou da chave antigos. Nos testes, o
   critério acima (caso 4) cobre. O índice fica fora porque copia o `gatilho:` da `o-claude-md-…`,
   com a pasta da época (caso 2).
-- [ ] `git diff "$BASE"..HEAD --stat -- templates/roblox docs/licoes/o-studio-* docs/licoes/o-agente-cria-script-pelo-execute-luau-sem-caminho.md docs/licoes/proibir-pelo-efeito-deixa-a-brecha-do-que-nao-tem-o-efeito.md docs/licoes/o-git-bash-troca-o-barra-c-do-cmd-por-c.md`
+- [x] `git diff "$BASE"..HEAD --stat -- templates/roblox docs/licoes/o-studio-* docs/licoes/o-agente-cria-script-pelo-execute-luau-sem-caminho.md docs/licoes/proibir-pelo-efeito-deixa-a-brecha-do-que-nao-tem-o-efeito.md docs/licoes/o-git-bash-troca-o-barra-c-do-cmd-por-c.md`
   → vazio: o extra e as lições do Roblox não mudam.
-- [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000.
-- [ ] `git diff "$BASE"..HEAD --name-only -- .agents .codex` → vazio: as cópias do Codex não se
+- [x] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000.
+- [x] `git diff "$BASE"..HEAD --name-only -- .agents .codex` → vazio: as cópias do Codex não se
   versionam no kit.
 
 ## Verificações manuais
@@ -123,37 +123,109 @@ que é da fase 5 (decisão 16).
 
 ## Casos de borda
 
-- [ ] O `--roblox` e o `--terceiros` juntos: a linha leva `sim` nas duas colunas (teste do G1).
-- [ ] Um valor escrito à mão na coluna `Roblox`: `Sim` vale `sim`, e um valor que não é `sim`
+- [x] O `--roblox` e o `--terceiros` juntos: a linha leva `sim` nas duas colunas (teste do G1).
+- [x] Um valor escrito à mão na coluna `Roblox`: `Sim` vale `sim`, e um valor que não é `sim`
   (`talvez`, vazio) vale `não` (teste do G1).
-- [ ] O `registrar` de novo sem o `--roblox`: a marca fica (teste do G1 e M1.3).
-- [ ] A chave antiga `jogos_para_terceiros` no central: erro de chave desconhecida (teste do G1 e
+- [x] O `registrar` de novo sem o `--roblox`: a marca fica (teste do G1 e M1.3).
+- [x] A chave antiga `jogos_para_terceiros` no central: erro de chave desconhecida (teste do G1 e
   M2).
-- [ ] O projeto já registrado, com o pedido de "conferir o que falta": a marca da coluna `Roblox`
+- [x] O projeto já registrado, com o pedido de "conferir o que falta": a marca da coluna `Roblox`
   decide se o extra entra, e com a marca `não` a skill pergunta de novo pelo Roblox. A prova é a leitura do revisor do G3, porque a L1 não cobre esse caso.
-- [ ] O `AGENTS.md` que já existe, com o bloco "Comandos reais" preenchido: a skill não o troca sem
+- [x] O `AGENTS.md` que já existe, com o bloco "Comandos reais" preenchido: a skill não o troca sem
   mostrar a diferença e perguntar. A prova também é a leitura do revisor do G3.
-- [ ] O modo cópia (o passo 9 da `iniciar-sdd`, depois da renumeração do G3) copia todas as lições
+- [x] O modo cópia (o passo 9 da `iniciar-sdd`, depois da renumeração do G3) copia todas as lições
   do kit, como hoje: leitura do revisor do G3.
 
 ## Requisitos da constituição
 
-- [ ] Nenhuma dependência nova: só a biblioteca padrão no Python e `sh` POSIX no gancho.
+- [x] Nenhuma dependência nova: só a biblioteca padrão no Python e `sh` POSIX no gancho.
   `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só módulos da biblioteca
   padrão, ou nada.
-- [ ] Nenhum nome de cliente, de outro projeto ou de pessoa além do autor do kit, fora do crédito.
+- [x] Nenhum nome de cliente, de outro projeto ou de pessoa além do autor do kit, fora do crédito.
   Os exemplos usam nomes genéricos (`notas`, `obby`, `geral`).
 - [ ] Revisor e validador por grupo, no Opus (o G3 só com o revisor, pelo caminho rápido), e o
   guardião sobre o diff inteiro antes do PEDIDO.
 
 ## Registro
 
-- [ ] O `CHANGELOG.md` do kit, se a `validar-fase` o pedir. O kit não tem um na raiz, como nas
+- [x] O `CHANGELOG.md` do kit, se a `validar-fase` o pedir. O kit não tem um na raiz, como nas
   fases 4 e 4b.
-- [ ] A linha da 4c na seção 7 (`docs/plano-produto.md:627`), marcada pela `validar-fase`. O resto
+- [x] A linha da 4c na seção 7 (`docs/plano-produto.md:627`), marcada pela `validar-fase`. O resto
   do roteiro é da GER.
-- [ ] As perguntas em aberto do `requirements.md` respondidas, com as palavras do autor do kit e a
+- [x] As perguntas em aberto do `requirements.md` respondidas, com as palavras do autor do kit e a
   data.
+
+## Resultado (2026-12-11)
+
+Rodado pela conversa da fase, no worktree, com o Git Bash. O head da prova final é o do PEDIDO; a
+suíte e a régua rodaram de novo nele (ver o PR).
+
+**Automatizadas:**
+- A suíte, a cada grupo e no head do G4 (`7a71097`): `262 passed in 95.74s (0:01:35)`, sem falhas
+  nem puladas. A conta: 253 − 1 + 10 = 262 (as linhas por grupo, acima).
+- A régua: `  ok       .claude/indice/licoes.yaml`, saída 0, sem `AVISO`.
+- O vocabulário: 80 linhas (eram 489 em `b58e0bd`), todas nos cinco casos. Por arquivo:
+  - caso 1 (o Roblox): `revisor.md` (4) e `validador.md` (14), nas seções do place que começam por
+    "Só num projeto do Roblox", e a `:16` e a `:99` do validador, que dizem "place do Roblox";
+    `golem.py` (6), `licoes_relevantes.py` (4), `regua.py` (2); as skills `constituicao` (1),
+    `iniciar-sdd` (12, a pergunta, o passo 5, os ids das lições do Studio sob o comentário das
+    quatro do Roblox, o fecho e a cópia), `licao` (4) e `validar-fase` (1); os testes do Studio MCP
+    em `test_gancho.py` (6), `test_golem.py:140` e `:687`, `test_regua.py:307`; o `README.md` (11),
+    o `WORKFLOW.md` (2) e o `templates/fase/validation.md` (1);
+  - caso 2: o `README.md:366` (o id) e a lição `o-claude-md-…` (3: o id e a nota da pasta);
+  - caso 3: o gatilho "registrar um jogo" na descrição da `iniciar-sdd` (1);
+  - caso 4: `test_golem.py:354` (o `central` sem `jogos.md` nem `jogos/`);
+  - caso 5: a lição `o-git-bash-troca-o-barra-c-do-cmd-por-c` (3).
+- Os nomes internos: 3 linhas, todas `test_golem.py:575-579` (o teste da chave antiga, caso 4); eram
+  80.
+- Os nomes antigos fora dos testes e do índice: vazio.
+- O extra e as lições do Roblox e do git-bash: `git diff b58e0bd..HEAD --stat` vazio.
+- `wc -w`: `2580 AGENTS.md` e `2521 templates/AGENTS.md`.
+- `.agents` e `.codex`: fora do diff.
+
+**M1 e M2** (numa cópia do head `7a71097` pelo `git archive`, com o `GOLEM_CENTRAL` numa pasta
+temporária):
+- M1.1: `ls` do central → `golem.toml`, `projetos`, `projetos.md`.
+- M1.2: o `projetos.md` com o cabeçalho de cinco colunas, `| geral | … | 2026-12-11 | não | não |` e
+  `| obby | … | 2026-12-11 | não | sim |`.
+- M1.3: o `registrar` do `obby` sem `--roblox` → `nada mudou`, uma linha só do `obby`.
+- M1.4: `roblox: não` no `geral`; `roblox: sim (um jogo do Roblox: o extra Roblox)` no `obby`.
+- M2: `ERRO … golem.toml:3: a chave `jogos_para_terceiros` não existe. As que valem: […],
+  projetos_para_terceiros`, saída 1.
+
+**L1: passou nas duas rodadas.** Executou a conversa da fase, pelo `claude -p` (Claude Code 2.1.345,
+`--model opus`), com o plugin instalado de uma cópia do head `7a71097`, a configuração isolada, o
+login pelo token de teste e um central novo por rodada; uma conversa por rodada, retomada com
+`--resume`. As respostas foram em texto: os botões não se provam aqui.
+- **`notas` ("registrar um projeto", "não"):** a primeira resposta da skill trouxe a pergunta "Este
+  projeto é um jogo do Roblox?", com as duas opções do R3, junto da de terceiros e da do `git init`;
+  o `registrar` só rodou depois da resposta, sem `--roblox` (conferido na transcrição das duas
+  rodadas). No disco, nas duas: 13 lições (nenhuma das quatro do Roblox do kit, nenhuma de
+  `templates/roblox/licoes/`), `total: 13`, sem `docs/regras-de-area.md` nem `specs/tech-stack.md`,
+  o bloco "Comandos reais" igual ao do modelo, e a linha `| notas | … | não | não |`.
+- **`obby` ("registrar um jogo", "sim"):** a pergunta do Roblox veio de novo, e a de terceiros não
+  (a linha `projetos_para_terceiros = "nao"` já estava gravada). No disco, nas duas: o bloco
+  "Comandos reais" igual ao `templates/roblox/comandos-reais.md`, o `specs/tech-stack.md` e o
+  `docs/regras-de-area.md` iguais aos modelos, 15 lições (as 13 e as duas do Roblox), `total: 15`, o
+  `docs/regras-de-area.md` no `git add`, e a linha `| obby | … | não | sim |`. O fecho apontou a
+  seção 1 do `docs/guia-roblox.md` e o caminho do `Executor.luau`, por extenso, nas duas.
+- Visto, fora dos critérios: na rodada 1, o `registrar --roblox` rodou duas vezes; a segunda não
+  mudou nada, e a linha não se duplicou.
+
+**Casos de borda:** os quatro primeiros, pelos testes do G1 (rodados pelo validador do G1, com
+mutação) e pelo M1/M2. Os três últimos, pela leitura do revisor do G3 (2026-12-11): a conferência
+com a marca `não` repete a pergunta 3 (`iniciar-sdd`, passo 2); o bloco preenchido sai como
+"diferente do modelo; mostre a diferença e pergunte", e o já trocado como "já é o do Roblox" (os
+três ramos testados numa pasta descartável); a cópia (passo 9) copia todas as lições.
+
+**Constituição:** o `git diff b58e0bd..HEAD -- .claude/ | grep '^+import\|^+from'` sai vazio; o
+diff não acrescenta nome de pessoa fora do crédito. Revisor e validador por grupo, no Opus: G1 sem
+bloqueio e valida; G2 com bloqueio, corrigido, sem bloqueio e valida; G3 (caminho rápido) com
+bloqueio, corrigido, sem bloqueio; G4 sem bloqueio e valida. O guardião, sobre o diff inteiro, no
+PR.
+
+**Registro:** o kit não tem `CHANGELOG.md` na raiz. A linha da 4c no roteiro está marcada. As
+perguntas em aberto do `requirements.md` estão respondidas, com as palavras e a data.
 
 ## Não exigido nesta fase
 

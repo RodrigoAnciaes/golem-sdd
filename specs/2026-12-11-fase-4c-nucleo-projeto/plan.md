@@ -93,10 +93,10 @@ fica coerente no fim do G3, e é ela inteira que vai ao merge.
 
 ## G5 — A verificação e o registro
 
-- [ ] Os comandos do `validation.md`, com a saída colada.
-- [ ] As verificações manuais M1 e M2 (o `golem.py` numa árvore descartável, sem login) e a rodada
+- [x] Os comandos do `validation.md`, com a saída colada.
+- [x] As verificações manuais M1 e M2 (o `golem.py` numa árvore descartável, sem login) e a rodada
   L1 pelo `claude -p`, com o token de teste.
-- [ ] O `validation.md` com a contagem final e os itens marcados.
+- [x] O `validation.md` com a contagem final e os itens marcados.
 - [ ] O guardião sobre o diff inteiro, e as correções dele.
 
 ## Alterações de escopo durante a fase
