@@ -9,14 +9,17 @@ A fase 0 mudou de novo o `gancho.sh` e o `README.md`: no head dela, as linhas s�
 É um plano: ele não muda o kit sozinho. Cada decisão volta ao autor do kit num cartão, uma de cada
 vez, e as que já foram tomadas estão na seção 8, com as palavras dele.
 
-**Para quem é a primeira versão.** O primeiro usuário programa em Luau no Roblox Studio e usa pouco
-a IA, só para ajudar no código. Ele quer reaproveitar o que já escreveu e manter o próprio estilo.
-Não quer que a IA faça coisas grandes por ele. Gostou de quatro peças: a spec com entrevista, as
-lições que voltam, os índices em que se busca e os papéis (gerente, revisor, validador). Ele usa o
-**plano Pro**, então o padrão tem de ser barato e ter espaço para crescer.
+**Para quem é a primeira versão.** Para dois usuários (decisão 17): o autor do kit, em uso geral
+(qualquer projeto dele, e não só jogo), e os amigos dele no Roblox, com pouca instrução. O primeiro
+usuário, um desses amigos, programa em Luau no Roblox Studio e usa pouco a IA, só para ajudar no
+código. Ele quer reaproveitar o que já escreveu e manter o próprio estilo. Não quer que a IA faça
+coisas grandes por ele. Gostou de quatro peças: a spec com entrevista, as lições que voltam, os
+índices em que se busca e os papéis (gerente, revisor, validador). Ele usa o **plano Pro**, então o
+padrão tem de ser barato e ter espaço para crescer. O núcleo do kit fala "projeto"; o que é do
+Roblox fica num extra, que a pessoa escolhe ao registrar o projeto.
 
 **Os três critérios, nesta ordem:** fácil para quem não está acostumado com IA; customizável,
-sobretudo no gasto de tokens; integração fácil com o Roblox Studio.
+sobretudo no gasto de tokens; integração fácil com o Roblox Studio, como extra (decisão 17).
 
 **Como ler os números.** Os tamanhos estão em **bytes** (`wc -c`); em caracteres, ficam de 2% a
 3% abaixo, por causa dos acentos. Os tokens são estimados a cerca de 3,8 bytes por token (uns 3,7
@@ -608,7 +611,9 @@ primeiro usuário mais quer.
 renumeradas, e o número antigo vem entre parênteses ("antes: 3"). As specs das fases 0 a 2 e a da
 separação, e as decisões 1 a 8 da seção 8, citam os números antigos: leia-os por esses parênteses.
 Em 2026-11-22, a fase 4b entrou entre a 4 e a 5, sem renumerar as outras (decisão 14). Na spec da
-fase 3, a "fase 4" dos dois acervos, da raiz do gancho e do cliente marcado é a 4b.
+fase 3, a "fase 4" dos dois acervos, da raiz do gancho e do cliente marcado é a 4b. Em 2026-12-11,
+a fase 4c entrou entre a 4b e a 5, e a 6b entre a 6 e a 7, também sem renumerar as outras (decisões
+17 e 15).
 
 | Fase | Entrega | Melhorias | Tamanho | Pronto quando |
 |---|---|---|---|---|
@@ -619,8 +624,10 @@ fase 3, a "fase 4" dos dois acervos, da raiz do gancho e do cliente marcado é a
 | **3. Fundação do Golem central** (feita: validada em 2026-11-22, branch `fase-3-fundacao-central`, spec em `specs/2026-11-21-fase-3-fundacao-central/`; decisões 9, 11 e 12) | o esqueleto do plugin; a configuração do central, feita uma vez e válida em todos os jogos (onde a fase 5 grava a preferência dos emojis); o plugin desligado por padrão no usuário e ligado só nos jogos, pela linha `true` que o kit escreve no projeto ao registrar o jogo; o registro dos jogos; o gancho achando o jogo pelo `CLAUDE_PROJECT_DIR`; os itens a conferir da decisão 11 (o modo interativo, o gancho fora do Golem, o arquivo do "ligado", o `CLAUDE_PLUGIN_ROOT` e a subida do `CLAUDE.md`); e as três partes adiadas da separação: a lista do que viaja, o mapa das pastas e a `iniciar-sdd` | 7 (a base) | M–G | feita; o "pronto" está no `validation.md` da fase (num jogo registrado, as skills e os agentes `golem:*` aparecem e o gancho entrega a lição, provado com login; num projeto fora do registro, nenhum aparece) |
 | **4. Lições e índices** (feita: validada em 2026-11-22, branch `fase-4-licoes-e-indices`, spec em `specs/2026-11-22-fase-4-licoes-e-indices/`; seção 8, decisões 10, 13 e 14) | cinco itens da proposta da conversa de método sobre os aprendizados de outro projeto: o gancho percebe a lição que falta no índice e avisa uma vez por sessão (A1); a régua confere as `refs:` das lições (D2); a régua mede o tamanho do `AGENTS.md` e avisa (D3); a `licao` manda a regra de área ao `docs/regras-de-area.md`, e não ao `AGENTS.md` (C); e o princípio "índice gerado para o acervo estável, calculado na hora para o documento vivo", na decisão 13 (D1). Tudo sobre o acervo do jogo, com a pasta das lições num só lugar no código, para a 4b trocar; o acervo geral é da fase 4b (decisão 14) | — | M | feita; o "pronto" está no `validation.md` da fase (a lição fora do índice chega com o aviso uma vez por sessão; a ref deslocada sai na régua com a linha nova; o `AGENTS.md` acima do teto sai na régua com o aviso; o texto novo está na `licao`, no README das lições, na regra 7 e na decisão 13) |
 | **4b. O acervo geral de lições** (feita: validada em 2026-12-02, branch `fase-4b-acervo-geral`, spec em `specs/2026-11-22-fase-4b-acervo-geral/`; decisão 14) | no Golem central, o acervo geral de lições, ao lado do acervo do jogo: o gancho lê os dois, com a raiz do gancho para os dois; a `licao` oferece subir a lição ao acervo geral, com o ok do usuário e sem citar o projeto (o `golem.py subir`); a régua avisa quando a lição do jogo e a geral divergem; e o jogo para terceiros fica marcado no registro e não sobe nada | — | M | feita; o "pronto" está no `validation.md` da fase (a lição geral chega pelo gancho num segundo jogo; o `subir` recusa o que cita o jogo; a régua avisa a divergência; provado com login na L1) |
-| **5. Como o kit fala com o usuário** (nova; decisões 10 e 12) | a pergunta das respostas com emojis, gravada na configuração do Golem central, que vale em todos os jogos (decisão 12); os links de todo documento criado ou mudado; toda mudança se explica (T2); o resumo antes de gravar (T3); a linha da etapa (P1) e reler a etapa (P2) | — | a conferir | a definir na spec da fase |
+| **4c. O núcleo fala "projeto"; o Roblox é um extra** (nova; decisão 17) | o vocabulário do núcleo troca "jogo" por "projeto", também no disco: o `jogos.md` vira `projetos.md`, a pasta `jogos/` vira `projetos/`, a linha `jogos_para_terceiros` vira `projetos_para_terceiros` e "registrar um jogo" vira "registrar um projeto", no `golem.py`, na régua, no gancho, nas skills, no README e nos guias; "jogo", "place" e "Studio" ficam só no extra Roblox (os modelos de `templates/roblox/`, o `docs/guia-roblox.md` e as lições do Roblox); a `iniciar-sdd` pergunta com botões, ao registrar, se o projeto é um jogo do Roblox, e o "sim" liga o extra e grava a marca no registro; sem migração (ninguém usa um central de verdade). A conferir na spec da fase: o inventário completo do que fala de jogo, place ou Studio (o Studio MCP no gancho e nos agentes `revisor` e `validador`, o `WORKFLOW.md`, os modelos de fase) e o que dele vai ao extra | — | M (a conferir) | a definir na spec da fase |
+| **5. Como o kit fala com o usuário** (nova; decisões 10, 12, 16 e 17; abre depois da 4c) | a pergunta das respostas com emojis, gravada na configuração do Golem central, que vale em todos os projetos (decisão 12); os links de todo documento criado ou mudado; toda mudança se explica (T2); o resumo antes de gravar (T3); a linha da etapa (P1) e reler a etapa (P2); e a forma das perguntas da `iniciar-sdd`, que hoje varia entre as conversas (decisão 16) | — | a conferir | a definir na spec da fase |
 | **6. Estilo e reaproveitamento** (antes: 3) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; o gosto × risco com `riscos = "avisar" \| "perguntar"`, os combinados (o `deny` de permissão a avaliar) e a lição contada ao usuário; no Golem central, o estilo em dois níveis | 5, 6 | M | com 3 programas do usuário, as regras saem com exemplos do código dele, e o revisor acusa um módulo duplicado de propósito |
+| **6b. O índice da documentação do projeto** (nova; decisão 15) | o índice da `docs/` do projeto, gerado e conferido pela régua, com o mecanismo do catálogo da fase 6 (o terceiro uso, depois das lições e do catálogo); o índice dos ADRs; a `iniciar-conversa` abrindo a documentação e os ADRs pelo índice, e não pela pasta; e a linha da documentação do projeto na tabela da decisão 13 | — | P–M (a conferir) | a definir na spec da fase |
 | **7. Instalação fácil** (antes: 4; só o acabamento, porque a base do plugin vai para a fase 3) | o `/golem:comecar`, o `diagnostico` completo (a fase 0 entrega só a parte do Python), o guia do primeiro dia, o "onde está tudo?" (T1), a escolha das lições que o kit entrega (decisão 6) e, no fim da fase, a primeira release: um zip com o plugin, que se instala de uma pasta local, sem GitHub (decisão 12) | 7, 9 | M | uma pessoa sem o kit instala e começa a primeira spec seguindo só o guia do primeiro dia, num Windows sem Python instalado de antemão; o critério da release com zip fica para a spec da fase 7 (decisão 12) |
 | **8. Configuração completa e medidor** (antes: 5) | o esforço por papel, o `golem aplicar --conferir`, a página HTML de configuração (se a fase 1 mostrar que a conversa com botões não basta), o medidor e a busca uniforme no índice; a retrospectiva de três perguntas no fim da fase (decidida para esta fase em 2026-11-13: "Fase 5", o número antigo); e, candidatos, os cartões da conversa gerente para abrir as conversas de estratégia e de método | 8, 10, 12 | M | trocar a `receita` e rodar o `aplicar` muda o que a fase 1 gera, o `--conferir` acusa a divergência, e o medidor mostra o gasto por papel antes e depois |
 | **9. Produto** (antes: 6) | o formato das versões, as notas de versão (a primeira release, com o zip, sai no fim da fase 7; decisão 12), como atualizar, a página do kit, a paridade do Codex e a fonte dele depois do plugin | 11, 13 | M–G | um usuário atualiza de uma versão para a outra sem perder as lições nem a configuração |
@@ -875,6 +882,46 @@ fase 3, a "fase 4" dos dois acervos, da raiz do gancho e do cliente marcado é a
     com as fases 5 a 10 passando a 6 a 11), as palavras dele: "4b, sem mudar o resto (Recomendado)"
     (2026-11-22). As citações das fases 5 a 10 não mudam: as do plano e da spec da fase 3 seguem o
     número novo, e as das specs das fases 0 a 2 e da separação, o antigo (os parênteses da seção 7).
+
+15. **O índice da documentação do projeto numa fase 6b, em 2026-12-11.** A pergunta dele, levada
+    pela conversa de estratégia: "Se nós escrevêssemos documentação de algum projeto que usa esse
+    nosso fluxo de SDD, já estaria definido para triar o índice dessa documentação? Para você não
+    ter que ler a documentação toda". A resposta foi não: a tabela da decisão 13 não traz a
+    documentação livre do projeto (o design, as mecânicas, os guias) nem os ADRs, e a
+    `iniciar-conversa` abre a `docs/adr/` inteira para decidir stack
+    (`.claude/skills/iniciar-conversa/SKILL.md:65`). Ao cartão (A: uma fase 6b logo depois da 6,
+    recomendada; B: dentro da 6; C: dentro da 8; D: não mudar nada), as palavras dele: "A: fase 6b
+    (Recomendado)" (2026-12-11). O motivo: a 6b reusa o mecanismo do catálogo, que a fase 6 cria;
+    este é o terceiro uso, depois do índice das lições e do catálogo, a partir do qual a regra 10
+    admite a peça comum; e a fase 6 não incha (regra 2). As citações das outras fases não mudam.
+16. **A forma das perguntas da `iniciar-sdd` no roteiro, em 2026-11-26** (registrada em 2026-12-11,
+    depois da 15). Na rodada com login da fase 4b, as perguntas do passo 2 da `iniciar-sdd` vieram
+    em texto numerado numa conversa, e noutra o nome do jogo virou uma opção "Digitar o nome" na
+    ferramenta de pergunta (`specs/2026-11-22-fase-4b-acervo-geral/validation.md:216-219`). À
+    pergunta de corrigir na fase 4b ou levar ao roteiro, as palavras dele: "Levar ao roteiro"
+    (2026-11-26; `:268-269` do mesmo arquivo). A GER a pôs na fase 5, que trata de como
+    o kit fala com o usuário: a escolha da fase não é dele.
+17. **O núcleo fala "projeto", e o Roblox vira um extra, em 2026-12-11.** As palavras dele, à
+    conversa de estratégia: "nós estamos forçando demais no Roblox, mas esse era para ser um
+    repositório com SDD útil para uso geral, para mim também, com algumas funcionalidades de Roblox
+    para que alguns amigos meus pudessem utilizar para isso já. E já que eles não tinham muita
+    instrução, precisava ser fácil para eles também. A gente precisa avaliar." Depois da avaliação
+    da conversa de estratégia, ele aprovou o rumo: dois usuários (ele, em uso geral, e os amigos no
+    Roblox, com pouca instrução); o núcleo fala "projeto", e o Roblox fica num extra escolhido ao
+    registrar; os três critérios mantêm a ordem. Ao cartão de cinco perguntas, as palavras dele,
+    todas na opção recomendada (2026-12-11):
+    - onde entra no roteiro: "A: fase 4c, antes da 5 (Recomendado)";
+    - o que muda de nome: "A: tudo, também no disco (Recomendado)";
+    - os centrais e registros que já existem, à pergunta "Você ou algum amigo já usa um Golem
+      central de verdade, com projetos registrados?": "A: ninguém usa; sem migração (Recomendado)";
+    - como se escolhe o extra Roblox: "A: pergunta ao registrar (Recomendado)";
+    - se a fase 5 espera: "A: espera a 4c (Recomendado)".
+
+    O que se conferiu em `411eadf`: o núcleo fala "jogo" no `golem.py` (o `jogos.md` em `:383`, a
+    pasta `jogos/` em `:494`, a linha `jogos_para_terceiros` em `:111`), nas skills `iniciar-sdd`,
+    `licao` e `configurar`, na régua, no gancho, no `docs/guia-configuracao.md` e no README (a seção
+    "Registrar um jogo", `README.md:140`); o `templates/AGENTS.md` já é geral. As citações das
+    outras fases não mudam.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes
