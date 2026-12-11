@@ -59,21 +59,21 @@ fica coerente no fim do G3, e é ela inteira que vai ao merge.
 
 ## G3 — As skills (R3, R4, R5)
 
-- [ ] `.claude/skills/iniciar-sdd/SKILL.md`:
+- [x] `.claude/skills/iniciar-sdd/SKILL.md`:
   - o texto em "projeto", com o gatilho "registrar um jogo" mantido na descrição;
   - a pergunta do Roblox no passo 2, com o texto do R3;
-  - o `--roblox` no passo 5;
-  - o passo 4 sem as quatro lições do Roblox (nem com o "sim"), e o passo 8 (a cópia) dizendo que
-    copia todas;
+  - o `--roblox` no passo de registrar (o 6, depois da renumeração);
+  - o passo 4 sem as quatro lições do Roblox (nem com o "sim"), e o passo da cópia (o 9, depois da
+    renumeração) dizendo que copia todas;
   - na conferência de um projeto já registrado com a marca `não`, a pergunta do Roblox de novo;
   - o passo novo do extra, com os cinco passos do R4;
   - o caminho sem Python, com cinco células;
   - a chave `projetos_para_terceiros` na busca e na escrita.
-- [ ] A lição da premissa refutada na spec, pela skill `licao` (regra 7): a lição com gatilho nunca
+- [x] A lição da premissa refutada na spec, pela skill `licao` (regra 7): a lição com gatilho nunca
   entra pela área, e por isso uma lição cujos gatilhos só casam com arquivos do kit não chega ao
   projeto do central. Escrita sem "jogo", "place" nem "Studio", para não cair no critério do
   vocabulário: os arquivos do kit se citam pelo caminho. O índice se regera pela régua.
-- [ ] `.claude/skills/licao/SKILL.md`, `configurar`, `diagnostico`, `sessao-gerente`,
+- [x] `.claude/skills/licao/SKILL.md`, `configurar`, `diagnostico`, `sessao-gerente`,
   `iniciar-conversa`, `implementar-fase`, `validar-fase` e `constituicao`: o que o R5 diz de cada
   uma.
 

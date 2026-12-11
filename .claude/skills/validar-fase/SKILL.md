@@ -79,10 +79,10 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
   - A aba não manda tecla a um programa aberto: só a tecla vai ao usuário. Diga qual, em que aba
     e o que ele vai ver; depois, leia a tela você. Feche a aba quando terminar.
   - Fora do app desktop, sem a aba, o item inteiro vai ao usuário.
-- **Verificações manuais pelo usuário:** só o que precisa dos olhos ou das mãos dele (o jogo no
-  Studio, a tecla no modo interativo). Antes de passar um item a ele, confira se o `-p` ou a aba
-  do terminal o fazem. Liste os passos e espere a confirmação dele. Você não marca item manual
-  como pronto sozinho.
+- **Verificações manuais pelo usuário:** só o que precisa dos olhos ou das mãos dele (uma tela
+  num editor, como o jogo no Studio do Roblox, ou a tecla no modo interativo). Antes de passar um
+  item a ele, confira se o `-p` ou a aba do terminal o fazem. Liste os passos e espere a
+  confirmação dele. Você não marca item manual como pronto sozinho.
 - **Casos de borda:** exercite-os de fato; se não houver como, diga que não foram cobertos.
 - **Requisitos da constituição:** confira dependências contra `specs/tech-stack.md` e as convenções
   contra os arquivos de referência.

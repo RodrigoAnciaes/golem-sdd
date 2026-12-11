@@ -29,7 +29,7 @@ outro sistema ou outra equipe.
    desligado e o índice envelhece. Armadilha registrada não se paga duas vezes. No Golem central
    (o modo plugin: o kit tem `.claude-plugin/plugin.json` e a raiz do projeto é outra pasta), busque
    também no acervo geral, `${GOLEM_CENTRAL:-$HOME/Golem}/docs/licoes/`, que vale para todo
-   jogo.
+   projeto.
 5. Leia o bloco "Como o Golem trabalha aqui" do `AGENTS.md`: ele diz que revisão roda, quando, e
    se a implementação para a cada grupo. Sem o bloco (um `AGENTS.md` sem as marcas), rode
    `python3 "${CLAUDE_SKILL_DIR}/../../golem.py" aplicar`; sem Python, siga a receita `economico`

@@ -19,6 +19,7 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
   - G1: sai 1 (o registro de três colunas), entram 10 (o `--roblox`, os seis valores da coluna
     `Roblox`, a linha de quatro colunas e a chave antiga) → **262**.
   - G2: nenhum teste novo (só conferências a mais nos que existem) → **262**.
+  - G3: só documentação (as skills e uma lição) → **262**.
 - [ ] `"$PYR" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai
   0, sem nenhuma linha `AVISO`.
 - [ ] **O vocabulário do núcleo** (R5):
@@ -131,8 +132,8 @@ que é da fase 5 (decisão 16).
   decide se o extra entra, e com a marca `não` a skill pergunta de novo pelo Roblox. A prova é a leitura do revisor do G3, porque a L1 não cobre esse caso.
 - [ ] O `AGENTS.md` que já existe, com o bloco "Comandos reais" preenchido: a skill não o troca sem
   mostrar a diferença e perguntar. A prova também é a leitura do revisor do G3.
-- [ ] O modo cópia (o passo 8 da `iniciar-sdd`) copia todas as lições do kit, como hoje: leitura do
-  revisor do G3.
+- [ ] O modo cópia (o passo 9 da `iniciar-sdd`, depois da renumeração do G3) copia todas as lições
+  do kit, como hoje: leitura do revisor do G3.
 
 ## Requisitos da constituição
 

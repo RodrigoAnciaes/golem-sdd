@@ -9,7 +9,7 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 **Lê:** o `golem.local.toml` da pasta principal do repositório (no Golem central, o do central), se
 existir.
 **Escreve:** a linha `python = '<caminho>'` do `golem.local.toml` da pasta principal (no Golem
-central, o do central: um Python só para todos os jogos) e, com o ok do
+central, o do central: um Python só para todos os projetos) e, com o ok do
 usuário, a linha `golem.local.toml` no `.gitignore`, se faltar, o índice das lições, se defasado,
 e, com o sim ao modo sem Python, a linha `gancho = "desligado"` no `golem.toml` da raiz (que viaja
 no git) e a linha do gancho no bloco "Como o Golem trabalha aqui" do `AGENTS.md`. Não instala nada.
@@ -39,7 +39,7 @@ Se a primeira linha disser `ERRO`, pare: sem o kit, o modo sai errado.
 
 **No modo plugin**, o `golem.local.toml` desta skill é o do central
 (`${GOLEM_CENTRAL:-$HOME/Golem}/golem.local.toml`), fora de qualquer git: leia e grave nele, e pule a
-conferência do `.gitignore`. Mostre também a linha `python` do `golem.local.toml` do jogo, se
+conferência do `.gitignore`. Mostre também a linha `python` do `golem.local.toml` do projeto, se
 houver: o gancho a lê antes da do central, e uma linha quebrada ali esconde a do central. Na cópia, siga como está abaixo, pela pasta principal.
 
 ```bash

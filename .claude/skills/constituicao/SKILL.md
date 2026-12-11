@@ -47,6 +47,10 @@ as palavras dele e fica marcada "a conferir" até alguém achar o caminho no có
 Um documento por vez, carregando a referência correspondente antes de cada um. Ao terminar cada
 documento, confira-o contra a tabela de falhas comuns da referência.
 
+Se o `specs/tech-stack.md` já existe (num jogo do Roblox, a `iniciar-sdd` põe ali o modelo do
+Roblox), parta dele: mostre a diferença entre ele e o que a entrevista trouxe, e só grave depois do
+ok do usuário.
+
 ### 4. Fechar
 
 - Mostre o que foi escrito e o que ficou como suposição (`⚠️` em legado)

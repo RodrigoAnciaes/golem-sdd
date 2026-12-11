@@ -118,14 +118,18 @@ a chave `jogos_para_terceiros` de um central antigo, e não os converte.
   `guia-roblox.md`, o `validador.md`, o `licoes_relevantes.py`), e a lição com gatilho só chega
   quando um deles casa, qualquer que seja a área (`licoes_relevantes.py:23-26`, `:384-389`; o teste
   `test_licao_com_gatilho_nao_entra_so_pela_area`, `test_gancho.py:48`). No Golem central, esses
-  arquivos ficam no kit, e não no projeto: copiadas, elas não chegariam pelo gancho em projeto
-  nenhum, do Roblox ou não. Sem elas, o projeto "não" fica sem nada do Roblox. O que elas ensinam ao
-  usuário do Roblox já está no extra: o `DataStore` no Studio está no `docs/guia-roblox.md`, seção 3,
+  arquivos ficam no kit, e não no projeto: copiadas, elas quase nunca chegariam pelo gancho em
+  projeto nenhum, do Roblox ou não (só uma ação que cita o arquivo do kit pelo caminho, como um
+  comando que termina nele, casa o gatilho; a revisão do G3 mostrou isso). Sem elas, o projeto
+  "não" fica sem nada do Roblox. O que elas ensinam ao usuário do Roblox já está no extra: o `DataStore` no Studio está no `docs/guia-roblox.md`, seção 3,
   e no `templates/roblox/comandos-reais.md`. A escolha geral das lições que o kit entrega é da fase
   7 (decisão 6).
 
   A primeira versão desta spec dizia que elas chegariam pela área `processo`. A segunda leitura do
   revisor refutou isso pelo código, e a armadilha vira lição no G3 (regra 7).
+
+  **Os números dos passos** da `iniciar-sdd`, nesta spec, são os de antes do G3. O G3 pôs o extra
+  Roblox como passo 5: registrar passou a 6, o índice a 7, o fecho a 8 e a cópia a 9.
   - A `o-git-bash-troca-o-barra-c-do-cmd-por-c` fica geral, porque os gatilhos dela
     (`\bmcp\s+add\b` e o `cmd /c`) casam em qualquer projeto no Windows. O caso dela foi o Studio.
   - A `a-regra-de-area-chega-sem-a-introducao-do-arquivo` cita o Roblox só como exemplo, e também
