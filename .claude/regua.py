@@ -23,12 +23,13 @@ Avisa no stderr, sem mudar o código de saída (fase 4), no `--gerar` e no `--co
 - a ref das lições (`refs:`) que começa por um caminho e não bate com ele: o arquivo que não
   existe, a linha que não existe ou a âncora (o primeiro trecho entre crases depois do caminho)
   que não está na linha citada. No plugin, o arquivo se procura também na pasta do kit, porque as
-  lições do kit chegam ao jogo pela cópia e citam arquivos do kit. Na lição com `origem: kit`, o
+  lições do kit chegam ao projeto pela cópia e citam arquivos do kit. Na lição com `origem: kit`, o
   arquivo que não existe não avisa: a instalação por cópia não leva o que elas citam (o teste do
-  kit confere sem essa folga, com `estrito`). A prosa e o `game.…` não se conferem;
+  kit confere sem essa folga, com `estrito`). A prosa e o `game.…` (o caminho de um script no
+  Studio MCP, do extra Roblox) não se conferem;
 - o `AGENTS.md` da raiz acima do teto de palavras: a linha `agents_teto` do `golem.toml`, lida
   pelo `golem.py`, com 3.000 por padrão;
-- no modo plugin (fase 4b), a lição do jogo que divergiu da versão subida ao acervo geral do
+- no modo plugin (fase 4b), a lição do projeto que divergiu da versão subida ao acervo geral do
   central: ela, ou a versão geral, mudou desde a subida (as impressões do `subidas.txt` do
   central, que o `golem.py subir` grava), ou a versão geral sumiu.
 
@@ -370,7 +371,7 @@ def teto_do_agents() -> int:
 
 
 def avisos_de_divergencia() -> list:
-    """As lições deste jogo que divergiram da versão subida ao acervo geral (fase 4b): no modo
+    """As lições deste projeto que divergiram da versão subida ao acervo geral (fase 4b): no modo
     plugin, a lição cujo id está no `subidas.txt` do central e cuja impressão, ou a da versão
     geral, não é a gravada na subida (ou a versão geral sumiu). Vazio fora do modo plugin, na
     sessão aberta no próprio central e sem o `subidas.txt`."""
@@ -387,14 +388,14 @@ def avisos_de_divergencia() -> list:
     for arq in arquivos_de_licao(todos=True):
         if arq.stem not in subidas:
             continue
-        do_jogo, do_geral = subidas[arq.stem]
+        do_projeto, do_geral = subidas[arq.stem]
         geral = central / "docs" / "licoes" / arq.name
-        if golem.impressao(arq) != do_jogo:
-            motivo = "a lição deste jogo mudou"
+        if golem.impressao(arq) != do_projeto:
+            motivo = "a lição deste projeto mudou"
         elif not geral.is_file():
             motivo = "a versão geral sumiu"
         elif golem.impressao(geral) != do_geral:
-            motivo = "a versão geral mudou (à mão, ou subida de novo por outro jogo)"
+            motivo = "a versão geral mudou (à mão, ou subida de novo por outro projeto)"
         else:
             continue
         saida = ("suba de novo uma versão geral dela (a skill `licao` faz isso)"

@@ -486,7 +486,7 @@ def test_a_licao_do_projeto_mudada_sai_no_aviso_e_a_regua_sai_0(plugin):
     r = plugin.rodar("regua.py", "--conferir")
     assert r.returncode == 0, r.stdout + r.stderr
     aviso = [l for l in r.stderr.splitlines() if DIVERGIU in l]
-    assert len(aviso) == 1 and "AVISO" in aviso[0] and "a lição deste jogo mudou" in aviso[0]
+    assert len(aviso) == 1 and "AVISO" in aviso[0] and "a lição deste projeto mudou" in aviso[0]
     assert "docs/licoes/geral-a.md" in aviso[0] and geral.as_posix() in aviso[0]
     assert "--substituir" in aviso[0]
     # Subir de novo, com o --substituir, renova a conferência: o aviso some.
@@ -499,7 +499,8 @@ def test_a_licao_do_projeto_mudada_sai_no_aviso_e_a_regua_sai_0(plugin):
 def test_a_versao_geral_mudada_ou_apagada_sai_no_aviso(plugin):
     _licao, geral = _subido(plugin)
     geral.write_text(geral.read_text(encoding="utf-8") + "\nMudada à mão.\n", encoding="utf-8")
-    assert "a versão geral mudou" in plugin.rodar("regua.py", "--conferir").stderr
+    saida = plugin.rodar("regua.py", "--conferir").stderr
+    assert "a versão geral mudou (à mão, ou subida de novo por outro projeto)" in saida, saida
     geral.unlink()
     assert "a versão geral sumiu" in plugin.rodar("regua.py", "--conferir").stderr
 
@@ -555,7 +556,7 @@ def test_dois_projetos_com_o_mesmo_id_nao_se_atropelam(plugin, tmp_path):
     r = plugin.rodar("golem.py", "subir", str(licao_b), "--substituir", cwd=outro)
     assert r.returncode == 0, r.stdout + r.stderr
     no_a = plugin.rodar("regua.py", "--conferir").stderr
-    assert "a versão geral mudou" in no_a and "a lição deste jogo mudou" not in no_a, no_a
+    assert "a versão geral mudou" in no_a and "a lição deste projeto mudou" not in no_a, no_a
     assert DIVERGIU not in plugin.rodar("regua.py", "--conferir", cwd=outro).stderr
     r = plugin.rodar("golem.py", "subir", str(geral))
     assert r.returncode == 0, r.stdout + r.stderr

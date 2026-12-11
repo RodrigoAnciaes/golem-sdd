@@ -1348,6 +1348,7 @@ def test_geral_chega_no_bloco_dele_com_o_sinal_do_geral(plugin, sessao):
     texto = _no_projeto(plugin, sessao, "comando-geral")
     assert ids_de(texto) == ["so-no-geral"]
     assert GERAL in texto and (plugin.central / "docs" / "licoes").as_posix() in texto
+    assert "armadilhas que valem para todo projeto" in texto and "jogo" not in texto, texto
     assert "neste projeto" not in texto, "a geral não é do projeto"
     assert "sinal de so-no-geral" in texto
 

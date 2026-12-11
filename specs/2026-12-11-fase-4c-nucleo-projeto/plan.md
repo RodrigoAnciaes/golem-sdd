@@ -49,12 +49,12 @@ fica coerente no fim do G3, e é ela inteira que vai ao merge.
 
 ## G2 — O gancho e a régua (R2)
 
-- [ ] `.claude/hooks/licoes_relevantes.py`: o título do bloco do acervo geral ("valem para todo
+- [x] `.claude/hooks/licoes_relevantes.py`: o título do bloco do acervo geral ("valem para todo
   projeto"), a docstring dos dois acervos e os comentários. As partes do Studio MCP ficam, com o
   comentário dizendo que são do extra Roblox.
-- [ ] `.claude/regua.py`: a docstring e as mensagens do aviso de divergência ("a lição deste projeto
+- [x] `.claude/regua.py`: a docstring e as mensagens do aviso de divergência ("a lição deste projeto
   mudou", "subida de novo por outro projeto"). O comentário do `game.…` diz que ele é do Roblox.
-- [ ] Os testes que conferem essas mensagens (`test_gancho.py`, o bloco do acervo geral;
+- [x] Os testes que conferem essas mensagens (`test_gancho.py`, o bloco do acervo geral;
   `test_regua.py`, o `DIVERGIU` e as frases do aviso).
 
 ## G3 — As skills (R3, R4, R5)
