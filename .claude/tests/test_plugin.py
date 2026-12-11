@@ -72,7 +72,7 @@ def _arquivos_md():
 
 
 def test_nenhuma_skill_nem_agente_chama_um_arquivo_do_kit_pelo_caminho_do_projeto():
-    """No plugin, o jogo não tem `.claude/regua.py` nem `.claude/hooks/`: o caminho sai da pasta da
+    """No plugin, o projeto não tem `.claude/regua.py` nem `.claude/hooks/`: o caminho sai da pasta da
     skill (`${CLAUDE_SKILL_DIR}/../../regua.py`, que não cita `.claude/`, ou
     `${CLAUDE_SKILL_DIR}/../../../.claude/regua.py`) ou do `$KIT` que a `iniciar-sdd` calcula dela."""
     soltas = []

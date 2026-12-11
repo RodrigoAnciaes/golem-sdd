@@ -11,9 +11,11 @@ As entradas que ele entende:
 - Codex: `tool_name: "Bash"` com `tool_input.command`, como acima; e `tool_name: "apply_patch"`,
   em que `tool_input.command` é o texto do patch: valem só os caminhos do cabeçalho
   (`caminhos_do_patch`), nunca o corpo;
-- Studio MCP do Roblox: o `multi_edit` manda o caminho do script em `tool_input.file_path`
-  (`game.ServerStorage.Moedas`), lido como o de um arquivo; o `execute_luau` manda o Luau em
-  `tool_input.code`, lido como um comando.
+- Studio MCP (o extra Roblox): o `multi_edit` manda o caminho do script em
+  `tool_input.file_path` (`game.ServerStorage.Moedas`), lido como o de um arquivo; o
+  `execute_luau` manda o Luau em `tool_input.code`, lido como um comando. Num projeto sem o
+  servidor do Studio do Roblox, o matcher só casa com o `multi_edit` de outro servidor MCP, e o
+  caminho dele se lê como o de um arquivo.
 
 Por que existe: registrar uma armadilha não adianta se nada força a leitura no momento certo.
 O agente não relê o acervo antes de cada ação; o gancho entrega o que interessa àquela ação.
@@ -31,12 +33,13 @@ Como escolhe:
    é NOVO: a ação seguinte na mesma área entrega as próximas, até esgotar.
 5. O sinal sai **inteiro**. Truncar entrega meia verdade, e o agente completa de memória.
 
-Dois acervos (fase 4b): o do jogo, em `docs/licoes/` da raiz, e, só no modo plugin (o kit tem
+Dois acervos (fase 4b): o do projeto, em `docs/licoes/` da raiz, e, só no modo plugin (o kit tem
 `.claude-plugin/plugin.json` e a raiz é outra pasta), o acervo geral do Golem central, em
 `docs/licoes/` da pasta que o `gancho.sh` passa no `GOLEM_CENTRAL`. A escolha é sobre os dois
-juntos, no mesmo teto: o gatilho antes da área, e, dentro de cada grupo, o jogo antes do geral. O
-id que está no jogo não entra do geral. As gerais saem num bloco próprio, com o sinal lido do
-Markdown do geral. Sem a pasta do geral, ou com a sessão aberta no próprio central, um acervo só.
+juntos, no mesmo teto: o gatilho antes da área, e, dentro de cada grupo, o projeto antes do
+geral. O id que está no projeto não entra do geral. As gerais saem num bloco próprio, com o sinal
+lido do Markdown do geral. Sem a pasta do geral, ou com a sessão aberta no próprio central, um
+acervo só.
 
 Regras de área (opcional): se existir `docs/regras-de-area.md`, cada bloco
 `## Regra N — Título` seguido de uma linha `areas: a, b` é entregue, inteiro e sem teto, a quem
@@ -133,8 +136,9 @@ POR_CAMINHO = [
     ("specs/", "processo"),
     ("AGENTS.md", "processo"),
     ("CLAUDE.md", "processo"),
-    # Os serviços do place em que mora código, no caminho com pontos do Studio MCP. Com o `game.`
-    # na frente, uma pasta comum chamada `Workspace` num caminho de arquivo não acende `codigo`.
+    # O extra Roblox: os serviços do place em que mora código, no caminho com pontos do Studio
+    # MCP. Com o `game.` na frente, uma pasta comum chamada `Workspace` num caminho de arquivo não
+    # acende `codigo`.
     ("game.ServerScriptService", "codigo"),
     ("game.ServerStorage", "codigo"),
     ("game.ReplicatedStorage", "codigo"),
@@ -365,22 +369,22 @@ def ler_acervo(pasta: Path) -> tuple:
 
 def candidatas(areas, alvos, geral=None):
     """Devolve (lições, estados): as lições como (id, área, tipo, pasta das lições), na ordem de
-    entrega, e um estado por acervo lido, (geral?, degradou, faltam), o do jogo primeiro.
+    entrega, e um estado por acervo lido, (geral?, degradou, faltam), o do projeto primeiro.
 
     `alvos` = o caminho e o comando da ação, os textos contra os quais os gatilhos são testados.
     Lição com gatilho que presta só entra se um deles casar, e entra na frente; lição sem gatilho
     (ou só com gatilho inválido) entra pela área. `geral` = a pasta do central (`acervo_geral`):
-    as dele vêm depois das do jogo em cada grupo, e o id que está no jogo não entra dele.
+    as dele vêm depois das do projeto em cada grupo, e o id que está no projeto não entra dele.
     """
     acervos = [(False, RAIZ)] + ([(True, geral)] if geral is not None else [])
-    por_gatilho, por_area, estados, do_jogo = [], [], [], set()
+    por_gatilho, por_area, estados, do_projeto = [], [], [], set()
     for e_geral, pasta in acervos:
         acervo, degradou, faltam = ler_acervo(pasta)
         estados.append((e_geral, degradou, faltam))
         licoes = pasta / "docs" / "licoes"
         for ident, area, tipo, gatilhos in acervo:
-            if e_geral and ident in do_jogo:
-                continue                  # a do jogo vence a geral de mesmo id
+            if e_geral and ident in do_projeto:
+                continue                  # a do projeto vence a geral de mesmo id
             expressoes = compilar(gatilhos)
             if expressoes:
                 if any(rx.search(alvo) for rx in expressoes for alvo in alvos):
@@ -388,7 +392,7 @@ def candidatas(areas, alvos, geral=None):
             elif area in areas:
                 por_area.append((ident, area, tipo, licoes))
         if not e_geral:
-            do_jogo = {ident for ident, _a, _t, _g in acervo}
+            do_projeto = {ident for ident, _a, _t, _g in acervo}
     return por_gatilho + por_area, estados
 
 
@@ -584,7 +588,7 @@ def main():
     else:
         caminho = str(entrada.get("file_path") or "").replace("\\", "/")
         caminhos = [caminho] if caminho else []
-        # O `code` é o Luau do `execute_luau` do Studio MCP: vale como um comando.
+        # O `code` é o Luau do `execute_luau` do Studio MCP (o extra Roblox): vale como um comando.
         cru = entrada.get("command") or entrada.get("code") or ""
         cru = " ".join(map(str, cru)) if isinstance(cru, list) else str(cru)
         comando = sem_texto(cru)
@@ -726,21 +730,21 @@ def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None)
 
     # Ação sem área só chega aqui por gatilho: o rótulo não pode sair vazio.
     para = ", ".join(sorted(areas)) or "esta ação"
-    do_jogo = [l for l in entregar if geral is None or l[3] != geral / "docs" / "licoes"]
-    gerais = [l for l in entregar if l not in do_jogo]
-    if do_jogo:
+    do_projeto = [l for l in entregar if geral is None or l[3] != geral / "docs" / "licoes"]
+    gerais = [l for l in entregar if l not in do_projeto]
+    if do_projeto:
         linhas.append(
             f"Lições registradas para {para} "
             f"(docs/licoes/ — armadilhas registradas neste projeto):"
         )
         linhas.append("")
-        linhas.extend(_itens(do_jogo))
+        linhas.extend(_itens(do_projeto))
     if gerais:
-        if do_jogo:
+        if do_projeto:
             linhas.append("")
         linhas.append(
             f"Lições do acervo geral para {para} "
-            f"({(geral / 'docs' / 'licoes').as_posix()}/ — armadilhas que valem para todo jogo, "
+            f"({(geral / 'docs' / 'licoes').as_posix()}/ — armadilhas que valem para todo projeto, "
             f"no Golem central):"
         )
         linhas.append("")

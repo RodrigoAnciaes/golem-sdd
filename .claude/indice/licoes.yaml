@@ -1,6 +1,13 @@
 # GERADO por .claude/regua.py --gerar. NÃO EDITE À MÃO.
 # A fonte é o frontmatter de docs/licoes/*.md. `--conferir` falha se divergirem.
 licoes:
+  a-licao-com-gatilho-so-chega-onde-o-gatilho-casa:
+    area: "processo"
+    tipo: "premissa-falsa"
+    data: "2026-12-11"
+    gatilho: "decidir que lições do kit vão a um projeto do Golem central, ou contar com a entrega de uma lição pela área dela"
+    gatilhos: ["\\biniciar-sdd[/\\\\]SKILL\\.md$", "templates[/\\\\]roblox[/\\\\]licoes[/\\\\]"]
+    arquivo: docs/licoes/a-licao-com-gatilho-so-chega-onde-o-gatilho-casa.md
   a-regra-de-area-chega-sem-a-introducao-do-arquivo:
     area: "processo"
     tipo: "premissa-falsa"
@@ -47,7 +54,7 @@ licoes:
     area: "processo"
     tipo: "premissa-falsa"
     data: "2026-11-22"
-    gatilho: "a spec da fase 3 leu na documentação que o CLAUDE.md sobe a toda pasta acima e tirou disso que o do Golem central chegaria a cada jogo de ~/Golem/jogos/"
+    gatilho: "a spec da fase 3 leu na documentação que o CLAUDE.md sobe a toda pasta acima e tirou disso que o do Golem central chegaria a cada projeto de ~/Golem/jogos/ (a pasta que hoje é projetos/)"
     gatilhos: ["(^|/)CLAUDE\\.md$", "\\.claude-plugin/"]
     arquivo: docs/licoes/o-claude-md-da-pasta-de-cima-nao-chegou-ao-jogo.md
   o-git-bash-troca-o-barra-c-do-cmd-por-c:
@@ -113,4 +120,4 @@ licoes:
     gatilho: "um teste manual da skill diagnostico: abrir o Claude Code com o LOCALAPPDATA numa pasta vazia, para ver o caminho de uma máquina sem Python"
     gatilhos: ["\\bLOCALAPPDATA=\\S", "\\$env:LOCALAPPDATA\\s*=", "\\bwinpty\\b"]
     arquivo: docs/licoes/trocar-o-localappdata-nao-esconde-o-python-do-agente.md
-total: 16
+total: 17

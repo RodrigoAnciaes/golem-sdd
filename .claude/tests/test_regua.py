@@ -304,7 +304,7 @@ def test_a_ref_que_nao_bate_da_o_aviso(acervo, item, esperado):
     "alvo.py, a descrição sem linha",
     "a correção do usuário, 2026-11-21: «alvo.py:99»",
     "pytest: -q diminui a verbosidade",
-    "game.ServerStorage.Moedas (o script do place)",
+    "game.ServerStorage.Moedas (o script do place do Roblox)",
 ])
 def test_a_ref_em_dia_e_a_prosa_nao_dao_aviso(acervo, item):
     _com_refs(acervo, "com-ref", [f"'{item}'"])
@@ -335,7 +335,7 @@ def test_as_refs_das_licoes_do_kit_estao_em_dia(regua):
 
 
 def test_toda_licao_do_kit_traz_a_origem_kit(regua):
-    """A marca que cala o arquivo ausente na cópia do jogo. Lição nova no kit leva `origem: kit`."""
+    """A marca que cala o arquivo ausente na cópia do projeto. Lição nova no kit leva `origem: kit`."""
     sem = [a.name for a in regua.arquivos_de_licao(todos=True)
            if regua.campo(regua.ler(a), "origem") != "kit"]
     assert sem == [], f"ponha `origem: kit` no frontmatter (logo abaixo do `tipo:`): {sem}"
@@ -361,15 +361,15 @@ def test_a_copia_do_kit_nasce_sem_aviso_de_ref(copia_do_kit):
 
 
 def test_no_plugin_a_ref_a_um_arquivo_do_kit_nao_da_aviso(plugin):
-    """As lições do kit chegam ao jogo pela cópia e citam arquivos que só existem no kit."""
-    licao = plugin.jogo / "docs" / "licoes" / "licao-do-jogo.md"
+    """As lições do kit chegam ao projeto pela cópia e citam arquivos que só existem no kit."""
+    licao = plugin.projeto / "docs" / "licoes" / "licao-do-projeto.md"
     texto = licao.read_text(encoding="utf-8").replace(
         "refs:\n  - x\n", "refs:\n  - '.claude/golem.py `def teto_do_agents`'\n"
-                         "  - '.claude/so-no-jogo.py'\n")
+                         "  - '.claude/so-no-projeto.py'\n")
     licao.write_text(texto, encoding="utf-8")
     r = plugin.rodar("regua.py", "--conferir")
     assert ".claude/golem.py" not in r.stderr, r.stderr
-    assert "so-no-jogo.py: o arquivo não existe" in r.stderr, r.stderr
+    assert "so-no-projeto.py: o arquivo não existe" in r.stderr, r.stderr
 
 
 # --------------------------------------------------------------- o teto do AGENTS.md (fase 4, D3)
@@ -393,13 +393,13 @@ def test_o_agents_acima_do_teto_da_o_aviso_e_abaixo_nao(acervo):
     assert r.returncode == 0 and "AVISO    AGENTS.md tem 3001 palavras" in r.stderr, r.stderr
 
 
-def test_no_plugin_o_teto_do_central_vale_e_o_do_jogo_vence(plugin):
-    (plugin.jogo / "AGENTS.md").write_text(" ".join(["palavra"] * 11) + "\n", encoding="utf-8")
+def test_no_plugin_o_teto_do_central_vale_e_o_do_projeto_vence(plugin):
+    (plugin.projeto / "AGENTS.md").write_text(" ".join(["palavra"] * 11) + "\n", encoding="utf-8")
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text("agents_teto = 10\n", encoding="utf-8")
     r = plugin.rodar("regua.py", "--conferir")
     assert "AGENTS.md tem 11 palavras, acima do teto de 10" in r.stderr, r.stderr
-    (plugin.jogo / "golem.toml").write_text("agents_teto = 20\n", encoding="utf-8")
+    (plugin.projeto / "golem.toml").write_text("agents_teto = 20\n", encoding="utf-8")
     r = plugin.rodar("regua.py", "--conferir")
     assert "AGENTS.md tem" not in r.stderr, r.stderr
 
@@ -438,7 +438,7 @@ def test_o_teto_padrao_da_regua_e_o_do_golem(regua):
 
 
 def test_o_modelo_do_agents_cabe_no_teto_padrao(regua):
-    """O jogo não nasce com o aviso: o modelo que ele copia fica abaixo do teto."""
+    """O projeto não nasce com o aviso: o modelo que ele copia fica abaixo do teto."""
     palavras = len((RAIZ / "templates" / "AGENTS.md").read_text(encoding="utf-8").split())
     assert palavras <= regua.AGENTS_TETO_PADRAO, palavras
     assert regua.aviso_do_teto() is None, "o AGENTS.md do kit passou do teto"
@@ -452,8 +452,8 @@ def test_no_central_sem_git_a_regua_indexa_o_disco(plugin):
     assert r.returncode == 0, r.stdout + r.stderr
     indice = (plugin.central / ".claude" / "indice" / "licoes.yaml").read_text(encoding="utf-8")
     assert "  licao-geral:" in indice and "total: 1" in indice
-    assert not (plugin.jogo / ".claude" / "indice" / "licoes.yaml").read_text(
-        encoding="utf-8").count("licao-geral"), "o índice do jogo não muda"
+    assert not (plugin.projeto / ".claude" / "indice" / "licoes.yaml").read_text(
+        encoding="utf-8").count("licao-geral"), "o índice do projeto não muda"
     r = plugin.rodar("regua.py", "--conferir", cwd=plugin.central)
     assert r.returncode == 0, r.stdout + r.stderr
 
@@ -464,10 +464,10 @@ DIVERGIU = "desde a subida ao acervo geral"
 
 
 def _subido(plugin):
-    """O jogo do `Plugin` registrado, com a lição `geral-a` no git e subida ao acervo geral."""
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo)).returncode == 0
-    licao = escrever_licao(plugin.jogo, "geral-a", r"'\bcomando-geral\b'")
-    subprocess.run(["git", "add", "docs"], cwd=plugin.jogo, check=True, capture_output=True)
+    """O projeto do `Plugin` registrado, com a lição `geral-a` no git e subida ao acervo geral."""
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto)).returncode == 0
+    licao = escrever_licao(plugin.projeto, "geral-a", r"'\bcomando-geral\b'")
+    subprocess.run(["git", "add", "docs"], cwd=plugin.projeto, check=True, capture_output=True)
     assert plugin.rodar("regua.py", "--gerar").returncode == 0
     r = plugin.rodar("golem.py", "subir", str(licao))
     assert r.returncode == 0, r.stdout + r.stderr
@@ -480,13 +480,13 @@ def test_logo_depois_da_subida_a_regua_nao_avisa(plugin):
     assert r.returncode == 0 and DIVERGIU not in r.stderr, r.stdout + r.stderr
 
 
-def test_a_licao_do_jogo_mudada_sai_no_aviso_e_a_regua_sai_0(plugin):
+def test_a_licao_do_projeto_mudada_sai_no_aviso_e_a_regua_sai_0(plugin):
     licao, geral = _subido(plugin)
     licao.write_text(licao.read_text(encoding="utf-8") + "\nEvidência nova.\n", encoding="utf-8")
     r = plugin.rodar("regua.py", "--conferir")
     assert r.returncode == 0, r.stdout + r.stderr
     aviso = [l for l in r.stderr.splitlines() if DIVERGIU in l]
-    assert len(aviso) == 1 and "AVISO" in aviso[0] and "a lição deste jogo mudou" in aviso[0]
+    assert len(aviso) == 1 and "AVISO" in aviso[0] and "a lição deste projeto mudou" in aviso[0]
     assert "docs/licoes/geral-a.md" in aviso[0] and geral.as_posix() in aviso[0]
     assert "--substituir" in aviso[0]
     # Subir de novo, com o --substituir, renova a conferência: o aviso some.
@@ -499,7 +499,8 @@ def test_a_licao_do_jogo_mudada_sai_no_aviso_e_a_regua_sai_0(plugin):
 def test_a_versao_geral_mudada_ou_apagada_sai_no_aviso(plugin):
     _licao, geral = _subido(plugin)
     geral.write_text(geral.read_text(encoding="utf-8") + "\nMudada à mão.\n", encoding="utf-8")
-    assert "a versão geral mudou" in plugin.rodar("regua.py", "--conferir").stderr
+    saida = plugin.rodar("regua.py", "--conferir").stderr
+    assert "a versão geral mudou (à mão, ou subida de novo por outro projeto)" in saida, saida
     geral.unlink()
     assert "a versão geral sumiu" in plugin.rodar("regua.py", "--conferir").stderr
 
@@ -538,12 +539,12 @@ def test_no_proprio_kit_com_o_manifesto_a_divergencia_nao_conta(plugin):
     assert r.returncode == 0 and DIVERGIU not in r.stderr, r.stdout + r.stderr
 
 
-def test_dois_jogos_com_o_mesmo_id_nao_se_atropelam(plugin, tmp_path):
-    """Do guardião: o jogo B sobe a mesma lição geral (o passo 1 da `licao`), com --substituir. O
-    jogo A vê a verdade, "a versão geral mudou", e não um aviso falso sobre a lição dele; subindo a
+def test_dois_projetos_com_o_mesmo_id_nao_se_atropelam(plugin, tmp_path):
+    """Do guardião: o projeto B sobe a mesma lição geral (o passo 1 da `licao`), com --substituir. O
+    projeto A vê a verdade, "a versão geral mudou", e não um aviso falso sobre a lição dele; subindo a
     versão geral de hoje, os dois ficam em dia."""
     _licao_a, geral = _subido(plugin)
-    outro = tmp_path / "jogo-b"
+    outro = tmp_path / "projeto-b"
     outro.mkdir()
     subprocess.run(["git", "init", "-q"], cwd=outro, check=True, capture_output=True)
     licao_b = escrever_licao(outro, "geral-a", r"'\bcomando-geral\b'")
@@ -555,7 +556,7 @@ def test_dois_jogos_com_o_mesmo_id_nao_se_atropelam(plugin, tmp_path):
     r = plugin.rodar("golem.py", "subir", str(licao_b), "--substituir", cwd=outro)
     assert r.returncode == 0, r.stdout + r.stderr
     no_a = plugin.rodar("regua.py", "--conferir").stderr
-    assert "a versão geral mudou" in no_a and "a lição deste jogo mudou" not in no_a, no_a
+    assert "a versão geral mudou" in no_a and "a lição deste projeto mudou" not in no_a, no_a
     assert DIVERGIU not in plugin.rodar("regua.py", "--conferir", cwd=outro).stderr
     r = plugin.rodar("golem.py", "subir", str(geral))
     assert r.returncode == 0, r.stdout + r.stderr
@@ -564,20 +565,20 @@ def test_dois_jogos_com_o_mesmo_id_nao_se_atropelam(plugin, tmp_path):
 
 
 def _reescrita(plugin, tmp_path, ident: str = "geral-a"):
-    """Uma versão geral reescrita (outro texto que o da lição do jogo), subida com --substituir:
+    """Uma versão geral reescrita (outro texto que o da lição do projeto), subida com --substituir:
     o caso real, em que a versão geral sai sem nada do projeto."""
     versao = tmp_path / "versao" / f"{ident}.md"
     versao.parent.mkdir(exist_ok=True)
-    texto = (plugin.jogo / "docs" / "licoes" / f"{ident}.md").read_text(encoding="utf-8")
+    texto = (plugin.projeto / "docs" / "licoes" / f"{ident}.md").read_text(encoding="utf-8")
     versao.write_text(texto.replace("sinal de", "sinal reescrito de"), encoding="utf-8")
     r = plugin.rodar("golem.py", "subir", str(versao), "--substituir")
     assert r.returncode == 0, r.stdout + r.stderr
 
 
 def test_a_sessao_no_proprio_central_nao_avisa_a_divergencia(plugin, tmp_path):
-    """No central, as lições são as versões gerais: comparar com as do jogo daria aviso falso."""
+    """No central, as lições são as versões gerais: comparar com as do projeto daria aviso falso."""
     _subido(plugin)
     _reescrita(plugin, tmp_path)
-    assert DIVERGIU not in plugin.rodar("regua.py", "--conferir").stderr, "no jogo, em dia"
+    assert DIVERGIU not in plugin.rodar("regua.py", "--conferir").stderr, "no projeto, em dia"
     r = plugin.rodar("regua.py", "--conferir", cwd=plugin.central)
     assert r.returncode == 0 and DIVERGIU not in r.stderr, r.stdout + r.stderr

@@ -13,7 +13,7 @@ decidir. Código, commit e deploy são das conversas de fase; o merge também, d
 Antes de começar, leia `docs/operacao-das-conversas.md` (papéis, níveis de autonomia,
 PEDIDO/LIBERADO, cartão de decisão, fecho) e a referência do projeto, se houver:
 `references/<projeto>.md` nesta pasta (modelo em `references/projeto-modelo.md`). No Golem
-central, esta pasta é a do kit, que serve todos os jogos: não grave nada nela. A referência do
+central, esta pasta é a do kit, que serve todos os projetos: não grave nada nela. A referência do
 projeto, se houver, fica no próprio projeto (em `docs/`), e você a lê de lá.
 
 ## Regras que não se negociam

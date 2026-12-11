@@ -2,7 +2,7 @@
 """Configura o Golem neste projeto: junta a receita e as linhas do `golem.toml`, e aplica.
 
     python3 .claude/golem.py aplicar   # escreve o `model:` dos agentes e o bloco do AGENTS.md
-    python3 .claude/golem.py           # os outros comandos (o central, o registro dos jogos)
+    python3 .claude/golem.py           # os outros comandos (o central, o registro dos projetos)
 
 (No Windows, `python` ou `py -3` no lugar de `python3`.)
 
@@ -27,7 +27,7 @@ Duas raízes (fase 3, o Golem central):
 - `RAIZ` é a raiz do projeto: a posição, salvo quando a posição é o plugin (a pasta tem
   `.claude-plugin/plugin.json`); aí, o git da pasta corrente (ou a pasta corrente, fora do git).
 - **O modo plugin** é a pasta do kit ser o plugin e a raiz do projeto ser outra. Só nele vale o
-  central (`central()`): o `golem.toml` dele fica por baixo do do jogo, linha a linha.
+  central (`central()`): o `golem.toml` dele fica por baixo do do projeto, linha a linha.
 """
 from __future__ import annotations
 
@@ -108,11 +108,11 @@ VALORES = {
     "gancho": ("ligado", "desligado"),
     "gancho_teto": None,  # um inteiro de TETO_MIN a TETO_MAX
     "agents_teto": None,  # um inteiro de 1 em diante
-    "jogos_para_terceiros": ("sim", "nao"),
+    "projetos_para_terceiros": ("sim", "nao"),
 }
-# As chaves que não dependem da receita, com o valor sem a linha. A `jogos_para_terceiros` é a
+# As chaves que não dependem da receita, com o valor sem a linha. A `projetos_para_terceiros` é a
 # resposta da pergunta geral do registro (fase 4b), e só se lê do golem.toml do central.
-FORA_DAS_RECEITAS = {"jogos_para_terceiros": "nao"}
+FORA_DAS_RECEITAS = {"projetos_para_terceiros": "nao"}
 
 # Os recomendados do kit (docs/guia-configuracao.md mostra esta tabela).
 RECEITAS = {
@@ -192,7 +192,7 @@ def niveis(raiz: Path = RAIZ) -> tuple:
     """(as linhas do central, as do projeto). Fora do modo plugin, o central não conta.
 
     As chaves de `FORA_DAS_RECEITAS` só valem no `golem.toml` do central: num projeto que não é o
-    central, a linha delas é erro (o `golem.toml` do jogo vai ao git dele)."""
+    central, a linha delas é erro (o `golem.toml` do projeto vai ao git dele)."""
     do_projeto = _linhas(raiz / "golem.toml", "golem.toml")
     do_central = {}
     if modo_plugin(raiz):
@@ -376,25 +376,24 @@ def aplicar(raiz: Path = RAIZ) -> int:
     return 0
 
 
-# ---------------------------------------------------------------- o central e os jogos (fase 3)
+# ---------------------------------------------------------------- o central e os projetos (fase 3)
 
 ID_DO_PLUGIN = "golem@golem"
 LIGADO = Path(".claude") / "settings.local.json"
-REGISTRO = "jogos.md"
+REGISTRO = "projetos.md"
+PROJETOS = "projetos"
 CABECALHO_DO_REGISTRO = (
-    "# Os jogos do Golem\n\n"
-    "<!-- O registro dos jogos desta máquina. Quem escreve é o kit (\"registrar um jogo\"); uma "
-    "linha se apaga à mão. -->\n\n"
-    "| Jogo | Pasta | Registrado em | Para terceiros |\n"
-    "|---|---|---|---|\n")
-# O cabeçalho da fase 3, de três colunas, e o de agora. A quarta coluna (fase 4b) diz se o jogo é
-# feito para um estúdio ou outra pessoa: nada dele sobe ao acervo geral. Na linha de três células,
-# vale `não`.
-_CABECALHOS = (["Jogo", "Pasta", "Registrado em"],
-               ["Jogo", "Pasta", "Registrado em", "Para terceiros"])
+    "# Os projetos do Golem\n\n"
+    "<!-- O registro dos projetos desta máquina. Quem escreve é o kit (\"registrar um projeto\"); "
+    "uma linha se apaga à mão. -->\n\n"
+    "| Projeto | Pasta | Registrado em | Para terceiros | Roblox |\n"
+    "|---|---|---|---|---|\n")
+# A quarta coluna (fase 4b) diz se o projeto é feito para um estúdio ou outra pessoa: nada dele
+# sobe ao acervo geral. A quinta (fase 4c) diz se ele é um jogo do Roblox: o extra Roblox.
+_CABECALHO = ["Projeto", "Pasta", "Registrado em", "Para terceiros", "Roblox"]
 GOLEM_TOML_DO_CENTRAL = (
-    "# golem.toml do Golem central: a configuração de todos os jogos desta máquina.\n"
-    "# O golem.toml de um jogo vale por cima, linha a linha. Para mudar, peça \"configurar o "
+    "# golem.toml do Golem central: a configuração de todos os projetos desta máquina.\n"
+    "# O golem.toml de um projeto vale por cima, linha a linha. Para mudar, peça \"configurar o "
     "Golem\".\n")
 
 
@@ -437,44 +436,46 @@ def _com_gitignore(pasta: Path) -> str:
         return arquivo.read_bytes().decode("utf-8")      # já tem: fica como está, byte a byte
     if texto and not texto.endswith("\n"):
         texto += "\n"
-    texto += ("# O \"ligado\" do Golem é desta máquina (o registro dos jogos também).\n"
+    texto += ("# O \"ligado\" do Golem é desta máquina (o registro dos projetos também).\n"
               + linha + "\n")
     return texto.replace("\n", fim)
 
 
 def _linha_do_registro(linha: str):
-    """("jogo", [nome, pasta, data, para terceiros]), ("cabecalho", None), ("separador", None)
-    ou None (uma linha que não é da tabela). O cabeçalho e o separador se reconhecem pela linha
-    inteira: um jogo pode se chamar "Jogo". A linha de três células (a da fase 3) vale `não`, e a
-    marca escrita à mão que não é `não` vale `sim`: um erro de digitação não desprotege o jogo."""
+    """("projeto", [nome, pasta, data, para terceiros, roblox]), ("cabecalho", None),
+    ("separador", None) ou None (uma linha que não é da tabela de cinco colunas). O cabeçalho e o
+    separador se reconhecem pela linha inteira: um projeto pode se chamar "Projeto"."""
     celulas = [c.strip() for c in linha.strip().strip("|").split("|")]
-    if not linha.lstrip().startswith("|") or len(celulas) not in (3, 4):
+    if not linha.lstrip().startswith("|") or len(celulas) != 5:
         return None
-    if celulas in _CABECALHOS:
+    if celulas == _CABECALHO:
         return "cabecalho", None
     if all(c and set(c) <= set("-: ") for c in celulas):
         return "separador", None
-    # Na quarta célula, só `não` (ou `nao`) desprotege: outro valor escrito à mão vale `sim`.
-    marca = celulas[3].lower() if len(celulas) == 4 else "não"
-    return "jogo", celulas[:3] + ["não" if marca in ("não", "nao") else "sim"]
+    # Na quarta célula, só `não` (ou `nao`) desprotege: outro valor escrito à mão vale `sim`, e um
+    # erro de digitação não desprotege o projeto. Na quinta, só `sim` liga o extra Roblox: ali não
+    # há o que proteger.
+    terceiros = "não" if celulas[3].lower() in ("não", "nao") else "sim"
+    roblox = "sim" if celulas[4].lower() == "sim" else "não"
+    return "projeto", celulas[:3] + [terceiros, roblox]
 
 
 def ler_registro() -> list:
-    """[(nome, pasta, data, para terceiros)] do `jogos.md` do central; [] sem o arquivo. O último
-    vale `sim` ou `não`."""
+    """[(nome, pasta, data, para terceiros, roblox)] do `projetos.md` do central; [] sem o
+    arquivo. Os dois últimos valem `sim` ou `não`."""
     arquivo = central() / REGISTRO
     if not arquivo.is_file():
         return []
-    jogos = []
+    projetos = []
     for linha in _ler(arquivo)[0].splitlines():
         lida = _linha_do_registro(linha)
-        if lida and lida[0] == "jogo":
-            jogos.append(tuple(lida[1]))
-    return jogos
+        if lida and lida[0] == "projeto":
+            projetos.append(tuple(lida[1]))
+    return projetos
 
 
-def jogo_do_registro(pasta: Path):
-    """A linha do registro do jogo desta pasta, ou None (fora do registro)."""
+def projeto_do_registro(pasta: Path):
+    """A linha do registro do projeto desta pasta, ou None (fora do registro)."""
     return next((j for j in ler_registro() if _mesma_pasta(j[1], pasta)), None)
 
 
@@ -483,7 +484,8 @@ def _mesma_pasta(a, b) -> bool:
 
 
 def criar_central() -> list:
-    """Cria o central (o `golem.toml`, o `jogos.md`, a `jogos/` e o "ligado"), o que faltar."""
+    """Cria o central (o `golem.toml`, o `projetos.md`, a `projetos/` e o "ligado"), o que
+    faltar."""
     c = central()
     escritos = []
     texto_ligado = _com_ligado(c)
@@ -491,59 +493,58 @@ def criar_central() -> list:
         _escrever(c / "golem.toml", GOLEM_TOML_DO_CENTRAL, escritos)
     if not (c / REGISTRO).is_file():
         _escrever(c / REGISTRO, CABECALHO_DO_REGISTRO, escritos)
-    if not (c / "jogos").is_dir():
-        (c / "jogos").mkdir(parents=True)
-        escritos.append(c / "jogos")
+    if not (c / PROJETOS).is_dir():
+        (c / PROJETOS).mkdir(parents=True)
+        escritos.append(c / PROJETOS)
     _escrever(c / LIGADO, texto_ligado, escritos)
     return escritos
 
 
-def _registro_com(pasta: Path, nome: str, terceiros: bool) -> str:
-    """O texto do `jogos.md` com o jogo: a linha dele, se já está (com o `sim` na marca, se
-    `terceiros`; sem ele, a marca fica como está), ou uma linha nova no fim. A tabela da fase 3
-    passa a quatro colunas, com `não` nas linhas que já existiam."""
+def _registro_com(pasta: Path, nome: str, terceiros: bool, roblox: bool) -> str:
+    """O texto do `projetos.md` com o projeto: a linha dele, se já está (com o `sim` nas marcas
+    pedidas; sem o pedido, a marca fica como está), ou uma linha nova no fim."""
     texto = _ler(central() / REGISTRO)[0]
     linhas, achou = [], False
     for linha in texto.splitlines():
         lida = _linha_do_registro(linha)
-        if lida is None:
+        if lida is None or lida[0] != "projeto":
             linhas.append(linha)
-        elif lida[0] == "cabecalho":
-            linhas.append("| " + " | ".join(_CABECALHOS[1]) + " |")
-        elif lida[0] == "separador":
-            linhas.append("|---|---|---|---|")
         else:
             celulas = lida[1]
             if _mesma_pasta(celulas[1], pasta):
                 achou = True
                 if terceiros:
                     celulas[3] = "sim"
+                if roblox:
+                    celulas[4] = "sim"
             linhas.append("| " + " | ".join(celulas) + " |")
     if not achou:
         hoje = datetime.date.today().isoformat()
-        marca = "sim" if terceiros else "não"
-        linhas.append(f"| {nome} | {pasta.as_posix()} | {hoje} | {marca} |")
+        marcas = " | ".join("sim" if m else "não" for m in (terceiros, roblox))
+        linhas.append(f"| {nome} | {pasta.as_posix()} | {hoje} | {marcas} |")
     return "\n".join(linhas) + "\n"
 
 
-def registrar(pasta: Path, nome: str = None, terceiros: bool = False) -> list:
-    """Põe o jogo no registro e o "ligado" nele. Confere tudo antes de escrever.
+def registrar(pasta: Path, nome: str = None, terceiros: bool = False,
+              roblox: bool = False) -> list:
+    """Põe o projeto no registro e o "ligado" nele. Confere tudo antes de escrever.
 
-    `terceiros`: o jogo é feito para um estúdio ou outra pessoa (o `--terceiros`). Só marca: sem
-    ele, a marca que já existe fica (desmarcar é à mão, no `jogos.md`)."""
+    `terceiros`: o projeto é feito para um estúdio ou outra pessoa (o `--terceiros`). `roblox`: o
+    projeto é um jogo do Roblox (o `--roblox`, o extra Roblox). Os dois só marcam: sem eles, a
+    marca que já existe fica (desmarcar é à mão, no `projetos.md`)."""
     pasta = Path(pasta).resolve()
     nome = (nome or pasta.name).strip()
     if not nome or "|" in nome or "\n" in nome or "\r" in nome:
         raise ErroDeConfiguracao(f"o nome {nome!r} não serve: sem `|`, sem quebra de linha e "
-                                 "não vazio (é uma linha da tabela do jogos.md)")
+                                 "não vazio (é uma linha da tabela do projetos.md)")
     if not pasta.is_dir():
-        raise ErroDeConfiguracao(f"{pasta.as_posix()}: a pasta do jogo não existe")
+        raise ErroDeConfiguracao(f"{pasta.as_posix()}: a pasta do projeto não existe")
     texto_ligado = _com_ligado(pasta)
     texto_gitignore = _com_gitignore(pasta)
     escritos = criar_central()
     _escrever(pasta / LIGADO, texto_ligado, escritos)
     _escrever(pasta / ".gitignore", texto_gitignore, escritos)
-    _escrever(central() / REGISTRO, _registro_com(pasta, nome, terceiros), escritos)
+    _escrever(central() / REGISTRO, _registro_com(pasta, nome, terceiros, roblox), escritos)
     return escritos
 
 
@@ -554,17 +555,17 @@ def _relatar(escritos: list) -> None:
 
 
 def aplicar_todos() -> int:
-    """O `aplicar` em cada jogo do registro; o jogo cuja pasta sumiu sai com um aviso."""
-    jogos = ler_registro()
-    if not jogos:
-        print(f"  nenhum jogo no registro ({(central() / REGISTRO).as_posix()})")
+    """O `aplicar` em cada projeto do registro; o projeto cuja pasta sumiu sai com um aviso."""
+    projetos = ler_registro()
+    if not projetos:
+        print(f"  nenhum projeto no registro ({(central() / REGISTRO).as_posix()})")
         return 0
     codigo = 0
-    for nome, pasta, *_ in jogos:
+    for nome, pasta, *_ in projetos:
         print(f"== {nome} ({pasta})")
         if not Path(pasta).is_dir():
-            print(f"  pulado   {nome}: a pasta não existe mais (apague a linha do jogos.md, se o "
-                  "jogo saiu desta máquina)")
+            print(f"  pulado   {nome}: a pasta não existe mais (apague a linha do projetos.md, se "
+                  "o projeto saiu desta máquina)")
             continue
         codigo = max(codigo, aplicar(Path(pasta)))
     return codigo
@@ -580,14 +581,17 @@ def onde(raiz: Path = RAIZ) -> int:
         c = central()
         print(f"  modo     plugin: o kit mora em {KIT.as_posix()}")
         print(f"  central  {c.as_posix()}" + ("" if c.is_dir() else " (ainda não existe)"))
-        jogo = jogo_do_registro(raiz)
-        if jogo is None:
+        projeto = projeto_do_registro(raiz)
+        if projeto is None:
             print("  para terceiros: fora do registro (sem ele, nada deste projeto sobe ao "
                   "acervo geral)")
+            print("  roblox: fora do registro")
         else:
-            print(f"  para terceiros: {jogo[3]}" + (
-                " (um estúdio ou outra pessoa: nada deste jogo vai ao acervo geral)"
-                if jogo[3] == "sim" else ""))
+            print(f"  para terceiros: {projeto[3]}" + (
+                " (um estúdio ou outra pessoa: nada deste projeto vai ao acervo geral)"
+                if projeto[3] == "sim" else ""))
+            print(f"  roblox: {projeto[4]}" + (
+                " (um jogo do Roblox: o extra Roblox)" if projeto[4] == "sim" else ""))
     try:
         do_central, do_projeto = niveis(raiz)
         cfg = configuracao(raiz)
@@ -620,8 +624,8 @@ def impressao(arquivo: Path) -> str:
 
 
 def _linha_de_subida(linha: str):
-    """(id, impressão do jogo, impressão do geral, pasta do jogo) de uma linha do `subidas.txt`, ou
-    None. A pasta vem por último: ela pode ter espaços."""
+    """(id, impressão do projeto, impressão do geral, pasta do projeto) de uma linha do
+    `subidas.txt`, ou None. A pasta vem por último: ela pode ter espaços."""
     if linha.startswith("#"):
         return None
     partes = linha.split(maxsplit=3)
@@ -629,9 +633,9 @@ def _linha_de_subida(linha: str):
 
 
 def ler_subidas(raiz: Path) -> dict:
-    """{id: (impressão da lição do jogo, impressão da versão geral)} das subidas feitas DESTE jogo
-    (`raiz`), do `subidas.txt` do central, como estavam na subida; {} sem o arquivo. Uma linha por
-    id e jogo: dois jogos que sobem o mesmo id não se atropelam."""
+    """{id: (impressão da lição do projeto, impressão da versão geral)} das subidas feitas DESTE
+    projeto (`raiz`), do `subidas.txt` do central, como estavam na subida; {} sem o arquivo. Uma
+    linha por id e projeto: dois projetos que sobem o mesmo id não se atropelam."""
     arquivo = central() / SUBIDAS
     if not arquivo.is_file():
         return {}
@@ -660,34 +664,34 @@ def _regua_em(pasta: Path) -> subprocess.CompletedProcess:
 
 def _cita_o_projeto(texto: str, nome: str, raiz: Path, refs: list, regua,
                     palavra_comum: bool = False) -> str:
-    """O que a lição cita do projeto, ou ''. Sem diferenciar maiúsculas: o nome do jogo e o da
-    pasta (como palavra), o caminho da pasta, a ref a um arquivo do jogo e não do kit, a ref a um
-    script do place.
+    """O que a lição cita do projeto, ou ''. Sem diferenciar maiúsculas: o nome do projeto e o da
+    pasta (como palavra), o caminho da pasta, a ref a um arquivo do projeto e não do kit, a ref a
+    um script do place (o extra Roblox: o caminho `game.…` do Studio MCP).
 
-    `palavra_comum`: o usuário disse que os nomes que aparecem são a palavra comum, e não o jogo (o
-    jogo "Obby" e a lição sobre obbies). Pula só a conferência do nome do jogo e do da pasta; o
-    caminho e as refs ficam. A recusa cita todos os nomes que batem: o sim cobre tudo o que pula.
+    `palavra_comum`: o usuário disse que os nomes que aparecem são a palavra comum, e não o projeto
+    (o projeto "Obby" e a lição sobre obbies). Pula só a conferência do nome do projeto e do da
+    pasta; o caminho e as refs ficam. A recusa cita todos os nomes que batem: o sim cobre tudo o que pula.
     """
     reescreva = ". Reescreva a lição sem nada do projeto"
     baixo = texto.lower()
     for caminho in (raiz.as_posix(), str(raiz)):
         if caminho.lower() in baixo:
-            return f"o texto cita a pasta do jogo ({raiz.as_posix()}){reescreva}"
+            return f"o texto cita a pasta do projeto ({raiz.as_posix()}){reescreva}"
     citados = [p for p in dict.fromkeys(p for p in (nome, raiz.name) if p)
                if re.search(rf"(?<![\w-]){re.escape(p.lower())}(?![\w-])", baixo)]
     if citados and not palavra_comum:
         nomes = " e ".join(repr(p) for p in citados)
-        return (f"o texto cita {nomes}, o nome do jogo ou da pasta dele{reescreva}; se ali é a "
-                f"palavra comum, e não o jogo, rode de novo com --palavra-comum (a skill `licao` "
-                f"pergunta antes)")
+        return (f"o texto cita {nomes}, o nome do projeto ou da pasta dele{reescreva}; se ali é "
+                f"a palavra comum, e não o projeto, rode de novo com --palavra-comum (a skill "
+                f"`licao` pergunta antes)")
     for item in refs:
         if not isinstance(item, str):
             continue
         if item.startswith("game."):
-            return f"a ref {item!r} cita um script do place{reescreva}"
+            return f"a ref {item!r} cita um script do place do Roblox{reescreva}"
         m = regua._REF.match(item)
         if m and (raiz / m.group(1)).is_file() and not (KIT / m.group(1)).is_file():
-            return f"a ref {m.group(1)!r} cita um arquivo do jogo{reescreva}"
+            return f"a ref {m.group(1)!r} cita um arquivo do projeto{reescreva}"
     return ""
 
 
@@ -695,17 +699,17 @@ def subir(arquivo: Path, substituir: bool = False, raiz: Path = RAIZ,
           palavra_comum: bool = False) -> list:
     """Copia ao acervo geral (`<central>/docs/licoes/`) a versão geral de uma lição, regera o
     índice do geral e grava a subida em `<central>/.claude/indice/subidas.txt`. Confere tudo
-    antes de escrever; a lição do jogo não muda. `palavra_comum`: ver `_cita_o_projeto`."""
+    antes de escrever; a lição do projeto não muda. `palavra_comum`: ver `_cita_o_projeto`."""
     if not modo_plugin(raiz):
         raise ErroDeConfiguracao("fora do modo plugin não há Golem central: o subir só vale num "
-                                 "jogo registrado no central")
-    jogo = jogo_do_registro(raiz)
-    if jogo is None:
+                                 "projeto registrado no central")
+    projeto = projeto_do_registro(raiz)
+    if projeto is None:
         raise ErroDeConfiguracao(f"{raiz.as_posix()} não está no registro do central "
                                  f"({(central() / REGISTRO).as_posix()}): sem ele, não se sabe se "
-                                 "o jogo é para terceiros. Registre o jogo antes")
-    if jogo[3] == "sim":
-        raise ErroDeConfiguracao("este jogo é para terceiros (um estúdio ou outra pessoa): nada "
+                                 "o projeto é para terceiros. Registre o projeto antes")
+    if projeto[3] == "sim":
+        raise ErroDeConfiguracao("este projeto é para terceiros (um estúdio ou outra pessoa): nada "
                                  "dele vai ao acervo geral, porque o que se aprende nele pertence "
                                  "a quem encomendou")
     arquivo = Path(arquivo).resolve()
@@ -714,16 +718,16 @@ def subir(arquivo: Path, substituir: bool = False, raiz: Path = RAIZ,
     if arquivo.suffix != ".md" or arquivo.name == "README.md":
         raise ErroDeConfiguracao(f"{arquivo.as_posix()}: não é uma lição (um `<id>.md`, fora o "
                                  "README.md)")
-    do_jogo = raiz / "docs" / "licoes" / arquivo.name
-    if not do_jogo.is_file():
-        raise ErroDeConfiguracao(f"{do_jogo.as_posix()} não existe: a subida copia uma lição "
-                                 "deste jogo, e a versão geral tem o nome do arquivo dela")
+    do_projeto = raiz / "docs" / "licoes" / arquivo.name
+    if not do_projeto.is_file():
+        raise ErroDeConfiguracao(f"{do_projeto.as_posix()} não existe: a subida copia uma lição "
+                                 "deste projeto, e a versão geral tem o nome do arquivo dela")
     try:
         texto = arquivo.read_bytes().decode("utf-8")
     except UnicodeDecodeError:
         raise ErroDeConfiguracao(f"{arquivo.as_posix()}: o texto não está em UTF-8") from None
     regua = _carregar_regua()
-    problema = _cita_o_projeto(texto, jogo[0], raiz, regua._gancho().ler_gatilhos(texto, "refs"),
+    problema = _cita_o_projeto(texto, projeto[0], raiz, regua._gancho().ler_gatilhos(texto, "refs"),
                                regua, palavra_comum)
     if problema:
         raise ErroDeConfiguracao(problema)
@@ -751,7 +755,7 @@ def subir(arquivo: Path, substituir: bool = False, raiz: Path = RAIZ,
     r = _regua_em(central())
     if r.returncode != 0:
         # Desfaz a escrita, e a pasta criada agora: com a `docs/licoes/` vazia no central, o gancho
-        # avisaria "índice ilegível" do geral em todo jogo. O "Nada foi escrito" tem de ser verdade.
+        # avisaria "índice ilegível" do geral em todo projeto. O "Nada foi escrito" tem de ser verdade.
         for caminho, bruto in antes.items():
             if bruto is None:
                 caminho.unlink(missing_ok=True)
@@ -771,18 +775,18 @@ def subir(arquivo: Path, substituir: bool = False, raiz: Path = RAIZ,
             print(linha)                  # o central no git: a lição fora dele não entra no índice
     if indice.is_file() and indice.read_bytes() != antes[indice]:
         escritos.append(indice)
-    linha = f"{arquivo.stem} {impressao(do_jogo)} {impressao(destino)} {raiz.as_posix()}"
+    linha = f"{arquivo.stem} {impressao(do_projeto)} {impressao(destino)} {raiz.as_posix()}"
     registro = central() / SUBIDAS
     linhas = _ler(registro)[0].splitlines() if registro.is_file() else [
-        "# As subidas ao acervo geral: o id, a impressão da lição do jogo, a da versão geral e a "
-        "pasta do jogo, como estavam na subida. Quem escreve é o `golem.py subir`; a régua "
+        "# As subidas ao acervo geral: o id, a impressão da lição do projeto, a da versão geral e "
+        "a pasta do projeto, como estavam na subida. Quem escreve é o `golem.py subir`; a régua "
         "compara (fase 4b)."]
 
-    def deste_jogo(l):
+    def deste_projeto(l):
         lida = _linha_de_subida(l)
         return lida is not None and lida[0] == arquivo.stem and _mesma_pasta(lida[3], raiz)
 
-    linhas = [l for l in linhas if not deste_jogo(l)] + [linha]
+    linhas = [l for l in linhas if not deste_projeto(l)] + [linha]
     _escrever(registro, "\n".join(linhas) + "\n", escritos)
     return escritos
 
@@ -798,18 +802,19 @@ USO = """uso: python3 .claude/golem.py <comando>
   aplicar            junta a receita e as linhas do golem.toml (no plugin, as do central por
                      baixo) e escreve o `model:` dos agentes e o bloco "Como o Golem trabalha aqui"
                      do AGENTS.md
-  aplicar --todos    o mesmo, em cada jogo do registro do central
+  aplicar --todos    o mesmo, em cada projeto do registro do central
   central            cria o Golem central, o que faltar ($GOLEM_CENTRAL, senão ~/Golem)
-  registrar <pasta> [--nome <nome>] [--terceiros]
-                     põe o jogo no registro do central e o liga ("ligado" no
-                     .claude/settings.local.json do jogo); o --terceiros marca o jogo como feito
-                     para um estúdio ou outra pessoa: nada dele sobe ao acervo geral
+  registrar <pasta> [--nome <nome>] [--terceiros] [--roblox]
+                     põe o projeto no registro do central e o liga ("ligado" no
+                     .claude/settings.local.json do projeto); o --terceiros marca o projeto como
+                     feito para um estúdio ou outra pessoa: nada dele sobe ao acervo geral; o
+                     --roblox marca o projeto como um jogo do Roblox (o extra Roblox)
   onde               diz a raiz do projeto, o modo, o central e de onde vem cada linha
   subir <arquivo> [--substituir] [--palavra-comum]
                      copia ao acervo geral do central a versão geral de uma lição (sem nada do
-                     projeto) e regera o índice dele; só num jogo do registro que não é para
-                     terceiros. O --palavra-comum pula só a conferência do nome do jogo e do da
-                     pasta, quando aparecem como palavra comum (o jogo "Obby" e a lição sobre
+                     projeto) e regera o índice dele; só num projeto do registro que não é para
+                     terceiros. O --palavra-comum pula só a conferência do nome do projeto e do da
+                     pasta, quando aparecem como palavra comum (o projeto "Obby" e a lição sobre
                      obbies); o caminho da pasta e as refs continuam conferidos
 """
 
@@ -834,12 +839,13 @@ def main(args=None) -> int:
     if args == ["onde"]:
         return onde()
     if args[:1] == ["registrar"]:
-        resto = [a for a in args[1:] if a != "--terceiros"]
-        terceiros = len(resto) < len(args) - 1
+        marcas = {"--terceiros", "--roblox"}
+        resto = [a for a in args[1:] if a not in marcas]
+        terceiros, roblox = "--terceiros" in args[1:], "--roblox" in args[1:]
         if len(resto) == 1:
-            return _rodar(registrar, Path(resto[0]), None, terceiros)
+            return _rodar(registrar, Path(resto[0]), None, terceiros, roblox)
         if len(resto) == 3 and resto[1] == "--nome":
-            return _rodar(registrar, Path(resto[0]), resto[2], terceiros)
+            return _rodar(registrar, Path(resto[0]), resto[2], terceiros, roblox)
     if args[:1] == ["subir"]:
         opcoes = {"--substituir", "--palavra-comum"}
         resto = [a for a in args[1:] if a not in opcoes]

@@ -48,8 +48,8 @@ PERMITIDAS = [
      "(`.claude/tests/test_conciliar.py`).",
      "no kit não há lacuna: a abertura diz que este é o do kit e onde está o modelo"),
     ('<< Uma frase: o que o projeto é e para quem. Ex.: "API de agendamento para clínicas pequenas." >>',
-     "Golem SDD: kit de spec-driven development para Claude Code e Codex, pensado para desenvolvedores de\n"
-     "Roblox iniciantes.",
+     "Golem SDD: kit de spec-driven development para Claude Code e Codex, para qualquer projeto,\n"
+     "fácil para quem começa, com um extra para o Roblox.",
      "a lacuna do projeto, preenchida com o kit"),
     ("| Código | << ex.: `src/` >> |\n"
      "| Specs | `specs/` (a constituição e uma pasta por fase) |\n"
@@ -124,10 +124,10 @@ PERMITIDAS = [
      "o kit não tem regra própria"),
     ('| Ferramental do agente | o kit: no Golem central, o plugin, fora do projeto; na cópia, a `.claude/` (skills, agentes, ganchos, régua) |',
      '| Ferramental do agente | `.claude/` (skills, agentes, ganchos, régua): a fonte |',
-     "no kit, o ferramental é a .claude/ do repositório; no jogo, o plugin"),
+     "no kit, o ferramental é a .claude/ do repositório; no projeto, o plugin"),
     ('No Golem central, as skills e os agentes vêm do plugin, instalado uma vez na máquina e ligado neste\nprojeto pelo `.claude/settings.local.json`. Na cópia, ficam versionados em `.claude/skills/` e\n`.claude/agents/`, e as cópias do Codex em `.agents/skills/` e `.codex/agents/` (ver "Convenções"):\nclonar o repositório reproduz o ambiente nos dois agentes.',
      'Versionados em `.claude/skills/` e `.claude/agents/`, e as cópias do Codex em `.agents/skills/` e\n`.codex/agents/` (no projeto que usa o kit; ver "Convenções"): clonar o repositório reproduz o\nambiente nos dois agentes.',
-     "o kit não é um jogo: as skills e os agentes dele moram na .claude/ do repositório"),
+     "o kit não é um projeto do central: as skills e os agentes dele moram na .claude/ do repositório"),
 ]
 
 

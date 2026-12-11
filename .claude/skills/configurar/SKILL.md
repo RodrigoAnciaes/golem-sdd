@@ -8,7 +8,7 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 
 **Lê:** o `golem.toml` da raiz (no Golem central, também o do central), se existir, e a linha
 `python` do `golem.local.toml`.
-**Escreve:** o `golem.toml` da raiz (no Golem central, o do central, que vale em todos os jogos). Pelo `aplicar`, escreve também o bloco "Como o Golem trabalha
+**Escreve:** o `golem.toml` da raiz (no Golem central, o do central, que vale em todos os projetos). Pelo `aplicar`, escreve também o bloco "Como o Golem trabalha
 aqui" do `AGENTS.md` e o `model:` dos agentes `revisor` e `validador`. Sem Python, com o modo sem
 Python aceito, troca à mão só a linha do gancho nesse bloco.
 **Decide:** nada sozinha. Pergunta, mostra o arquivo e só grava depois do ok. O commit é do
@@ -20,8 +20,8 @@ usuário perguntar algo que esta skill não responde.
 ## 1. Ver o que já existe
 
 Primeiro, o modo: no Golem central (o plugin), a configuração se faz uma vez, no `golem.toml` do
-central, e vale em todos os jogos; o `golem.toml` do jogo só muda o que o usuário pedir "só neste
-jogo". Na cópia (o kit dentro do projeto), é o `golem.toml` da raiz, como sempre. Sem Python também
+central, e vale em todos os projetos; o `golem.toml` do projeto só muda o que o usuário pedir "só neste
+projeto". Na cópia (o kit dentro do projeto), é o `golem.toml` da raiz, como sempre. Sem Python também
 funciona:
 
 ```bash
@@ -42,9 +42,9 @@ cat golem.toml 2>/dev/null || echo "sem golem.toml neste projeto"
 cat "${GOLEM_CENTRAL:-$HOME/Golem}/golem.toml" 2>/dev/null   # só no modo plugin
 ```
 
-No modo plugin, grave no `golem.toml` do central, salvo se o usuário pedir "só neste jogo"; diga no
+No modo plugin, grave no `golem.toml` do central, salvo se o usuário pedir "só neste projeto"; diga no
 texto da primeira pergunta em qual dos dois arquivos vai gravar e que ele pode responder "só neste
-jogo". Sem nenhum dos dois, vale a
+projeto". Sem nenhum dos dois, vale a
 receita `economico`.
 
 Se o arquivo existe, ponha-o inteiro no texto da primeira pergunta do passo 2: um texto à parte,
@@ -62,8 +62,8 @@ primeiro.
 **Nunca ofereça "o da receita"**: quem configura pela primeira vez não sabe o que a receita faz.
 Diga o valor por extenso e de qual receita ele vem, pela tabela do guia.
 
-1. **"Como o Golem deve trabalhar neste projeto?"** (no Golem central, "em todos os seus jogos?",
-   salvo com o "só neste jogo")
+1. **"Como o Golem deve trabalhar neste projeto?"** (no Golem central, "em todos os seus projetos?",
+   salvo com o "só neste projeto")
    - `economico` (recomendado): um revisor, no Sonnet, uma vez por fase; para ao fim de cada parte
      para o seu ok;
    - `so-eu`: nenhuma conversa extra; ninguém além desta conversa lê o que foi feito; para ao fim
@@ -150,7 +150,7 @@ do modo sem Python do passo 6 (ela vem aqui, uma vez só). Se ainda não houver 
 ## 5. Aplicar
 
 ```bash
-"$PY" "${CLAUDE_SKILL_DIR}/../../golem.py" aplicar            # na cópia, ou com "só neste jogo"
+"$PY" "${CLAUDE_SKILL_DIR}/../../golem.py" aplicar            # na cópia, ou com "só neste projeto"
 "$PY" "${CLAUDE_SKILL_DIR}/../../golem.py" aplicar --todos    # no plugin, com a configuração do central
 "$PY" "${CLAUDE_SKILL_DIR}/../../golem.py" onde               # de onde vem cada linha agora
 ```
@@ -159,4 +159,4 @@ do modo sem Python do passo 6 (ela vem aqui, uma vez só). Se ainda não houver 
   no texto da pergunta de correção.
 - Diga que a configuração nova vale numa **conversa nova**: o `AGENTS.md` desta já foi lido.
 - Diga o que mudou (o `golem.toml`, o `AGENTS.md`, os agentes) e que o commit é dele. No plugin,
-  mostre a saída do `onde`: ela diz, linha por linha, o que vale do central e o que vale do jogo.
+  mostre a saída do `onde`: ela diz, linha por linha, o que vale do central e o que vale do projeto.
