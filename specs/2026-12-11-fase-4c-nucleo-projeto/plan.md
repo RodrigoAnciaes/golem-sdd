@@ -79,16 +79,16 @@ fica coerente no fim do G3, e é ela inteira que vai ao merge.
 
 ## G4 — Os agentes, os documentos e os manifestos (R4, R5)
 
-- [ ] `.claude/agents/revisor.md` e `validador.md`: as seções do place passam a começar por "Só num
+- [x] `.claude/agents/revisor.md` e `validador.md`: as seções do place passam a começar por "Só num
   projeto do Roblox". O `tools:` não muda.
-- [ ] `README.md`, `WORKFLOW.md`, `docs/guia-configuracao.md`, `docs/licoes/README.md` e
+- [x] `README.md`, `WORKFLOW.md`, `docs/guia-configuracao.md`, `docs/licoes/README.md` e
   `templates/fase/validation.md`: o que o R5 diz de cada um.
-- [ ] `docs/guia-roblox.md`: a seção 2 (R4) e o "registrar um jogo".
-- [ ] `docs/licoes/o-claude-md-da-pasta-de-cima-nao-chegou-ao-jogo.md`: o texto em "projeto", com
+- [x] `docs/guia-roblox.md`: a seção 2 (R4) e o "registrar um jogo".
+- [x] `docs/licoes/o-claude-md-da-pasta-de-cima-nao-chegou-ao-jogo.md`: o texto em "projeto", com
   a nota da pasta da época (R5). O id fica, e a régua regera o índice se o gatilho mudar.
-- [ ] `.claude-plugin/plugin.json`, `marketplace.json`, `AGENTS.md` e o par dele no
+- [x] `.claude-plugin/plugin.json`, `marketplace.json`, `AGENTS.md` e o par dele no
   `test_conciliar.py`, além dos motivos `:127` e `:130` e da docstring do `test_credito.py:6`.
-- [ ] **Quem muda, varre**, com a busca do `validation.md`. O que ela achar fora da lista permitida
+- [x] **Quem muda, varre**, com a busca do `validation.md`. O que ela achar fora da lista permitida
   entra neste grupo.
 
 ## G5 — A verificação e o registro

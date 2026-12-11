@@ -3,7 +3,7 @@
   "owner": {
     "name": "Rodrigo Anciães Patelli"
   },
-  "description": "Golem SDD: spec-driven development para o Claude Code, pensado para quem começa no Roblox. Instale uma vez; ele liga só nos jogos registrados.",
+  "description": "Golem SDD: spec-driven development para o Claude Code, para qualquer projeto, fácil para quem começa, com um extra para o Roblox. Instale uma vez; ele liga só nos projetos registrados.",
   "plugins": [
     {
       "name": "golem",

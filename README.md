@@ -92,9 +92,9 @@ Windows costuma ser um atalho da loja que não roda nada).
 
 ## Instalar o Golem (uma vez)
 
-O Golem é instalado **uma vez** na máquina, como plugin do Claude Code, e liga **só nos jogos** que
+O Golem é instalado **uma vez** na máquina, como plugin do Claude Code, e liga **só nos projetos** que
 você registra. Os seus outros projetos não mudam. A configuração também se faz uma vez, na pasta do
-**Golem central** (`~/Golem`; no Windows, `C:\Users\<você>\Golem`), e vale em todos os jogos.
+**Golem central** (`~/Golem`; no Windows, `C:\Users\<você>\Golem`), e vale em todos os projetos.
 
 1. **Ponha o kit numa pasta própria**, fora do `~/Golem` e nunca numa pasta que o contenha, por
    exemplo:
@@ -105,7 +105,7 @@ você registra. Os seus outros projetos não mudam. A configuração também se 
 
    O plugin roda dessa pasta, sem cópia: atualizar o kit é atualizar a pasta (`git pull`), e vale na
    sessão seguinte. Quem desenvolve o kit aponta aqui um clone na `main`, e não a pasta em que
-   trabalha numa branch: senão, a branch pela metade chega a todos os jogos.
+   trabalha numa branch: senão, a branch pela metade chega a todos os projetos.
 
 2. **Instale o plugin** (no terminal, ou dentro de uma sessão do Claude Code, com `/plugin`):
 
@@ -117,7 +117,7 @@ você registra. Os seus outros projetos não mudam. A configuração também se 
    Na sessão, os mesmos passos são `/plugin marketplace add <a pasta do kit, por extenso>` e
    `/plugin install golem@golem` (a forma provada é a do terminal, acima). A instalação diz "This
    plugin is disabled by default": é o esperado. Ele só liga numa pasta que tenha o "ligado" do Golem, que o kit escreve ao registrar um
-   jogo.
+   projeto.
 
 3. **Crie o Golem central:**
 
@@ -125,45 +125,56 @@ você registra. Os seus outros projetos não mudam. A configuração também se 
    python3 ~/golem-kit/.claude/golem.py central
    ```
 
-   Ele cria o `~/Golem` com o `golem.toml` (a configuração de todos os jogos), o `jogos.md` (o
-   registro dos jogos), a pasta `jogos/` e o "ligado" do próprio central. Rodado de novo, diz "nada
+   Ele cria o `~/Golem` com o `golem.toml` (a configuração de todos os projetos), o `projetos.md` (o
+   registro dos projetos), a pasta `projetos/` e o "ligado" do próprio central. Rodado de novo, diz "nada
    mudou".
 
-4. **Registre o primeiro jogo** (abaixo).
+4. **Registre o primeiro projeto** (abaixo).
 
 5. **Opcional: configure o Golem.** Sem configuração, vale a receita `economico`: um revisor por
    fase, e a implementação para a cada parte para o seu ok. Para mudar, abra o Claude Code no
-   `~/Golem` (ou num jogo) e peça "configurar o Golem": a resposta vale para todos os jogos, salvo
-   se você disser "só neste jogo". As receitas e o que cada uma custa estão em
+   `~/Golem` (ou num projeto) e peça "configurar o Golem": a resposta vale para todos os projetos, salvo
+   se você disser "só neste projeto". As receitas e o que cada uma custa estão em
    `docs/guia-configuracao.md`.
 
-## Registrar um jogo
+## Registrar um projeto
 
 1. **Abra o Claude Code na pasta do Golem central** (`~/Golem`). Na primeira vez, ele pergunta se
    você confia na pasta: aceite, e só então o Golem liga ali.
-2. **Peça "registrar um jogo"** (a skill `golem:iniciar-sdd`). Ela pergunta o nome do jogo e se você
-   já tem uma pasta para ele; sem pasta, cria `~/Golem/jogos/<nome>/`. Na primeira vez, pergunta
-   também se você costuma fazer jogos para estúdios ou outras pessoas: o que se aprende num jogo
-   assim não vai ao acervo geral de lições, que todos os seus jogos leem. Depois prepara a pasta (um
-   repositório git, com o `AGENTS.md`, as lições e os modelos), põe o jogo no registro, liga o Golem
-   nele, gera o índice das lições e aplica a configuração do central ao `AGENTS.md` do jogo.
-3. **Abra uma sessão nova do Claude Code na pasta do jogo** e confie na pasta quando ele perguntar.
+2. **Peça "registrar um projeto"** (a skill `golem:iniciar-sdd`; num jogo do Roblox, "registrar um
+   jogo" também serve). Ela pergunta o nome do projeto e se você já tem uma pasta para ele; sem
+   pasta, cria `~/Golem/projetos/<nome>/`. Pergunta também se o projeto é um jogo do Roblox: com o
+   "sim", ela o prepara para o Roblox Studio (o extra Roblox, abaixo). Na primeira vez, pergunta
+   ainda se você costuma fazer projetos para estúdios ou outras pessoas: o que se aprende num
+   projeto assim não vai ao acervo geral de lições, que todos os seus projetos leem. Depois prepara
+   a pasta (um repositório git, com o `AGENTS.md`, as lições e os modelos), põe o projeto no
+   registro, liga o Golem nele, gera o índice das lições e aplica a configuração do central ao
+   `AGENTS.md` do projeto.
+3. **Abra uma sessão nova do Claude Code na pasta do projeto** e confie na pasta quando ele perguntar.
    Ali, o próximo passo é "criar a constituição" (skill `golem:constituicao`).
 
-O "ligado" vai no `.claude/settings.local.json` do jogo, fora do git. O que a `iniciar-sdd` copia
+O "ligado" vai no `.claude/settings.local.json` do projeto, fora do git. O que a `iniciar-sdd` copia
 (o `AGENTS.md`, as lições, a `specs/`, os modelos) e a linha nova do `.gitignore` ficam na pasta do
-jogo, que é um repositório git: o commit é seu, e num repositório que outras pessoas usam eles
-aparecem para elas. O registro (`~/Golem/jogos.md`) e o "ligado" são desta máquina; noutra máquina,
-registre o jogo de novo.
+projeto, que é um repositório git: o commit é seu, e num repositório que outras pessoas usam eles
+aparecem para elas. O registro (`~/Golem/projetos.md`) e o "ligado" são desta máquina; noutra máquina,
+registre o projeto de novo.
 
-**O que vai para o jogo, e o que não vai.** A pasta do jogo recebe só o que é dela: o `AGENTS.md`
+**O que vai para o projeto, e o que não vai.** A pasta do projeto recebe só o que é dela: o `AGENTS.md`
 (com as lacunas `<< >>` que você preenche), o `CLAUDE.md`, o `WORKFLOW.md`, o
 `docs/operacao-das-conversas.md`, a `docs/licoes/` (o `README.md` do formato e as lições de
 exemplo), o modelo de ADR, a `specs/`, o `CHANGELOG.md`, o modelo de PR, o `.claude/LICENSE`, o
 índice das lições, as linhas do kit no `.gitignore`, o "ligado" e, se você quiser, um `golem.toml`
-só do jogo. O resto do kit (as skills, os agentes, o gancho, a régua, os guias e os modelos) fica na
-pasta do kit. Nunca vão ao jogo: os testes do kit (`.claude/tests/`), o `docs/plano-produto.md`, a
+só do projeto. O resto do kit (as skills, os agentes, o gancho, a régua, os guias e os modelos) fica na
+pasta do kit. Nunca vão ao projeto: os testes do kit (`.claude/tests/`), o `docs/plano-produto.md`, a
 `specs/` do kit e o `AGENTS.md` e o `golem.toml` do próprio kit.
+
+**O extra Roblox**, só num projeto marcado como jogo do Roblox: o bloco "Comandos reais" do
+`AGENTS.md` trocado pelo do Roblox, o `specs/tech-stack.md`, as lições e os riscos
+(`docs/regras-de-area.md`) de `templates/roblox/`, só o que falta (o que já existe, a skill mostra e
+pergunta antes de trocar). Num projeto que não é do Roblox, nada de
+`templates/roblox/` vai. As quatro lições do Roblox do kit (as duas do Studio, a do `execute_luau`
+e a do "proibir pelo efeito") não vão a projeto nenhum do central: os gatilhos delas só casam com
+arquivos do kit. Preparar o Studio é com as suas mãos: a seção 1 do `docs/guia-roblox.md`.
 
 ## Usando com o Codex
 
@@ -324,9 +335,9 @@ Code. No Codex, você repassa as mensagens à mão, como no terminal (abaixo).
 
 ## Começar
 
-- **Jogo novo:** na pasta do Golem central (`~/Golem`), peça "registrar um jogo" (skill
-  `iniciar-sdd`). Ela prepara a pasta do jogo, cria só o que falta e liga o Golem nela; o trabalho
-  segue numa sessão nova, aberta no jogo. Na cópia (o Codex), peça "iniciar SDD neste projeto" no
+- **Projeto novo:** na pasta do Golem central (`~/Golem`), peça "registrar um projeto" (skill
+  `iniciar-sdd`). Ela prepara a pasta do projeto, cria só o que falta e liga o Golem nela; o trabalho
+  segue numa sessão nova, aberta no projeto. Na cópia (o Codex), peça "iniciar SDD neste projeto" no
   próprio projeto.
 - **Já tem a estrutura:** peça "criar a constituição" (skill `constituicao`). Ela entrevista você
   antes de escrever qualquer arquivo. Em projeto que já tem código, ela reconstrói a constituição
@@ -345,42 +356,42 @@ conversa para a gerente e o LIBERADO de volta. O método funciona igual; só o c
 ## Mapa das pastas
 
 Com o Golem central, as pastas moram em três lugares: **no kit** (a pasta do plugin, uma só na
-máquina, por exemplo `~/golem-kit`), **no central** (`~/Golem`) e **no jogo** (a pasta de cada
-jogo).
+máquina, por exemplo `~/golem-kit`), **no central** (`~/Golem`) e **no projeto** (a pasta de cada
+projeto).
 Na cópia (o Codex), o que mora no kit vai para dentro do projeto.
 
 | Pasta ou arquivo | Onde mora | O que é |
 |---|---|---|
-| `AGENTS.md` | no jogo | as regras permanentes do projeto, lidas em toda sessão |
-| `CLAUDE.md` | no jogo | o Claude Code lê este arquivo sozinho, e ele importa o `AGENTS.md` (`@AGENTS.md`); o Codex não usa. O central nunca tem um: a documentação do Claude Code diz que ele subiria para os jogos de `~/Golem/jogos/`, e nas rodadas da fase 3 não subiu (lição `o-claude-md-da-pasta-de-cima-nao-chegou-ao-jogo`); sem ele, não há dúvida |
-| `WORKFLOW.md` | no jogo | o fluxo, etapa por etapa |
-| `golem.toml` | no central, e no jogo se ele quiser | a receita e as linhas que mudam como o Golem trabalha. O do central vale em todos os jogos; o do jogo, se houver, vale por cima, linha a linha. Sem nenhum, vale a `economico` |
+| `AGENTS.md` | no projeto | as regras permanentes do projeto, lidas em toda sessão |
+| `CLAUDE.md` | no projeto | o Claude Code lê este arquivo sozinho, e ele importa o `AGENTS.md` (`@AGENTS.md`); o Codex não usa. O central nunca tem um: a documentação do Claude Code diz que ele subiria para os projetos de `~/Golem/projetos/`, e nas rodadas da fase 3 não subiu (lição `o-claude-md-da-pasta-de-cima-nao-chegou-ao-jogo`); sem ele, não há dúvida |
+| `WORKFLOW.md` | no projeto | o fluxo, etapa por etapa |
+| `golem.toml` | no central, e no projeto se ele quiser | a receita e as linhas que mudam como o Golem trabalha. O do central vale em todos os projetos; o do projeto, se houver, vale por cima, linha a linha. Sem nenhum, vale a `economico` |
 | `golem.local.toml` | no central | o caminho do Python desta máquina (a skill `diagnostico` grava); fica fora do git |
-| `jogos.md` | no central | o registro dos jogos desta máquina: o nome, a pasta, a data e se o jogo é para terceiros (um estúdio ou outra pessoa: nada dele sobe ao acervo geral) |
-| `jogos/` | no central | as pastas dos jogos que não tinham pasta própria, uma por jogo, cada uma um repositório git |
-| `.claude/settings.local.json` | no jogo e no central | o "ligado": liga o plugin naquela pasta. Fica fora do git |
+| `projetos.md` | no central | o registro dos projetos desta máquina: o nome, a pasta, a data, se o projeto é para terceiros (um estúdio ou outra pessoa: nada dele sobe ao acervo geral) e se ele é um jogo do Roblox (o extra Roblox) |
+| `projetos/` | no central | as pastas dos projetos que não tinham pasta própria, uma por projeto, cada uma um repositório git |
+| `.claude/settings.local.json` | no projeto e no central | o "ligado": liga o plugin naquela pasta. Fica fora do git |
 | `docs/guia-configuracao.md` | no kit | as receitas, o que cada linha do `golem.toml` faz e o que custa |
 | `docs/guia-roblox.md` | no kit | o Golem num jogo do Roblox sem Rojo: o Studio MCP, os modelos, os testes e como voltar atrás |
-| `docs/operacao-das-conversas.md` | no jogo | os papéis das conversas, quem decide o quê, o fecho, o merge e as travas |
-| `docs/licoes/` | no jogo, e no central | as lições: o formato no `README.md` e uma lição por arquivo. A do central é o acervo geral, que o gancho lê em todos os jogos; uma lição chega lá pela skill `licao`, com o seu ok |
-| `docs/regras-de-area.md` | no jogo | (opcional, você cria) regras que só valem para quem mexe numa área; o gancho as entrega junto com as lições. Formato no topo do `.claude/hooks/licoes_relevantes.py` do kit |
-| `docs/adr/` | no jogo | as decisões técnicas, uma por arquivo, com o modelo em `docs/adr/modelo.md` |
-| `specs/` | no jogo | a constituição e uma pasta por fase |
-| `CHANGELOG.md`, `.github/pull_request_template.md` | no jogo | o registro por data e o modelo de PR |
-| `.claude/indice/licoes.yaml` | no jogo, e no central | o índice das lições, gerado pela régua; nunca se edita à mão. O do central é o do acervo geral |
-| `.claude/indice/subidas.txt` | no central | as cópias ao acervo geral: por lição e jogo, uma impressão do texto do jogo e outra do geral, para a régua avisar quando divergem. Quem escreve é o `golem.py subir` |
-| `.claude/LICENSE` | no kit e no jogo | a licença do kit (MIT), igual ao `LICENSE` da raiz do kit; a `iniciar-sdd` a copia ao jogo |
+| `docs/operacao-das-conversas.md` | no projeto | os papéis das conversas, quem decide o quê, o fecho, o merge e as travas |
+| `docs/licoes/` | no projeto, e no central | as lições: o formato no `README.md` e uma lição por arquivo. A do central é o acervo geral, que o gancho lê em todos os projetos; uma lição chega lá pela skill `licao`, com o seu ok |
+| `docs/regras-de-area.md` | no projeto | (opcional, você cria) regras que só valem para quem mexe numa área; o gancho as entrega junto com as lições. Formato no topo do `.claude/hooks/licoes_relevantes.py` do kit |
+| `docs/adr/` | no projeto | as decisões técnicas, uma por arquivo, com o modelo em `docs/adr/modelo.md` |
+| `specs/` | no projeto | a constituição e uma pasta por fase |
+| `CHANGELOG.md`, `.github/pull_request_template.md` | no projeto | o registro por data e o modelo de PR |
+| `.claude/indice/licoes.yaml` | no projeto, e no central | o índice das lições, gerado pela régua; nunca se edita à mão. O do central é o do acervo geral |
+| `.claude/indice/subidas.txt` | no central | as cópias ao acervo geral: por lição e projeto, uma impressão do texto do projeto e outra do geral, para a régua avisar quando divergem. Quem escreve é o `golem.py subir` |
+| `.claude/LICENSE` | no kit e no projeto | a licença do kit (MIT), igual ao `LICENSE` da raiz do kit; a `iniciar-sdd` a copia ao projeto |
 | `.claude-plugin/` | no kit | o manifesto do plugin e do marketplace |
 | `.claude/skills/` | no kit | as skills do fluxo, uma pasta por skill |
 | `.claude/agents/` | no kit | os subagentes `revisor` e `validador` |
 | `.claude/hooks/` | no kit | o gancho que entrega as lições antes de uma ação |
 | `.claude/golem.py` | no kit | o `aplicar` (o bloco "Como o Golem trabalha aqui" do `AGENTS.md`, e o `model:` dos agentes na cópia), o `central`, o `registrar`, o `onde` e o `subir` (a cópia de uma lição ao acervo geral) |
-| `.claude/regua.py` | no kit | a régua: gera o índice das lições (`--gerar`) e confere que ele está em dia (`--conferir`); avisa também da ref de lição que não bate com o arquivo citado e do `AGENTS.md` acima do teto (`agents_teto`) e, no plugin, da lição do jogo que divergiu da cópia no acervo geral; no plugin, no repositório da pasta corrente; na cópia, no projeto em que está |
+| `.claude/regua.py` | no kit | a régua: gera o índice das lições (`--gerar`) e confere que ele está em dia (`--conferir`); avisa também da ref de lição que não bate com o arquivo citado e do `AGENTS.md` acima do teto (`agents_teto`) e, no plugin, da lição do projeto que divergiu da cópia no acervo geral; no plugin, no repositório da pasta corrente; na cópia, no projeto em que está |
 | `.claude/settings.json` | no kit (na cópia, no projeto) | liga o gancho quando o kit está dentro do projeto; no plugin, quem liga o gancho é o `.claude/hooks/hooks.json` |
 | `.claude/instalar_codex.py` | no kit (na cópia, no projeto) | gera as cópias do Codex (`.agents/skills/`, `.codex/agents/`, `.codex/hooks.json`) e confere que estão em dia (`--conferir`) |
 | `.agents/skills/`, `.codex/` | na cópia | (geradas pelo instalador, só para o Codex) as cópias das skills, dos agentes e do gancho |
 | `templates/` | no kit | os modelos da constituição, da spec de fase (e do formato curto, `templates/fase/curta.md`), do `AGENTS.md`, do PR, do changelog e do ADR; em `templates/roblox/`, os de um jogo do Roblox (o executor de testes, as lições e os riscos de exemplo) |
-| `.claude/tests/`, `docs/plano-produto.md`, `specs/` do kit | só no kit | os testes, o plano e as specs do próprio kit; nunca vão ao jogo |
+| `.claude/tests/`, `docs/plano-produto.md`, `specs/` do kit | só no kit | os testes, o plano e as specs do próprio kit; nunca vão ao projeto |
 
 ## O que adaptar primeiro
 
@@ -393,7 +404,7 @@ Na cópia (o Codex), o que mora no kit vai para dentro do projeto.
    no seu projeto, o que precisa de você.
 5. **O vocabulário das lições**, se as quatro áreas não servirem:
    - `AREAS_VALIDAS` e `TIPOS_VALIDOS`, no `.claude/regua.py` (no Golem central, a régua é do kit:
-     mudar ali muda para todos os jogos): os valores que a régua aceita nos
+     mudar ali muda para todos os projetos): os valores que a régua aceita nos
      campos `area` e `tipo` de uma lição (atualize junto a lista do `docs/licoes/README.md`);
    - `POR_CAMINHO` e `POR_COMANDO`, no `.claude/hooks/licoes_relevantes.py` (no Golem central,
      também do kit): que trecho de caminho
@@ -410,7 +421,7 @@ MIT, © 2026 Rodrigo Anciães Patelli. Veja o [LICENSE](LICENSE).
 Você pode usar, mudar, juntar ao seu projeto e até vender o kit. A única condição da MIT é manter o
 aviso de copyright e o texto da licença em toda cópia, ou parte substancial, do kit. Por isso:
 
-- **O `.claude/LICENSE` viaja com o kit.** A `iniciar-sdd` o copia a cada jogo, e ele vai junto na
+- **O `.claude/LICENSE` viaja com o kit.** A `iniciar-sdd` o copia a cada projeto, e ele vai junto na
   cópia. Não o apague.
 - **Cada skill, agente e script traz uma linha de crédito.** Nas skills, ela fica no campo
   `license:` do frontmatter; nos agentes, num comentário no fim; nos scripts, no topo (logo depois
@@ -418,7 +429,7 @@ aviso de copyright e o texto da licença em toda cópia, ou parte substancial, d
   junto: a linha aponta para ele, não o substitui.
 - **O que você escreve é seu.** A constituição, as specs e as lições que você escreve usam os
   modelos só como estrutura. O `AGENTS.md` e as lições de exemplo vêm do kit e ficam cobertos pelo
-  `.claude/LICENSE`, que vai com eles ao jogo.
+  `.claude/LICENSE`, que vai com eles ao projeto.
 
 Se o Golem ajudou no seu projeto, um link para o repositório no seu README é um bom jeito de dar o
 crédito. É um pedido, não uma condição.

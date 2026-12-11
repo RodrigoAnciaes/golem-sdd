@@ -46,6 +46,8 @@ teste do projeto (a seção "Comandos reais" do `AGENTS.md`). Se faltar, ache no
 
 ## Código num place do Roblox Studio
 
+Só num projeto do Roblox (o extra Roblox); nos outros, pule esta seção.
+
 Sem Rojo, o código mora no place. Os testes rodam em modo de jogo, porque em modo de edição o
 `require` devolve o módulo guardado: ligue o jogo (`start_stop_play` com `is_start: true`),
 confira no `get_studio_state` que o DataModel `Server` existe, rode o executor pelo
@@ -94,7 +96,7 @@ Head testado: <sha>, <com ou sem mudanças não commitadas>
 ```
 
 "Valida" só quando todos os critérios do grupo passaram com saída colada, a suíte está verde com o
-resumo lido e a mutação foi pega (num place com `DataStore`, pulada e dita numa linha). Qualquer
+resumo lido e a mutação foi pega (num place do Roblox com `DataStore`, pulada e dita numa linha). Qualquer
 critério reprovado, ou mutação que nenhum teste pegou, é "não valida". Item não exercitado não
 reprova sozinho, mas aparece no veredito.
 

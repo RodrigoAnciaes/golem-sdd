@@ -42,6 +42,8 @@ pelo `git diff` e pelo `plan.md`; se não der, diga o que faltou no começo do r
 
 ## Código num place do Roblox Studio
 
+Só num projeto do Roblox (o extra Roblox); nos outros, pule esta seção.
+
 Sem Rojo, o código mora no place, e não há diff no git. A conversa que chama diz quais scripts o
 grupo mexeu, pelo caminho com pontos (`game.ServerStorage.Moedas`). Leia cada um pelo
 `script_read`, com o `studio_id` que o `list_roblox_studios` dá, e compare com a spec. As

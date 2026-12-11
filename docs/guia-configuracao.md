@@ -1,7 +1,7 @@
 # Guia de configuração do Golem
 
 O Golem trabalha conforme o `golem.toml`: o da raiz do projeto ou, no Golem central, o do
-`~/Golem` (que vale em todos os jogos), com o do jogo, se houver, por cima, linha a linha. Sem
+`~/Golem` (que vale em todos os projetos), com o do projeto, se houver, por cima, linha a linha. Sem
 nenhum, vale a receita `economico`. O jeito mais fácil de mudar é pedir **"configurar o Golem"** e
 responder aos botões: a skill `configurar` escreve o arquivo e roda o `aplicar`. A configuração nova vale numa conversa
 nova.
@@ -60,12 +60,12 @@ As receitas são os recomendados do kit. Cada linha escrita no `golem.toml` vale
   (`regua.py --gerar` e `--conferir`) avisar. O arquivo entra inteiro em toda conversa. Acima do
   teto, a regra que só vale para quem mexe numa área sai para o `docs/regras-de-area.md` (a skill
   `licao` diz como). O aviso não muda o código de saída da régua.
-- **`jogos_para_terceiros`** (`sim`, `nao`; só no `golem.toml` do Golem central, e fora das
-  receitas): se você costuma fazer jogos para estúdios ou outras pessoas. A skill `iniciar-sdd`
+- **`projetos_para_terceiros`** (`sim`, `nao`; só no `golem.toml` do Golem central, e fora das
+  receitas): se você costuma fazer projetos para estúdios ou outras pessoas. A skill `iniciar-sdd`
   pergunta uma vez, no primeiro registro, e grava a linha. Com `sim`, cada registro pergunta se o
-  jogo é para terceiros (nada dele sobe ao acervo geral); com `nao`, não pergunta por jogo. Sem a
+  projeto é para terceiros (nada dele sobe ao acervo geral); com `nao`, não pergunta por projeto. Sem a
   linha, vale `nao`, e o próximo registro faz a pergunta geral.
-  Num `golem.toml` de jogo, a linha é erro. Não custa nada.
+  Num `golem.toml` de projeto, a linha é erro. Não custa nada.
 
 ## O que nenhuma receita corta
 
@@ -79,13 +79,13 @@ Abra o `golem.toml`, tire o `#` da linha que quiser mudar (ou escreva-a) e rode:
 
 ```bash
 python3 .claude/golem.py aplicar                          # na cópia (o kit dentro do projeto)
-python3 <pasta do kit>/.claude/golem.py aplicar --todos   # no Golem central: todos os jogos
-python3 <pasta do kit>/.claude/golem.py aplicar           # no central, só o jogo da pasta
+python3 <pasta do kit>/.claude/golem.py aplicar --todos   # no Golem central: todos os projetos
+python3 <pasta do kit>/.claude/golem.py aplicar           # no central, só o projeto da pasta
 ```
 
-No Golem central, o `golem.toml` é o de `~/Golem`, e vale em todos os jogos; o `golem.toml` de um
-jogo, se houver, vale por cima, linha a linha, e o `aplicar --todos` refaz o bloco de cada jogo do
-registro. O `python3 <pasta do kit>/.claude/golem.py onde`, rodado num jogo, diz de onde vem cada
+No Golem central, o `golem.toml` é o de `~/Golem`, e vale em todos os projetos; o `golem.toml` de um
+projeto, se houver, vale por cima, linha a linha, e o `aplicar --todos` refaz o bloco de cada projeto do
+registro. O `python3 <pasta do kit>/.claude/golem.py onde`, rodado num projeto, diz de onde vem cada
 linha.
 
 No Windows, `python` ou `py -3` no lugar de `python3`. Um valor errado faz o `aplicar` parar sem

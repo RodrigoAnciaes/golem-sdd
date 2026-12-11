@@ -54,7 +54,7 @@ licoes:
     area: "processo"
     tipo: "premissa-falsa"
     data: "2026-11-22"
-    gatilho: "a spec da fase 3 leu na documentação que o CLAUDE.md sobe a toda pasta acima e tirou disso que o do Golem central chegaria a cada jogo de ~/Golem/jogos/"
+    gatilho: "a spec da fase 3 leu na documentação que o CLAUDE.md sobe a toda pasta acima e tirou disso que o do Golem central chegaria a cada projeto de ~/Golem/jogos/ (a pasta que hoje é projetos/)"
     gatilhos: ["(^|/)CLAUDE\\.md$", "\\.claude-plugin/"]
     arquivo: docs/licoes/o-claude-md-da-pasta-de-cima-nao-chegou-ao-jogo.md
   o-git-bash-troca-o-barra-c-do-cmd-por-c:

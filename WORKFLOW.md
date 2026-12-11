@@ -16,9 +16,9 @@ preparar → constituição → spec da fase → implementar por grupos → vali
 
 | | |
 |---|---|
-| **Skill** | `iniciar-sdd` ("registrar um jogo", na pasta do Golem central; na cópia, "iniciar SDD neste projeto") |
-| **Entra** | o nome do jogo e a pasta dele, ou o repositório como está |
-| **Sai** | a pasta do jogo com `specs/`, `AGENTS.md`, as lições, `CHANGELOG.md` e o modelo de PR, **só o que falta**; no Golem central, também o jogo no registro e o plugin ligado nele |
+| **Skill** | `iniciar-sdd` ("registrar um projeto", na pasta do Golem central; na cópia, "iniciar SDD neste projeto") |
+| **Entra** | o nome do projeto, a pasta dele e se ele é um jogo do Roblox, ou o repositório como está |
+| **Sai** | a pasta do projeto com `specs/`, `AGENTS.md`, as lições, `CHANGELOG.md` e o modelo de PR, **só o que falta**; no Golem central, também o projeto no registro e o plugin ligado nele e, num jogo do Roblox, o extra Roblox (os modelos de `templates/roblox/`) |
 | **O usuário decide** | o que fazer com o que já existe: a skill nunca sobrescreve `AGENTS.md` nem `specs/`; ela propõe a junção |
 
 ---

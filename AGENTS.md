@@ -9,8 +9,8 @@ tarefa, em qualquer conversa. Este é o `AGENTS.md` do kit. O modelo que o usuá
 
 ## O projeto
 
-Golem SDD: kit de spec-driven development para Claude Code e Codex, pensado para desenvolvedores de
-Roblox iniciantes.
+Golem SDD: kit de spec-driven development para Claude Code e Codex, para qualquer projeto,
+fácil para quem começa, com um extra para o Roblox.
 
 | O quê | Onde |
 |---|---|

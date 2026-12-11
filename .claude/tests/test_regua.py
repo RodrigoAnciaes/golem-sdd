@@ -304,7 +304,7 @@ def test_a_ref_que_nao_bate_da_o_aviso(acervo, item, esperado):
     "alvo.py, a descrição sem linha",
     "a correção do usuário, 2026-11-21: «alvo.py:99»",
     "pytest: -q diminui a verbosidade",
-    "game.ServerStorage.Moedas (o script do place)",
+    "game.ServerStorage.Moedas (o script do place do Roblox)",
 ])
 def test_a_ref_em_dia_e_a_prosa_nao_dao_aviso(acervo, item):
     _com_refs(acervo, "com-ref", [f"'{item}'"])

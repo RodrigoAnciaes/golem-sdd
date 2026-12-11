@@ -5,7 +5,7 @@ area: processo
 tipo: premissa-falsa
 origem: kit
 custo: "uma premissa da spec da fase 3, apoiada na documentação, refutada por 4 rodadas com login (a decisão ficou)"
-gatilho: "a spec da fase 3 leu na documentação que o CLAUDE.md sobe a toda pasta acima e tirou disso que o do Golem central chegaria a cada jogo de ~/Golem/jogos/"
+gatilho: "a spec da fase 3 leu na documentação que o CLAUDE.md sobe a toda pasta acima e tirou disso que o do Golem central chegaria a cada projeto de ~/Golem/jogos/ (a pasta que hoje é projetos/)"
 refs:
   - "specs/2026-11-21-fase-3-fundacao-central/validation.md (L4 e L5)"
   - "specs/2026-11-21-fase-3-fundacao-central/requirements.md (R3, o central sem CLAUDE.md)"
@@ -19,11 +19,12 @@ aberta nele, porque a documentação do Claude Code diz que ele lê o `CLAUDE.md
 working directory and every directory above it".
 
 **O que é:** no Claude Code 2.1.330, com um `CLAUDE.md` com uma marca no Golem central, a marca não
-chegou a nenhuma sessão aberta num jogo de `~/Golem/jogos/`: nem num jogo com git, nem numa pasta
-sem git, nem no `-p`, nem no modo interativo depois de aceitar a confiança na pasta (4 rodadas). Ela
+chegou a nenhuma sessão aberta num projeto de `~/Golem/jogos/` (a pasta que hoje é `projetos/`):
+nem num projeto com git, nem numa pasta sem git, nem no `-p`, nem no modo interativo depois de
+aceitar a confiança na pasta (4 rodadas). Ela
 também não aparece no texto que foi ao modelo, gravado na transcrição. O motivo não se conferiu, e
 não houve rodada de controle (a mesma marca num `CLAUDE.md` que com certeza é lido, como o do
-próprio jogo); as rodadas foram numa configuração do Claude Code à parte, dentro de `%TEMP%`.
+próprio projeto); as rodadas foram numa configuração do Claude Code à parte, dentro de `%TEMP%`.
 
 **Como perceber da próxima vez:**
 1. Antes de desenhar em cima de como o Claude Code carrega um arquivo (o `CLAUDE.md`, uma skill, um
