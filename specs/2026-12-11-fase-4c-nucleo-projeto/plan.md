@@ -18,7 +18,7 @@ fica coerente no fim do G3, e é ela inteira que vai ao merge.
 
 ## G1 — O registro e o central (R1)
 
-- [ ] `.claude/golem.py`:
+- [x] `.claude/golem.py`:
   - `REGISTRO = "projetos.md"`, a pasta `projetos/` no `criar_central`, o título e o comentário do
     cabeçalho;
   - o cabeçalho de cinco colunas, com `Roblox`. O `_linha_do_registro` lê só as linhas de cinco
@@ -30,12 +30,12 @@ fica coerente no fim do G3, e é ela inteira que vai ao merge.
   - o `onde`, com a linha `roblox`;
   - a mensagem do `game.…` no `_cita_o_projeto`: "cita um script do place do Roblox";
   - as mensagens, o `USO`, as docstrings, os comentários e os nomes internos passam a "projeto".
-- [ ] `.claude/tests/conftest.py`: o `plugin.jogo` passa a `plugin.projeto`, e a docstring da
+- [x] `.claude/tests/conftest.py`: o `plugin.jogo` passa a `plugin.projeto`, e a docstring da
   árvore `Plugin` muda junto.
-- [ ] `.claude/tests/test_golem.py`, `test_regua.py`, `test_gancho.py` e `test_plugin.py`: os
+- [x] `.claude/tests/test_golem.py`, `test_regua.py`, `test_gancho.py` e `test_plugin.py`: os
   nomes no disco (`projetos.md`, `projetos/`, `projetos_para_terceiros`), o cabeçalho, as mensagens
   que eles conferem, os nomes dos testes e o fixture. Os testes do Studio MCP ficam.
-- [ ] Testes novos e trocados no `test_golem.py`:
+- [x] Testes novos e trocados no `test_golem.py`:
   - o `central` cria o `projetos.md`, com o cabeçalho de cinco colunas, e a `projetos/`, e não cria
     nem o `jogos.md` nem a `jogos/`;
   - o `registrar --roblox` marca `sim` na coluna `Roblox`. Rodado de novo sem ele, a marca fica, e a

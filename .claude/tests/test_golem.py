@@ -55,12 +55,12 @@ def test_le_arquivo_em_crlf(tmp_path):
 def test_sem_golem_toml_vale_a_economico(tmp_path):
     c = golem.configuracao(tmp_path)
     # A tabela do R3 da spec da fase 1, escrita aqui por extenso de propósito (com o
-    # `agents_teto` do R3 da fase 4, e a `jogos_para_terceiros` da fase 4b, fora das receitas).
+    # `agents_teto` do R3 da fase 4, e a `projetos_para_terceiros` da fase 4b, fora das receitas).
     assert c == {"receita": "economico", "revisor": "sempre", "revisor_quando": "por_fase",
                  "modelo_revisor": "sonnet", "validador": "nunca", "modelo_validador": "opus",
                  "guardiao": "nunca", "parar_a_cada_parte": "sempre", "conversas": "uma",
                  "gancho": "ligado", "gancho_teto": 2, "agents_teto": 3000,
-                 "jogos_para_terceiros": "nao"}
+                 "projetos_para_terceiros": "nao"}
 
 
 def test_linha_vale_mais_que_a_receita(tmp_path):
@@ -137,7 +137,7 @@ def test_aplicar_escreve_o_model_dos_dois_agentes(copia_do_kit):
     assert golem.aplicar(copia_do_kit) == 0
 
     r = (agentes / "revisor.md").read_bytes().decode("utf-8")
-    # A linha `tools:` sai inteira (com as ferramentas do Studio, fase 2) e o `model:` vem depois.
+    # A linha `tools:` sai inteira (com as ferramentas do Studio do Roblox, fase 2) e o `model:` vem depois.
     assert f"\n{tools}\r\nmodel: haiku\r\n---\r\n" in r, r[:600]
     assert "\n" not in r.replace("\r\n", ""), "o CRLF do revisor se perdeu"
     v = (agentes / "validador.md").read_bytes().decode("utf-8")
@@ -248,19 +248,19 @@ def _golem_de(kit: Path):
     return carregar(f"golem_{abs(hash(str(kit)))}", kit / ".claude" / "golem.py")
 
 
-def test_a_configuracao_do_jogo_vale_por_cima_da_do_central(plugin, monkeypatch):
+def test_a_configuracao_do_projeto_vale_por_cima_da_do_central(plugin, monkeypatch):
     monkeypatch.setenv("GOLEM_CENTRAL", str(plugin.central))
     g = _golem_de(plugin.kit)
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text('receita = "completo"\nrevisor = "nunca"\n',
                                                encoding="utf-8")
-    c = g.configuracao(plugin.jogo)
+    c = g.configuracao(plugin.projeto)
     assert (c["receita"], c["revisor"], c["modelo_revisor"]) == ("completo", "nunca", "opus")
-    (plugin.jogo / "golem.toml").write_text('revisor = "perguntar"\n', encoding="utf-8")
-    assert g.configuracao(plugin.jogo)["revisor"] == "perguntar"
-    (plugin.jogo / "golem.toml").write_text('receita = "so-eu"\n', encoding="utf-8")
-    c = g.configuracao(plugin.jogo)
-    # a receita do jogo vence a do central; a linha do central vence a receita
+    (plugin.projeto / "golem.toml").write_text('revisor = "perguntar"\n', encoding="utf-8")
+    assert g.configuracao(plugin.projeto)["revisor"] == "perguntar"
+    (plugin.projeto / "golem.toml").write_text('receita = "so-eu"\n', encoding="utf-8")
+    c = g.configuracao(plugin.projeto)
+    # a receita do projeto vence a do central; a linha do central vence a receita
     assert (c["receita"], c["revisor"], c["modelo_revisor"]) == ("so-eu", "nunca", "sonnet")
 
 
@@ -270,7 +270,7 @@ def test_fora_do_modo_plugin_o_golem_toml_do_central_e_ignorado(copia_do_kit, pl
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text('revisor = "nunca"\n', encoding="utf-8")
     g = _golem_de(copia_do_kit)            # a cópia não tem o manifesto do plugin
-    assert g.configuracao(plugin.jogo)["revisor"] == "sempre"
+    assert g.configuracao(plugin.projeto)["revisor"] == "sempre"
     assert g.configuracao(copia_do_kit)["revisor"] == "sempre"
     # o kit COM o manifesto, com a raiz nele mesmo (quem desenvolve o kit): também ignora
     assert _golem_de(plugin.kit).configuracao(plugin.kit)["revisor"] == "sempre"
@@ -281,32 +281,32 @@ def test_o_teto_do_gancho_vem_do_central_e_cai_no_padrao_com_erro(plugin, monkey
     g = _golem_de(plugin.kit)
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text("gancho_teto = 3\n", encoding="utf-8")
-    assert g.teto_do_gancho(plugin.jogo) == 3
+    assert g.teto_do_gancho(plugin.projeto) == 3
     (plugin.central / "golem.toml").write_text("isto nao e toml\n", encoding="utf-8")
-    assert g.teto_do_gancho(plugin.jogo) == golem.RECEITAS[golem.PADRAO]["gancho_teto"]
+    assert g.teto_do_gancho(plugin.projeto) == golem.RECEITAS[golem.PADRAO]["gancho_teto"]
 
 
-def test_o_aplicar_do_kit_trabalha_no_jogo_e_acusa_o_central_com_erro(plugin):
-    (plugin.jogo / "AGENTS.md").write_text("# Regras\n", encoding="utf-8")
+def test_o_aplicar_do_kit_trabalha_no_projeto_e_acusa_o_central_com_erro(plugin):
+    (plugin.projeto / "AGENTS.md").write_text("# Regras\n", encoding="utf-8")
     agentes_antes = (plugin.kit / ".claude" / "agents" / "revisor.md").read_bytes()
     r = plugin.rodar("golem.py", "aplicar")
     assert r.returncode == 0, r.stdout + r.stderr
-    texto = (plugin.jogo / "AGENTS.md").read_text(encoding="utf-8")
+    texto = (plugin.projeto / "AGENTS.md").read_text(encoding="utf-8")
     assert golem.INICIO in texto and 'o guia vem com o kit (peça "configurar o Golem")' in texto
-    assert "docs/guia-configuracao.md" not in texto, "o guia não vai ao jogo"
+    assert "docs/guia-configuracao.md" not in texto, "o guia não vai ao projeto"
     assert "o agente mora no kit, e o modelo vai na chamada" in r.stdout, r.stdout
     assert (plugin.kit / ".claude" / "agents" / "revisor.md").read_bytes() == agentes_antes
-    assert (plugin.jogo / ".claude" / "indice" / "licoes.yaml").is_file()   # a régua, no fixture
+    assert (plugin.projeto / ".claude" / "indice" / "licoes.yaml").is_file()   # a régua, no fixture
     assert not (plugin.kit / ".claude" / "indice").exists()
-    sobras = [p.name for p in (plugin.jogo / ".claude").rglob("*.py")]
-    assert sobras == [], f"o jogo ganhou script do kit: {sobras}"
+    sobras = [p.name for p in (plugin.projeto / ".claude").rglob("*.py")]
+    assert sobras == [], f"o projeto ganhou script do kit: {sobras}"
 
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text("revisor = talvez\n", encoding="utf-8")
-    antes = (plugin.jogo / "AGENTS.md").read_bytes()
+    antes = (plugin.projeto / "AGENTS.md").read_bytes()
     r = plugin.rodar("golem.py", "aplicar")
     assert r.returncode == 1 and f"{plugin.central.as_posix()}/golem.toml:1" in r.stdout, r.stdout
-    assert (plugin.jogo / "AGENTS.md").read_bytes() == antes
+    assert (plugin.projeto / "AGENTS.md").read_bytes() == antes
 
 
 def test_a_regua_e_o_aplicar_do_kit_fora_de_um_git_trabalham_na_pasta_corrente(plugin, tmp_path):
@@ -336,7 +336,7 @@ def test_o_central_segue_o_golem_central_senao_o_home(monkeypatch, tmp_path):
     assert golem.central() == Path.home() / "Golem"
 
 
-# ------------------------------------------- o central e o registro dos jogos (fase 3, G3)
+# ------------------------------------------- o central e o registro dos projetos (fase 3, G3)
 
 
 def _git(pasta: Path, *args) -> subprocess.CompletedProcess:
@@ -348,8 +348,10 @@ def test_o_central_nasce_com_as_quatro_pecas_e_sem_claude_md(plugin):
     r = plugin.rodar("golem.py", "central")
     assert r.returncode == 0 and "4 arquivo(s) mudaram" in r.stdout, r.stdout + r.stderr
     c = plugin.central
-    assert (c / "golem.toml").is_file() and (c / "jogos").is_dir()
-    assert "| Jogo | Pasta | Registrado em |" in (c / "jogos.md").read_text(encoding="utf-8")
+    assert (c / "golem.toml").is_file() and (c / "projetos").is_dir()
+    assert "| Projeto | Pasta | Registrado em |" in (c / "projetos.md").read_text(encoding="utf-8")
+    # Sem migração (fase 4c): o central não cria nem lê o registro e a pasta de antes.
+    assert not (c / "jogos.md").exists() and not (c / "jogos").exists()
     ligado = json.loads((c / ".claude" / "settings.local.json").read_text(encoding="utf-8"))
     assert ligado == {"enabledPlugins": {"golem@golem": True}}
     assert not list(c.rglob("CLAUDE.md")), "o central não pode ter CLAUDE.md (R3 da fase 3)"
@@ -357,26 +359,26 @@ def test_o_central_nasce_com_as_quatro_pecas_e_sem_claude_md(plugin):
     assert r.returncode == 0 and "nada mudou" in r.stdout, r.stdout
 
 
-def test_o_registrar_poe_o_jogo_no_registro_e_o_liga_uma_vez(plugin):
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--nome", "Meu Jogo")
+def test_o_registrar_poe_o_projeto_no_registro_e_o_liga_uma_vez(plugin):
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--nome", "Meu Projeto")
     assert r.returncode == 0, r.stdout + r.stderr
-    linhas = [l for l in (plugin.central / "jogos.md").read_text(encoding="utf-8").splitlines()
-              if l.startswith("| Meu Jogo |")]
-    assert len(linhas) == 1 and plugin.jogo.resolve().as_posix() in linhas[0], linhas
-    ligado = json.loads((plugin.jogo / ".claude" / "settings.local.json").read_text(encoding="utf-8"))
+    linhas = [l for l in (plugin.central / "projetos.md").read_text(encoding="utf-8").splitlines()
+              if l.startswith("| Meu Projeto |")]
+    assert len(linhas) == 1 and plugin.projeto.resolve().as_posix() in linhas[0], linhas
+    ligado = json.loads((plugin.projeto / ".claude" / "settings.local.json").read_text(encoding="utf-8"))
     assert ligado["enabledPlugins"]["golem@golem"] is True
     assert not list(plugin.central.rglob("CLAUDE.md"))
-    antes = (plugin.central / "jogos.md").read_bytes()
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo))
+    antes = (plugin.central / "projetos.md").read_bytes()
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto))
     assert r.returncode == 0 and "nada mudou" in r.stdout, r.stdout
-    assert (plugin.central / "jogos.md").read_bytes() == antes
+    assert (plugin.central / "projetos.md").read_bytes() == antes
 
 
-def test_o_registrar_tira_o_ligado_do_git_do_jogo(plugin, tmp_path):
+def test_o_registrar_tira_o_ligado_do_git_do_projeto(plugin, tmp_path):
     """Sem `.gitignore`, ele o cria; com um sem a linha, a acrescenta uma vez só."""
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo))
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto))
     assert r.returncode == 0, r.stdout + r.stderr
-    assert _git(plugin.jogo, "check-ignore", ".claude/settings.local.json").returncode == 0
+    assert _git(plugin.projeto, "check-ignore", ".claude/settings.local.json").returncode == 0
 
     outro = tmp_path / "outro"
     outro.mkdir()
@@ -389,74 +391,74 @@ def test_o_registrar_tira_o_ligado_do_git_do_jogo(plugin, tmp_path):
     assert _git(outro, "check-ignore", ".claude/settings.local.json").returncode == 0
 
 
-def test_um_jogo_chamado_jogo_nao_e_lido_como_o_cabecalho(plugin, tmp_path):
-    pasta = tmp_path / "outros" / "Jogo"   # a "jogo" do fixture é a mesma pasta no Windows
+def test_um_projeto_chamado_projeto_nao_e_lido_como_o_cabecalho(plugin, tmp_path):
+    pasta = tmp_path / "outros" / "Projeto"   # a `projeto` do fixture é a mesma pasta no Windows
     pasta.mkdir(parents=True)
     for _ in range(2):
         assert plugin.rodar("golem.py", "registrar", str(pasta)).returncode == 0
-    texto = (plugin.central / "jogos.md").read_text(encoding="utf-8")
-    assert texto.count(f"| Jogo | {pasta.resolve().as_posix()} |") == 1, texto
+    texto = (plugin.central / "projetos.md").read_text(encoding="utf-8")
+    assert texto.count(f"| Projeto | {pasta.resolve().as_posix()} |") == 1, texto
     (pasta / "AGENTS.md").write_text("# Regras\n", encoding="utf-8")
     r = plugin.rodar("golem.py", "aplicar", "--todos")
-    assert f"== Jogo ({pasta.resolve().as_posix()})" in r.stdout, r.stdout
+    assert f"== Projeto ({pasta.resolve().as_posix()})" in r.stdout, r.stdout
 
 
 def test_o_registrar_guarda_o_fim_de_linha_do_gitignore(plugin):
-    (plugin.jogo / ".gitignore").write_bytes(b"node_modules/\r\n*.log\r\n")
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo)).returncode == 0
-    bruto = (plugin.jogo / ".gitignore").read_bytes()
+    (plugin.projeto / ".gitignore").write_bytes(b"node_modules/\r\n*.log\r\n")
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto)).returncode == 0
+    bruto = (plugin.projeto / ".gitignore").read_bytes()
     assert bruto.startswith(b"node_modules/\r\n*.log\r\n") and b".claude/settings.local.json\r\n" in bruto
     assert b"\n" not in bruto.replace(b"\r\n", b""), "uma linha ficou em LF"
 
 
 def test_o_registrar_guarda_as_outras_chaves_do_settings_local(plugin):
-    arquivo = plugin.jogo / ".claude" / "settings.local.json"
+    arquivo = plugin.projeto / ".claude" / "settings.local.json"
     arquivo.parent.mkdir(exist_ok=True)
     arquivo.write_text(json.dumps({"permissions": {"allow": ["Bash(ls)"]},
                                    "enabledPlugins": {"outro@mkt": False}}), encoding="utf-8")
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo)).returncode == 0
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto)).returncode == 0
     dados = json.loads(arquivo.read_text(encoding="utf-8"))
     assert dados["permissions"] == {"allow": ["Bash(ls)"]}
     assert dados["enabledPlugins"] == {"outro@mkt": False, "golem@golem": True}
 
 
 def test_o_registrar_com_o_settings_local_quebrado_nao_escreve_nada(plugin):
-    arquivo = plugin.jogo / ".claude" / "settings.local.json"
+    arquivo = plugin.projeto / ".claude" / "settings.local.json"
     arquivo.parent.mkdir(exist_ok=True)
     arquivo.write_text("{ quebrado", encoding="utf-8")
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo))
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto))
     assert r.returncode == 1 and "settings.local.json" in r.stdout and "Nada foi escrito" in r.stdout
     assert arquivo.read_text(encoding="utf-8") == "{ quebrado"
-    assert not plugin.central.exists() and not (plugin.jogo / ".gitignore").exists()
+    assert not plugin.central.exists() and not (plugin.projeto / ".gitignore").exists()
 
 
 def test_o_registrar_recusa_o_nome_com_barra_vertical(plugin):
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--nome", "um|dois")
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--nome", "um|dois")
     assert r.returncode == 1 and "`|`" in r.stdout, r.stdout
     assert not plugin.central.exists()
 
 
-def test_o_aplicar_todos_passa_em_cada_jogo_e_segue_sem_o_que_sumiu(plugin, tmp_path):
-    jogos = []
+def test_o_aplicar_todos_passa_em_cada_projeto_e_segue_sem_o_que_sumiu(plugin, tmp_path):
+    projetos = []
     for nome in ("a", "sumiu", "b"):
-        pasta = tmp_path / f"jogo-{nome}"
+        pasta = tmp_path / f"projeto-{nome}"
         pasta.mkdir()
         (pasta / "AGENTS.md").write_text("# Regras\n", encoding="utf-8")
         assert plugin.rodar("golem.py", "registrar", str(pasta)).returncode == 0
-        jogos.append(pasta)
-    shutil.rmtree(jogos[1])
+        projetos.append(pasta)
+    shutil.rmtree(projetos[1])
     (plugin.central / "golem.toml").write_text('revisor = "nunca"\n', encoding="utf-8")
     r = plugin.rodar("golem.py", "aplicar", "--todos")
     assert r.returncode == 0, r.stdout + r.stderr
-    for pasta in (jogos[0], jogos[2]):      # o de depois do sumido também
+    for pasta in (projetos[0], projetos[2]):      # o de depois do sumido também
         assert "- **Revisor:** nunca." in (pasta / "AGENTS.md").read_text(encoding="utf-8")
-    assert "pulado   jogo-sumiu" in r.stdout, r.stdout
+    assert "pulado   projeto-sumiu" in r.stdout, r.stdout
 
 
 def test_o_onde_diz_o_modo_e_de_onde_vem_cada_linha(plugin, copia_do_kit):
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text('revisor = "nunca"\n', encoding="utf-8")
-    (plugin.jogo / "golem.toml").write_text('validador = "sempre"\n', encoding="utf-8")
+    (plugin.projeto / "golem.toml").write_text('validador = "sempre"\n', encoding="utf-8")
     r = plugin.rodar("golem.py", "onde")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "modo     plugin" in r.stdout and plugin.central.as_posix() in r.stdout
@@ -473,11 +475,11 @@ def test_o_onde_diz_o_modo_e_de_onde_vem_cada_linha(plugin, copia_do_kit):
 
 
 def _registro(plugin) -> str:
-    return (plugin.central / "jogos.md").read_text(encoding="utf-8")
+    return (plugin.central / "projetos.md").read_text(encoding="utf-8")
 
 
 def _versao(pasta: Path, ident: str, refs=("x",), corpo: str = "") -> Path:
-    """A versão geral de uma lição, numa pasta fora do jogo (como a `licao` a grava)."""
+    """A versão geral de uma lição, numa pasta fora do projeto (como a `licao` a grava)."""
     pasta.mkdir(parents=True, exist_ok=True)
     arq = pasta / f"{ident}.md"
     arq.write_text(
@@ -489,61 +491,116 @@ def _versao(pasta: Path, ident: str, refs=("x",), corpo: str = "") -> Path:
     return arq
 
 
-def test_o_cabecalho_novo_tem_a_coluna_para_terceiros(plugin):
+def _marcas(plugin, pasta: Path) -> list:
+    """As células `Para terceiros` e `Roblox` da linha de `pasta` no `projetos.md`."""
+    linhas = [l for l in _registro(plugin).splitlines() if f" | {pasta.resolve().as_posix()} | " in l]
+    assert len(linhas) == 1, _registro(plugin)
+    return [c.strip() for c in linhas[0].strip().strip("|").split("|")][3:]
+
+
+def test_o_cabecalho_novo_tem_as_colunas_para_terceiros_e_roblox(plugin):
     assert plugin.rodar("golem.py", "central").returncode == 0
-    assert "| Jogo | Pasta | Registrado em | Para terceiros |\n|---|---|---|---|\n" in _registro(plugin)
-
-
-def test_o_registro_de_tres_colunas_e_lido_e_passa_a_quatro(plugin, tmp_path):
-    plugin.central.mkdir()
-    velho = tmp_path / "velho"
-    velho.mkdir()
-    (plugin.central / "jogos.md").write_text(
-        "# Os jogos do Golem\n\n| Jogo | Pasta | Registrado em |\n|---|---|---|\n"
-        f"| Velho | {velho.resolve().as_posix()} | 2026-11-21 |\n", encoding="utf-8")
-    g = carregar("golem_registro", plugin.kit / ".claude" / "golem.py")
-    with pytest.MonkeyPatch.context() as mp:
-        mp.setenv("GOLEM_CENTRAL", str(plugin.central))
-        assert g.ler_registro() == [("Velho", velho.resolve().as_posix(), "2026-11-21", "não")]
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--nome", "Novo").returncode == 0
-    texto = _registro(plugin)
-    assert "| Jogo | Pasta | Registrado em | Para terceiros |\n|---|---|---|---|\n" in texto
-    assert f"| Velho | {velho.resolve().as_posix()} | 2026-11-21 | não |" in texto
-    assert f"| Novo | {plugin.jogo.resolve().as_posix()} |" in texto and texto.endswith(" | não |\n")
-    assert "| Registrado em |\n" not in texto
+    assert ("| Projeto | Pasta | Registrado em | Para terceiros | Roblox |\n|---|---|---|---|---|\n"
+            in _registro(plugin))
 
 
 def test_o_registrar_com_terceiros_marca_e_sem_ele_nao_desmarca(plugin):
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--nome", "A").returncode == 0
-    assert _registro(plugin).count(" | não |") == 1
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--terceiros")
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--nome", "A").returncode == 0
+    assert _marcas(plugin, plugin.projeto) == ["não", "não"]
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--terceiros")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert _registro(plugin).count(" | sim |") == 1 and " | não |" not in _registro(plugin)
+    assert _marcas(plugin, plugin.projeto) == ["sim", "não"]
     antes = _registro(plugin)
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo))
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto))
     assert r.returncode == 0 and "nada mudou" in r.stdout, r.stdout
     assert _registro(plugin) == antes
-    assert _registro(plugin).count(plugin.jogo.resolve().as_posix()) == 1
+    assert _registro(plugin).count(plugin.projeto.resolve().as_posix()) == 1
 
 
-def test_a_chave_jogos_para_terceiros(plugin, tmp_path):
+def test_o_registrar_com_roblox_marca_e_sem_ele_nao_desmarca(plugin):
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--roblox")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert _marcas(plugin, plugin.projeto) == ["não", "sim"]
+    antes = _registro(plugin)
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto))
+    assert r.returncode == 0 and "nada mudou" in r.stdout, r.stdout
+    assert _registro(plugin) == antes
+    # Já registrado sem a marca: o --roblox marca a linha que existe, sem duplicá-la.
+    outro = plugin.projeto.parent / "outro"
+    outro.mkdir()
+    assert plugin.rodar("golem.py", "registrar", str(outro)).returncode == 0
+    assert _marcas(plugin, outro) == ["não", "não"]
+    assert plugin.rodar("golem.py", "registrar", str(outro), "--roblox").returncode == 0
+    assert _marcas(plugin, outro) == ["não", "sim"]
+    assert _marcas(plugin, plugin.projeto) == ["não", "sim"]
+
+
+def test_o_registrar_com_roblox_terceiros_e_nome_juntos(plugin):
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--roblox", "--nome", "Obby",
+                     "--terceiros")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert f"| Obby | {plugin.projeto.resolve().as_posix()} |" in _registro(plugin)
+    assert _marcas(plugin, plugin.projeto) == ["sim", "sim"]
+
+
+@pytest.mark.parametrize("escrito, vale", [("Sim", "sim"), ("SIM", "sim"), ("talvez", "não"),
+                                           ("", "não"), ("s", "não"), ("não", "não")])
+def test_na_coluna_roblox_so_sim_vale_sim(plugin, escrito, vale):
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto)).returncode == 0
+    arq = plugin.central / "projetos.md"
+    arq.write_text(arq.read_text(encoding="utf-8").replace(" | não |\n", f" | {escrito} |\n"),
+                   encoding="utf-8")
+    assert arq.read_text(encoding="utf-8").endswith(f" | não | {escrito} |\n")
+    g = carregar("golem_roblox", plugin.kit / ".claude" / "golem.py")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("GOLEM_CENTRAL", str(plugin.central))
+        assert g.ler_registro()[0][4] == vale
+    assert f"roblox: {vale}" in plugin.rodar("golem.py", "onde").stdout
+
+
+def test_a_linha_de_quatro_colunas_nao_e_lida(plugin, tmp_path):
+    """Sem migração (fase 4c): só a linha de cinco células é do registro."""
+    plugin.central.mkdir()
+    velho = tmp_path / "velho"
+    velho.mkdir()
+    (plugin.central / "projetos.md").write_text(
+        "| Projeto | Pasta | Registrado em | Para terceiros |\n|---|---|---|---|\n"
+        f"| Velho | {velho.resolve().as_posix()} | 2026-11-21 | não |\n", encoding="utf-8")
+    g = carregar("golem_quatro", plugin.kit / ".claude" / "golem.py")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("GOLEM_CENTRAL", str(plugin.central))
+        assert g.ler_registro() == []
+
+
+def test_a_chave_antiga_jogos_para_terceiros_e_desconhecida(plugin):
+    """Sem migração (fase 4c): a chave de antes sai com o erro de qualquer chave que não existe."""
+    escrever(plugin.central, 'jogos_para_terceiros = "sim"\n')
+    r = plugin.rodar("golem.py", "onde")
+    assert r.returncode == 1 and "a chave `jogos_para_terceiros` não existe" in r.stdout, r.stdout
+
+
+def test_a_chave_projetos_para_terceiros(plugin, tmp_path):
     g = carregar("golem_chave", plugin.kit / ".claude" / "golem.py")
     with pytest.MonkeyPatch.context() as mp:
         mp.setenv("GOLEM_CENTRAL", str(plugin.central))
-        assert g.configuracao(plugin.jogo)["jogos_para_terceiros"] == "nao"
-        escrever(plugin.central, 'jogos_para_terceiros = "sim"\n')
-        assert g.configuracao(plugin.jogo)["jogos_para_terceiros"] == "sim"
-        escrever(plugin.central, 'jogos_para_terceiros = "talvez"\n')
-        with pytest.raises(g.ErroDeConfiguracao, match="jogos_para_terceiros"):
-            g.configuracao(plugin.jogo)
+        assert g.configuracao(plugin.projeto)["projetos_para_terceiros"] == "nao"
+        escrever(plugin.central, 'projetos_para_terceiros = "sim"\n')
+        assert g.configuracao(plugin.projeto)["projetos_para_terceiros"] == "sim"
+        escrever(plugin.central, 'projetos_para_terceiros = "talvez"\n')
+        with pytest.raises(g.ErroDeConfiguracao, match="projetos_para_terceiros"):
+            g.configuracao(plugin.projeto)
 
 
-def test_o_onde_diz_se_o_jogo_e_para_terceiros(plugin, tmp_path):
+def test_o_onde_diz_se_o_projeto_e_para_terceiros(plugin, tmp_path):
     r = plugin.rodar("golem.py", "onde")
     assert "para terceiros: fora do registro" in r.stdout, r.stdout
-    assert "jogos_para_terceiros: nao (o padrão)" in r.stdout, r.stdout
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo)).returncode == 0
-    assert "para terceiros: não" in plugin.rodar("golem.py", "onde").stdout
+    assert "roblox: fora do registro" in r.stdout, r.stdout
+    assert "projetos_para_terceiros: nao (o padrão)" in r.stdout, r.stdout
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto)).returncode == 0
+    r = plugin.rodar("golem.py", "onde")
+    assert "para terceiros: não" in r.stdout and "roblox: não" in r.stdout, r.stdout
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--roblox").returncode == 0
+    assert "roblox: sim" in plugin.rodar("golem.py", "onde").stdout
     outro = tmp_path / "estudio"
     outro.mkdir()
     assert plugin.rodar("golem.py", "registrar", str(outro), "--terceiros").returncode == 0
@@ -553,11 +610,11 @@ def test_o_onde_diz_se_o_jogo_e_para_terceiros(plugin, tmp_path):
 
 @pytest.fixture
 def registrado(plugin):
-    """O jogo do `Plugin`, registrado com o nome `Moedas Turbo`, que não é para terceiros, com a
-    lição `geral-a` no acervo dele (a subida copia uma lição do jogo)."""
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--nome", "Moedas Turbo")
+    """O projeto do `Plugin`, registrado com o nome `Moedas Turbo`, que não é para terceiros, com a
+    lição `geral-a` no acervo dele (a subida copia uma lição do projeto)."""
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--nome", "Moedas Turbo")
     assert r.returncode == 0, r.stdout + r.stderr
-    escrever_licao(plugin.jogo, "geral-a", r"'\bcomando-geral\b'")
+    escrever_licao(plugin.projeto, "geral-a", r"'\bcomando-geral\b'")
     return plugin
 
 
@@ -587,70 +644,71 @@ def test_o_subir_recusa_fora_do_registro(plugin, tmp_path):
     _recusa(plugin, _versao(tmp_path / "v", "geral-a"), motivo="registro")
 
 
-def test_o_subir_recusa_no_jogo_para_terceiros(plugin, tmp_path):
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--terceiros").returncode == 0
+def test_o_subir_recusa_no_projeto_para_terceiros(plugin, tmp_path):
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--terceiros").returncode == 0
     _recusa(plugin, _versao(tmp_path / "v", "geral-a"), motivo="para terceiros")
     r = plugin.rodar("golem.py", "subir", str(_versao(tmp_path / "v", "geral-a")))
     assert "cliente" not in r.stdout.lower(), r.stdout
 
 
 def test_o_registrar_com_nome_e_terceiros_juntos(plugin):
-    r = plugin.rodar("golem.py", "registrar", str(plugin.jogo), "--nome", "Do Estudio",
+    r = plugin.rodar("golem.py", "registrar", str(plugin.projeto), "--nome", "Do Estudio",
                      "--terceiros")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert f"| Do Estudio | {plugin.jogo.resolve().as_posix()} |" in _registro(plugin)
-    assert _registro(plugin).rstrip().endswith("| sim |")
+    assert f"| Do Estudio | {plugin.projeto.resolve().as_posix()} |" in _registro(plugin)
+    assert _marcas(plugin, plugin.projeto) == ["sim", "não"]
 
 
 def test_a_marca_escrita_a_mao_que_nao_e_nao_vale_sim(plugin):
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo)).returncode == 0
-    arq = plugin.central / "jogos.md"
-    arq.write_text(arq.read_text(encoding="utf-8").replace("| não |", "| x |"), encoding="utf-8")
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto)).returncode == 0
+    arq = plugin.central / "projetos.md"
+    arq.write_text(arq.read_text(encoding="utf-8").replace("| não | não |", "| x | não |"),
+                   encoding="utf-8")
     assert "para terceiros: sim" in plugin.rodar("golem.py", "onde").stdout
-    assert plugin.rodar("golem.py", "registrar", str(plugin.jogo)).returncode == 0
-    assert _registro(plugin).rstrip().endswith("| sim |")
+    assert plugin.rodar("golem.py", "registrar", str(plugin.projeto)).returncode == 0
+    assert _marcas(plugin, plugin.projeto) == ["sim", "não"]
 
 
-def test_a_chave_de_terceiros_no_golem_toml_do_jogo_e_erro(plugin):
-    escrever(plugin.jogo, 'jogos_para_terceiros = "nao"\n')
+def test_a_chave_de_terceiros_no_golem_toml_do_projeto_e_erro(plugin):
+    escrever(plugin.projeto, 'projetos_para_terceiros = "nao"\n')
     r = plugin.rodar("golem.py", "onde")
     assert r.returncode == 1 and "só vale no golem.toml do Golem central" in r.stdout, r.stdout
     # Na sessão aberta no próprio central, o golem.toml da raiz é o do central: vale.
-    escrever(plugin.central, 'jogos_para_terceiros = "sim"\n')
+    escrever(plugin.central, 'projetos_para_terceiros = "sim"\n')
     r = plugin.rodar("golem.py", "onde", cwd=plugin.central)
-    assert r.returncode == 0 and "jogos_para_terceiros: sim" in r.stdout, r.stdout
+    assert r.returncode == 0 and "projetos_para_terceiros: sim" in r.stdout, r.stdout
 
 
 @pytest.mark.parametrize("corpo, refs, motivo", [
     (" Visto no MOEDAS TURBO.", ("x",), "Moedas Turbo"),
-    (" Visto em JOGO, a pasta.", ("x",), "'jogo'"),
-    ("", ("x",), "a pasta do jogo"),
+    (" Visto em PROJETO, a pasta.", ("x",), "'projeto'"),
+    ("", ("x",), "a pasta do projeto"),
     ("", ("'src/moedas.lua:3 `local x`'",), "src/moedas.lua"),
-    ("", ("game.ServerScriptService.Moedas",), "script do place"),
+    ("", ("game.ServerScriptService.Moedas",), "script do place do Roblox"),
 ])
 def test_o_subir_recusa_o_que_cita_o_projeto(registrado, tmp_path, corpo, refs, motivo):
-    (registrado.jogo / "src").mkdir()
-    (registrado.jogo / "src" / "moedas.lua").write_text("a\nb\nlocal x\n", encoding="utf-8")
-    if motivo == "a pasta do jogo":
-        corpo = f" Rodado em {registrado.jogo.resolve().as_posix().upper()}."
+    (registrado.projeto / "src").mkdir()
+    (registrado.projeto / "src" / "moedas.lua").write_text("a\nb\nlocal x\n", encoding="utf-8")
+    if motivo == "a pasta do projeto":
+        corpo = f" Rodado em {registrado.projeto.resolve().as_posix().upper()}."
     _recusa(registrado, _versao(tmp_path / "v", "geral-a", refs, corpo), motivo=motivo)
 
 
 def test_o_nome_comum_tem_saida_e_o_resto_continua_conferido(registrado, tmp_path):
     """A decisão do autor do kit (pela EST, 2026-11-22): "A: recusa com saída (Recomendado)". A
     recusa pelo nome diz a saída; com o --palavra-comum, só o nome deixa de ser conferido."""
-    arq = _versao(tmp_path / "v", "geral-a", corpo=" Visto num jogo de moedas turbo qualquer.")
-    # Os dois nomes que batem (o do jogo e o da pasta, `jogo`) saem na recusa: o sim cobre os dois.
-    _recusa(registrado, arq, motivo="'Moedas Turbo' e 'jogo'")
+    arq = _versao(tmp_path / "v", "geral-a", corpo=" Visto num projeto de moedas turbo qualquer.")
+    # Os dois nomes que batem (o do projeto e o da pasta, `projeto`) saem na recusa: o sim cobre os dois.
+    _recusa(registrado, arq, motivo="'Moedas Turbo' e 'projeto'")
     _recusa(registrado, arq, motivo="--palavra-comum")
-    (registrado.jogo / "src").mkdir()
-    (registrado.jogo / "src" / "moedas.lua").write_text("a\nb\nlocal x\n", encoding="utf-8")
+    (registrado.projeto / "src").mkdir()
+    (registrado.projeto / "src" / "moedas.lua").write_text("a\nb\nlocal x\n", encoding="utf-8")
     com_pasta = _versao(tmp_path / "p", "geral-a",
-                        corpo=f" Moedas Turbo em {registrado.jogo.resolve().as_posix()}.")
-    _recusa(registrado, com_pasta, "--palavra-comum", motivo="a pasta do jogo")
+                        corpo=f" Moedas Turbo em {registrado.projeto.resolve().as_posix()}.")
+    _recusa(registrado, com_pasta, "--palavra-comum", motivo="a pasta do projeto")
     com_ref = _versao(tmp_path / "r", "geral-a", ("'src/moedas.lua:3 `local x`'",),
                       corpo=" Moedas Turbo.")
-    _recusa(registrado, com_ref, "--palavra-comum", motivo="cita um arquivo do jogo")
+    _recusa(registrado, com_ref, "--palavra-comum", motivo="cita um arquivo do projeto")
     r = registrado.rodar("golem.py", "subir", str(arq), "--palavra-comum")
     assert r.returncode == 0, r.stdout + r.stderr
     assert (registrado.central / "docs" / "licoes" / "geral-a.md").read_bytes() == arq.read_bytes()
@@ -667,7 +725,7 @@ def test_o_subir_recusa_o_frontmatter_que_a_regua_recusa(registrado, tmp_path):
 def test_o_subir_recusa_as_bordas_da_entrada(registrado, tmp_path):
     _recusa(registrado, tmp_path / "v" / "nao-existe.md", motivo="não existe")
     _recusa(registrado, _versao(tmp_path / "r", "README"), motivo="não é uma lição")
-    _recusa(registrado, _versao(tmp_path / "v", "so-fora-do-jogo"), motivo="não existe")
+    _recusa(registrado, _versao(tmp_path / "v", "so-fora-do-projeto"), motivo="não existe")
     latin = _versao(tmp_path / "v", "geral-a")
     latin.write_bytes(latin.read_bytes() + "ação".encode("latin-1"))
     _recusa(registrado, latin, motivo="UTF-8")
@@ -694,17 +752,17 @@ def test_o_subir_repassa_o_aviso_da_regua_do_central(registrado, tmp_path):
     assert "geral-a.md não está no git" in aviso[0], aviso
 
 
-def test_o_subir_escreve_no_geral_e_a_licao_do_jogo_fica_igual(registrado, tmp_path):
-    do_jogo = registrado.jogo / "docs" / "licoes" / "geral-a.md"
-    bruto = do_jogo.read_bytes()
-    # O mesmo caminho no jogo e no kit: a ref ao arquivo do kit passa (a exceção do kit).
-    (registrado.jogo / ".claude" / "golem.py").write_text("# Golem SDD\n", encoding="utf-8")
+def test_o_subir_escreve_no_geral_e_a_licao_do_projeto_fica_igual(registrado, tmp_path):
+    do_projeto = registrado.projeto / "docs" / "licoes" / "geral-a.md"
+    bruto = do_projeto.read_bytes()
+    # O mesmo caminho no projeto e no kit: a ref ao arquivo do kit passa (a exceção do kit).
+    (registrado.projeto / ".claude" / "golem.py").write_text("# Golem SDD\n", encoding="utf-8")
     arq = _versao(tmp_path / "v", "geral-a",
                   ("'.claude/golem.py:1 `Golem SDD`'", "a conversa da fase 4b"))
     r = registrado.rodar("golem.py", "subir", str(arq))
     assert r.returncode == 0, r.stdout + r.stderr
     destino = registrado.central / "docs" / "licoes" / "geral-a.md"
-    assert destino.read_bytes() == arq.read_bytes() and do_jogo.read_bytes() == bruto
+    assert destino.read_bytes() == arq.read_bytes() and do_projeto.read_bytes() == bruto
     indice = (registrado.central / ".claude" / "indice" / "licoes.yaml").read_text(encoding="utf-8")
     assert "  geral-a:" in indice and "total: 1" in indice
     for caminho in (destino, registrado.central / ".claude" / "indice" / "licoes.yaml",
@@ -716,9 +774,9 @@ def test_o_subir_escreve_no_geral_e_a_licao_do_jogo_fica_igual(registrado, tmp_p
     g = carregar("golem_subidas", registrado.kit / ".claude" / "golem.py")
     with pytest.MonkeyPatch.context() as mp:
         mp.setenv("GOLEM_CENTRAL", str(registrado.central))
-        assert g.ler_subidas(registrado.jogo) == {
-            "geral-a": (g.impressao(do_jogo), g.impressao(destino))}
-        assert g.ler_subidas(tmp_path) == {}, "a linha é deste jogo, e não de outro"
+        assert g.ler_subidas(registrado.projeto) == {
+            "geral-a": (g.impressao(do_projeto), g.impressao(destino))}
+        assert g.ler_subidas(tmp_path) == {}, "a linha é deste projeto, e não de outro"
     # De novo, sem o --substituir: recusa; com ele, troca a linha, sem duplicar.
     _recusa(registrado, arq, motivo="--substituir")
     arq.write_text(arq.read_text(encoding="utf-8") + "\nMais evidência.\n", encoding="utf-8")
@@ -729,10 +787,10 @@ def test_o_subir_escreve_no_geral_e_a_licao_do_jogo_fica_igual(registrado, tmp_p
     assert "Mais evidência." in destino.read_text(encoding="utf-8")
 
 
-def test_a_licao_subida_chega_pelo_gancho_em_outro_jogo(registrado, tmp_path):
+def test_a_licao_subida_chega_pelo_gancho_em_outro_projeto(registrado, tmp_path):
     arq = _versao(tmp_path / "v", "geral-a")
     assert registrado.rodar("golem.py", "subir", str(arq)).returncode == 0
-    outro = tmp_path / "outro-jogo"
+    outro = tmp_path / "outro-projeto"
     outro.mkdir()
     subprocess.run(["git", "init", "-q"], cwd=outro, check=True, capture_output=True)
     escrever_licao(outro, "licao-do-outro")

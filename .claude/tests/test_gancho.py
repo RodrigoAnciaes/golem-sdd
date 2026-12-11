@@ -1186,16 +1186,16 @@ def _rodar_do_plugin(sh: str, plugin, sessao: Path, ambiente: dict, cwd: Path) -
                            cwd=cwd)
 
 
-def test_plugin_entrega_a_licao_do_jogo_pelo_claude_project_dir(plugin, sessao, tmp_path):
-    """O harness passa o `CLAUDE_PROJECT_DIR` do jogo: a lição vem do jogo, e não do kit."""
+def test_plugin_entrega_a_licao_do_projeto_pelo_claude_project_dir(plugin, sessao, tmp_path):
+    """O harness passa o `CLAUDE_PROJECT_DIR` do projeto: a lição vem do projeto, e não do kit."""
     sh = _sh()
-    _repassador(plugin.jogo / ".venv" / "bin" / "python")
+    _repassador(plugin.projeto / ".venv" / "bin" / "python")
     fora = tmp_path / "fora"
     fora.mkdir()
     saida = _rodar_do_plugin(sh, plugin, sessao,
-                             {**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.jogo)}, cwd=fora)
+                             {**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.projeto)}, cwd=fora)
     assert "systemMessage" not in saida, saida.get("systemMessage")
-    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-jogo"]
+    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-projeto"]
 
 
 def test_no_proprio_kit_com_o_manifesto_o_central_nao_conta(plugin, sessao):
@@ -1209,61 +1209,61 @@ def test_no_proprio_kit_com_o_manifesto_o_central_nao_conta(plugin, sessao):
     assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-kit"]
 
 
-def test_plugin_a_linha_python_do_jogo_vence_a_do_central(plugin, sessao, tmp_path):
-    """A ordem da linha `python`: a do jogo, antes da do central (que aqui não roda)."""
+def test_plugin_a_linha_python_do_projeto_vence_a_do_central(plugin, sessao, tmp_path):
+    """A ordem da linha `python`: a do projeto, antes da do central (que aqui não roda)."""
     sh = _sh()
     plugin.central.mkdir()
     (plugin.central / "golem.local.toml").write_text("python = '/nao/existe/python'\n",
                                                      encoding="utf-8")
-    (plugin.jogo / "golem.local.toml").write_text(
+    (plugin.projeto / "golem.local.toml").write_text(
         f"python = '{Path(sys.executable).as_posix()}'\n", encoding="utf-8")
     ambiente = {**_path_sem_python(tmp_path), "GOLEM_CENTRAL": str(plugin.central),
-                "CLAUDE_PROJECT_DIR": str(plugin.jogo)}
-    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.jogo)
+                "CLAUDE_PROJECT_DIR": str(plugin.projeto)}
+    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.projeto)
     assert "systemMessage" not in saida, saida.get("systemMessage")
-    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-jogo"]
+    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-projeto"]
 
 
 def test_plugin_sem_claude_project_dir_usa_o_git_da_pasta_corrente(plugin, sessao):
-    """Pelo Bash (a `licao`, o `diagnostico`), sem a variável: a pasta corrente acha o jogo."""
+    """Pelo Bash (a `licao`, o `diagnostico`), sem a variável: a pasta corrente acha o projeto."""
     sh = _sh()
-    _repassador(plugin.jogo / ".venv" / "bin" / "python")
-    saida = _rodar_do_plugin(sh, plugin, sessao, plugin.env, cwd=plugin.jogo / "docs")
-    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-jogo"]
+    _repassador(plugin.projeto / ".venv" / "bin" / "python")
+    saida = _rodar_do_plugin(sh, plugin, sessao, plugin.env, cwd=plugin.projeto / "docs")
+    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-projeto"]
 
 
 def test_plugin_com_claude_project_dir_que_nao_existe_nao_quebra(plugin, sessao, tmp_path):
     sh = _sh()
-    _repassador(plugin.jogo / ".venv" / "bin" / "python")
+    _repassador(plugin.projeto / ".venv" / "bin" / "python")
     ambiente = {**plugin.env, "CLAUDE_PROJECT_DIR": str(tmp_path / "nao-existe")}
-    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.jogo)
-    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-jogo"]
+    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.projeto)
+    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-projeto"]
 
 
-def test_plugin_o_central_desliga_e_o_jogo_religa(plugin, sessao):
-    """O `golem.toml` do central vale por baixo do do jogo: a linha `gancho` do jogo vence."""
+def test_plugin_o_central_desliga_e_o_projeto_religa(plugin, sessao):
+    """O `golem.toml` do central vale por baixo do do projeto: a linha `gancho` do projeto vence."""
     sh = _sh()
-    _repassador(plugin.jogo / ".venv" / "bin" / "python")
+    _repassador(plugin.projeto / ".venv" / "bin" / "python")
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text('gancho = "desligado"\n', encoding="utf-8")
-    ambiente = {**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.jogo)}
-    assert _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.jogo) == {}
-    (plugin.jogo / "golem.toml").write_text('gancho = "ligado"\n', encoding="utf-8")
-    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.jogo)
-    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-jogo"]
+    ambiente = {**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.projeto)}
+    assert _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.projeto) == {}
+    (plugin.projeto / "golem.toml").write_text('gancho = "ligado"\n', encoding="utf-8")
+    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.projeto)
+    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-projeto"]
 
 
 def test_plugin_acha_o_python_so_no_golem_local_toml_do_central(plugin, sessao, tmp_path):
-    """Um Python só, no central: o PATH só tem Pythons quebrados e o jogo não tem `.venv`."""
+    """Um Python só, no central: o PATH só tem Pythons quebrados e o projeto não tem `.venv`."""
     sh = _sh()
     plugin.central.mkdir()
     (plugin.central / "golem.local.toml").write_text(
         f"python = '{Path(sys.executable).as_posix()}'\n", encoding="utf-8")
     ambiente = {**_path_sem_python(tmp_path), "GOLEM_CENTRAL": str(plugin.central),
-                "CLAUDE_PROJECT_DIR": str(plugin.jogo)}
-    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.jogo)
+                "CLAUDE_PROJECT_DIR": str(plugin.projeto)}
+    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.projeto)
     assert "systemMessage" not in saida, saida.get("systemMessage")
-    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-jogo"]
+    assert ids_de(saida["hookSpecificOutput"]["additionalContext"]) == ["licao-do-projeto"]
 
 
 def test_fora_do_modo_plugin_o_central_nao_conta(plugin, sessao, tmp_path):
@@ -1275,22 +1275,22 @@ def test_fora_do_modo_plugin_o_central_nao_conta(plugin, sessao, tmp_path):
     (plugin.central / "golem.local.toml").write_text(
         f"python = '{Path(sys.executable).as_posix()}'\n", encoding="utf-8")
     ambiente = {**_path_sem_python(tmp_path), "GOLEM_CENTRAL": str(plugin.central),
-                "CLAUDE_PROJECT_DIR": str(plugin.jogo)}
-    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.jogo)
+                "CLAUDE_PROJECT_DIR": str(plugin.projeto)}
+    saida = _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.projeto)
     assert "nenhum Python" in saida.get("systemMessage", ""), saida
 
 
 def test_o_central_e_o_mesmo_no_sh_e_no_python(plugin, sessao, tmp_path):
     """Sem `GOLEM_CENTRAL`, os dois usam o `$HOME/Golem`, mesmo com o `USERPROFILE` noutro lugar."""
     sh = _sh()
-    _repassador(plugin.jogo / ".venv" / "bin" / "python")
+    _repassador(plugin.projeto / ".venv" / "bin" / "python")
     casa, perfil = tmp_path / "casa", tmp_path / "perfil"
     (casa / "Golem").mkdir(parents=True)
     perfil.mkdir()
     (casa / "Golem" / "golem.toml").write_text('gancho = "desligado"\n', encoding="utf-8")
     ambiente = {k: v for k, v in plugin.env.items() if k != "GOLEM_CENTRAL"}
-    ambiente.update(HOME=str(casa), USERPROFILE=str(perfil), CLAUDE_PROJECT_DIR=str(plugin.jogo))
-    assert _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.jogo) == {}
+    ambiente.update(HOME=str(casa), USERPROFILE=str(perfil), CLAUDE_PROJECT_DIR=str(plugin.projeto))
+    assert _rodar_do_plugin(sh, plugin, sessao, ambiente, cwd=plugin.projeto) == {}
     r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); "
                         "import golem; print(golem.central())", str(plugin.kit / ".claude")],
                        capture_output=True, text=True, encoding="utf-8", env=ambiente)
@@ -1298,14 +1298,14 @@ def test_o_central_e_o_mesmo_no_sh_e_no_python(plugin, sessao, tmp_path):
 
 
 def test_o_py_le_as_licoes_do_claude_project_dir(plugin, sessao):
-    """O `licoes_relevantes.py` do kit, com o `CLAUDE_PROJECT_DIR` do jogo, lê as lições do jogo."""
+    """O `licoes_relevantes.py` do kit, com o `CLAUDE_PROJECT_DIR` do projeto, lê as lições do projeto."""
     payload = json.dumps({"session_id": "s", "scratchpad_dir": str(sessao),
                           "tool_input": {"command": "pytest -q"}})
     script = plugin.kit / ".claude" / "hooks" / "licoes_relevantes.py"
     r = subprocess.run([sys.executable, str(script)], input=payload, capture_output=True,
                        text=True, encoding="utf-8",
-                       env={**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.jogo)})
-    assert ids_de(contexto_de(r)) == ["licao-do-jogo"]
+                       env={**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.projeto)})
+    assert ids_de(contexto_de(r)) == ["licao-do-projeto"]
 
 
 # ------------------------------------------- o acervo geral (fase 4b, o Golem central)
@@ -1321,10 +1321,10 @@ def _geral(plugin, *licoes, gerar: bool = True) -> None:
         assert r.returncode == 0, r.stdout + r.stderr
 
 
-def _no_jogo(plugin, sessao: Path, comando: str, raiz=None, env=None) -> str:
-    """O `additionalContext` do gancho DO KIT (o `gancho.sh`), com o `CLAUDE_PROJECT_DIR` no jogo
+def _no_projeto(plugin, sessao: Path, comando: str, raiz=None, env=None) -> str:
+    """O `additionalContext` do gancho DO KIT (o `gancho.sh`), com o `CLAUDE_PROJECT_DIR` no projeto
     (ou em `raiz`) e o `GOLEM_CENTRAL` no central; '' se ele não disse nada."""
-    raiz = raiz or plugin.jogo
+    raiz = raiz or plugin.projeto
     _repassador(raiz / ".venv" / "bin" / "python")
     ambiente = {**(env or plugin.env), "CLAUDE_PROJECT_DIR": str(raiz)}
     payload = json.dumps({"session_id": "s", "scratchpad_dir": str(sessao),
@@ -1345,60 +1345,60 @@ GERAL = "Lições do acervo geral"
 
 def test_geral_chega_no_bloco_dele_com_o_sinal_do_geral(plugin, sessao):
     _geral(plugin, ("so-no-geral", r"'\bcomando-geral\b'"))
-    texto = _no_jogo(plugin, sessao, "comando-geral")
+    texto = _no_projeto(plugin, sessao, "comando-geral")
     assert ids_de(texto) == ["so-no-geral"]
     assert GERAL in texto and (plugin.central / "docs" / "licoes").as_posix() in texto
     assert "neste projeto" not in texto, "a geral não é do projeto"
     assert "sinal de so-no-geral" in texto
 
 
-def test_o_mesmo_id_nos_dois_vale_o_do_jogo(plugin, sessao):
-    _geral(plugin, ("licao-do-jogo", r"'\bpytest\b'"))
-    arq = plugin.central / "docs" / "licoes" / "licao-do-jogo.md"
+def test_o_mesmo_id_nos_dois_vale_o_do_projeto(plugin, sessao):
+    _geral(plugin, ("licao-do-projeto", r"'\bpytest\b'"))
+    arq = plugin.central / "docs" / "licoes" / "licao-do-projeto.md"
     arq.write_text(arq.read_text(encoding="utf-8").replace("sinal de", "sinal geral de"),
                    encoding="utf-8")
-    texto = _no_jogo(plugin, sessao, "pytest -q")
-    assert ids_de(texto) == ["licao-do-jogo"]
-    assert "sinal de licao-do-jogo" in texto and "sinal geral" not in texto
+    texto = _no_projeto(plugin, sessao, "pytest -q")
+    assert ids_de(texto) == ["licao-do-projeto"]
+    assert "sinal de licao-do-projeto" in texto and "sinal geral" not in texto
     assert GERAL not in texto
 
 
 def test_a_geral_de_mesmo_id_nao_entra_nem_quando_so_ela_casa(plugin, sessao, tmp_path):
-    """A geral de mesmo id fica de fora mesmo com outro gatilho (a lição do jogo mudada depois da
+    """A geral de mesmo id fica de fora mesmo com outro gatilho (a lição do projeto mudada depois da
     subida), e mesmo sem a marca da sessão, que de outro jeito deduplicaria pelo id."""
-    _geral(plugin, ("licao-do-jogo", r"'\bcomando-geral\b'"))
-    assert _no_jogo(plugin, sessao, "comando-geral") == ""
+    _geral(plugin, ("licao-do-projeto", r"'\bcomando-geral\b'"))
+    assert _no_projeto(plugin, sessao, "comando-geral") == ""
     payload = json.dumps({"tool_input": {"command": "comando-geral"}})   # sem sessão: sem marca
     script = plugin.kit / ".claude" / "hooks" / "licoes_relevantes.py"
     r = subprocess.run([sys.executable, str(script)], input=payload, capture_output=True,
                        text=True, encoding="utf-8",
-                       env={**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.jogo)})
+                       env={**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.projeto)})
     assert contexto_de(r) == ""
 
 
-def test_a_geral_por_gatilho_vem_antes_da_do_jogo_pela_area(plugin, sessao):
-    (plugin.jogo / "golem.toml").write_text("gancho_teto = 1\n", encoding="utf-8")
-    (plugin.jogo / "docs" / "licoes" / "jogo-pela-area.md").write_text(
-        "---\nid: jogo-pela-area\ndata: 2026-01-01\narea: deploy\ntipo: armadilha\n"
+def test_a_geral_por_gatilho_vem_antes_da_do_projeto_pela_area(plugin, sessao):
+    (plugin.projeto / "golem.toml").write_text("gancho_teto = 1\n", encoding="utf-8")
+    (plugin.projeto / "docs" / "licoes" / "projeto-pela-area.md").write_text(
+        "---\nid: projeto-pela-area\ndata: 2026-01-01\narea: deploy\ntipo: armadilha\n"
         'custo: "x"\ngatilho: "x"\nrefs:\n  - x\n---\n\n**O que se achava:** x.\n\n'
-        "**O que é:** y.\n\n**Como perceber da próxima vez:** sinal de jogo-pela-area.\n",
+        "**O que é:** y.\n\n**Como perceber da próxima vez:** sinal de projeto-pela-area.\n",
         encoding="utf-8")
-    subprocess.run(["git", "add", "docs"], cwd=plugin.jogo, check=True, capture_output=True)
+    subprocess.run(["git", "add", "docs"], cwd=plugin.projeto, check=True, capture_output=True)
     assert plugin.rodar("regua.py", "--gerar").returncode == 0
     _geral(plugin, ("geral-pelo-gatilho", r"'\bcomando-geral\b'"))
-    assert ids_de(_no_jogo(plugin, sessao, "docker ps && comando-geral")) == ["geral-pelo-gatilho"]
-    assert ids_de(_no_jogo(plugin, sessao, "docker ps && comando-geral")) == ["jogo-pela-area"]
+    assert ids_de(_no_projeto(plugin, sessao, "docker ps && comando-geral")) == ["geral-pelo-gatilho"]
+    assert ids_de(_no_projeto(plugin, sessao, "docker ps && comando-geral")) == ["projeto-pela-area"]
 
 
 def test_os_dois_defasados_dao_os_dois_avisos_uma_vez(plugin, sessao):
-    """A marca do aviso do geral é outra: o do jogo não cala o do geral, nem na mesma ação."""
-    escrever_licao(plugin.jogo, "jogo-nova", r"'\bcomando-geral\b'")
+    """A marca do aviso do geral é outra: o do projeto não cala o do geral, nem na mesma ação."""
+    escrever_licao(plugin.projeto, "projeto-nova", r"'\bcomando-geral\b'")
     _geral(plugin, ("geral-velha", r"'\boutro-comando\b'"))
     _geral(plugin, ("geral-nova", r"'\bcomando-geral\b'"), gerar=False)
-    texto = _no_jogo(plugin, sessao, "comando-geral")
+    texto = _no_projeto(plugin, sessao, "comando-geral")
     assert "O índice de lições (" in texto and "O índice do acervo geral" in texto
     assert texto.count("está defasado") == 2
-    texto = _no_jogo(plugin, sessao, "ls")
+    texto = _no_projeto(plugin, sessao, "ls")
     assert "está defasado" not in texto, "cada aviso sai uma vez por sessão"
 
 
@@ -1407,48 +1407,48 @@ def test_sem_golem_central_no_ambiente_o_central_e_o_da_casa(plugin, sessao):
     _geral(plugin, ("so-no-geral", r"'\bcomando-geral\b'"))
     ambiente = {k: v for k, v in plugin.env.items() if k != "GOLEM_CENTRAL"}
     ambiente["HOME"] = str(plugin.central.parent)
-    texto = _no_jogo(plugin, sessao, "comando-geral", env=ambiente)
+    texto = _no_projeto(plugin, sessao, "comando-geral", env=ambiente)
     assert ids_de(texto) == ["so-no-geral"] and GERAL in texto
 
 
-def test_no_teto_o_jogo_vem_antes_e_a_geral_na_acao_seguinte(plugin, sessao):
-    (plugin.jogo / "golem.toml").write_text("gancho_teto = 1\n", encoding="utf-8")
+def test_no_teto_o_projeto_vem_antes_e_a_geral_na_acao_seguinte(plugin, sessao):
+    (plugin.projeto / "golem.toml").write_text("gancho_teto = 1\n", encoding="utf-8")
     _geral(plugin, ("geral-do-pytest", r"'\bpytest\b'"))
-    assert ids_de(_no_jogo(plugin, sessao, "pytest -q")) == ["licao-do-jogo"]
-    texto = _no_jogo(plugin, sessao, "pytest -q")
+    assert ids_de(_no_projeto(plugin, sessao, "pytest -q")) == ["licao-do-projeto"]
+    texto = _no_projeto(plugin, sessao, "pytest -q")
     assert ids_de(texto) == ["geral-do-pytest"] and GERAL in texto
 
 
 def test_geral_fora_do_indice_chega_com_o_aviso_do_geral_uma_vez(plugin, sessao):
     _geral(plugin, ("geral-velha", r"'\boutro-comando\b'"))
     _geral(plugin, ("geral-nova", r"'\bcomando-geral\b'"), gerar=False)
-    texto = _no_jogo(plugin, sessao, "comando-geral")
+    texto = _no_projeto(plugin, sessao, "comando-geral")
     assert ids_de(texto) == ["geral-nova"]
     assert "O índice do acervo geral" in texto and "defasado" in texto and "geral-nova" in texto
     assert (plugin.central / ".claude" / "indice" / "licoes.yaml").as_posix() in texto
-    assert "O índice de lições (" not in texto, "o índice do jogo está em dia"
-    assert _no_jogo(plugin, sessao, "comando-geral") == "", "o aviso sai uma vez por sessão"
+    assert "O índice de lições (" not in texto, "o índice do projeto está em dia"
+    assert _no_projeto(plugin, sessao, "comando-geral") == "", "o aviso sai uma vez por sessão"
 
 
-def test_indice_do_geral_cortado_varre_o_geral_e_o_jogo_segue(plugin, sessao):
+def test_indice_do_geral_cortado_varre_o_geral_e_o_projeto_segue(plugin, sessao):
     _geral(plugin, ("so-no-geral", r"'\bcomando-geral\b'"))
     indice = plugin.central / ".claude" / "indice" / "licoes.yaml"
     indice.write_text(re.sub(r"(?m)^total:.*$", "", indice.read_text(encoding="utf-8")),
                       encoding="utf-8")
-    texto = _no_jogo(plugin, sessao, "pytest -q && comando-geral")
-    assert ids_de(texto) == ["licao-do-jogo", "so-no-geral"]
+    texto = _no_projeto(plugin, sessao, "pytest -q && comando-geral")
+    assert ids_de(texto) == ["licao-do-projeto", "so-no-geral"]
     assert "O índice do acervo geral" in texto and "ilegível" in texto
-    assert "O índice de lições (" not in texto, "o índice do jogo presta"
+    assert "O índice de lições (" not in texto, "o índice do projeto presta"
 
 
 def test_sem_a_pasta_do_geral_a_saida_e_a_de_hoje(plugin, sessao, tmp_path):
-    antes = _no_jogo(plugin, sessao, "pytest -q")
+    antes = _no_projeto(plugin, sessao, "pytest -q")
     plugin.central.mkdir()
     (plugin.central / "golem.toml").write_text("# vazio\n", encoding="utf-8")
     outra = tmp_path / "outra-sessao"
     outra.mkdir()
-    assert _no_jogo(plugin, outra, "pytest -q") == antes
-    assert GERAL not in antes and ids_de(antes) == ["licao-do-jogo"]
+    assert _no_projeto(plugin, outra, "pytest -q") == antes
+    assert GERAL not in antes and ids_de(antes) == ["licao-do-projeto"]
 
 
 def test_fora_do_modo_plugin_o_geral_nao_chega(plugin, sessao):
@@ -1456,18 +1456,18 @@ def test_fora_do_modo_plugin_o_geral_nao_chega(plugin, sessao):
     `GOLEM_CENTRAL` no ambiente, nada do geral chega."""
     _geral(plugin, ("so-no-geral", r"'\bcomando-geral\b'"))
     (plugin.kit / ".claude-plugin" / "plugin.json").unlink()
-    assert _no_jogo(plugin, sessao, "comando-geral") == ""
+    assert _no_projeto(plugin, sessao, "comando-geral") == ""
     payload = json.dumps({"session_id": "s2", "scratchpad_dir": str(sessao),
                           "tool_input": {"command": "comando-geral"}})
     script = plugin.kit / ".claude" / "hooks" / "licoes_relevantes.py"
     r = subprocess.run([sys.executable, str(script)], input=payload, capture_output=True,
                        text=True, encoding="utf-8",
-                       env={**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.jogo)})
+                       env={**plugin.env, "CLAUDE_PROJECT_DIR": str(plugin.projeto)})
     assert contexto_de(r) == ""
 
 
 def test_a_sessao_no_proprio_central_le_um_acervo_so(plugin, sessao):
     _geral(plugin, ("so-no-geral", r"'\bcomando-geral\b'"))
-    texto = _no_jogo(plugin, sessao, "comando-geral", raiz=plugin.central)
+    texto = _no_projeto(plugin, sessao, "comando-geral", raiz=plugin.central)
     assert ids_de(texto) == ["so-no-geral"]
     assert GERAL not in texto and "neste projeto" in texto

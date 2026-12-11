@@ -16,6 +16,8 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 - [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem
   falhas nem puladas. **N** é 253 (a contagem em `b58e0bd`), mais os testes novos e menos os que
   saem, anotados aqui ao fim de cada grupo. Se a `main` andar, a contagem dela entra no lugar do 253.
+  - G1: sai 1 (o registro de três colunas), entram 10 (o `--roblox`, os seis valores da coluna
+    `Roblox`, a linha de quatro colunas e a chave antiga) → **262**.
 - [ ] `"$PYR" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai
   0, sem nenhuma linha `AVISO`.
 - [ ] **O vocabulário do núcleo** (R5):

@@ -183,8 +183,8 @@ class Plugin:
     """O Golem central numa árvore descartável (fase 3).
 
     - `kit`: a `.claude/` do kit com o manifesto do plugin e uma lição só dele (`licao-do-kit`);
-    - `jogo`: um repositório git com uma lição própria (`licao-do-jogo`), o índice gerado pela
-      régua DO KIT rodada na pasta do jogo, e nenhum script do kit;
+    - `projeto`: um repositório git com uma lição própria (`licao-do-projeto`), o índice gerado pela
+      régua DO KIT rodada na pasta do projeto, e nenhum script do kit;
     - `central`: a pasta do Golem central (não existe até o teste a criar);
     - `env`: o `AMBIENTE` com o `GOLEM_CENTRAL` no central.
     """
@@ -200,22 +200,22 @@ class Plugin:
         escrever_licao(self.kit, "licao-do-kit")
         self.central = base / "Golem"
         self.env = {**AMBIENTE, "GOLEM_CENTRAL": str(self.central)}
-        self.jogo = base / "jogo"
-        self.jogo.mkdir()
+        self.projeto = base / "projeto"
+        self.projeto.mkdir()
         git = shutil.which("git")
         if not git:
             pytest.skip("sem git no PATH")
-        subprocess.run([git, "init", "-q"], cwd=self.jogo, check=True, capture_output=True)
-        escrever_licao(self.jogo, "licao-do-jogo")
-        subprocess.run([git, "add", "docs"], cwd=self.jogo, check=True, capture_output=True)
+        subprocess.run([git, "init", "-q"], cwd=self.projeto, check=True, capture_output=True)
+        escrever_licao(self.projeto, "licao-do-projeto")
+        subprocess.run([git, "add", "docs"], cwd=self.projeto, check=True, capture_output=True)
         r = self.rodar("regua.py", "--gerar")
         assert r.returncode == 0, r.stdout + r.stderr
 
     def rodar(self, script: str, *args, cwd=None, env=None) -> subprocess.CompletedProcess:
-        """Um script do kit (`golem.py`, `regua.py`) com a pasta corrente no jogo (ou em `cwd`)."""
+        """Um script do kit (`golem.py`, `regua.py`) com a pasta corrente no projeto (ou em `cwd`)."""
         return subprocess.run([sys.executable, str(self.kit / ".claude" / script), *args],
                               capture_output=True, text=True, encoding="utf-8",
-                              cwd=cwd or self.jogo, env=env or self.env)
+                              cwd=cwd or self.projeto, env=env or self.env)
 
 
 @pytest.fixture

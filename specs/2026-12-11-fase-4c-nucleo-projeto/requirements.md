@@ -238,8 +238,8 @@ no roteiro, que a `validar-fase` marca.
 - o texto da pergunta: "A: esse texto (Recomendado)" (R3). A opção descartada era B (outro texto,
   ditado por ele).
 
-As decisões do agente, abaixo, foram decididas aqui e estão sendo mostradas a ele pela EST. Valem
-como estão, salvo se ele pedir mudança.
+As decisões do agente, abaixo, foram aprovadas pelo autor do kit com a spec ("Aprovo",
+2026-12-11).
 
 **Do agente, dentro destas:**
 - **A marca na coluna `Roblox` do `projetos.md`**, ao lado da de terceiros, porque a decisão 17 diz
@@ -254,7 +254,7 @@ como estão, salvo se ele pedir mudança.
   "Studio" "ficam só no extra Roblox" (`docs/plano-produto.md:627`). O roteiro deixa à spec "o que
   dele vai ao extra", e esta é a leitura dela: o extra são os arquivos que o projeto recebe
   (`templates/roblox/`, o guia, as lições), e as partes do Roblox nos scripts e nos agentes do kit
-  ficam marcadas onde estão. A EST está mostrando isto ao autor do kit. Descartado: agentes `revisor-roblox` e `validador-roblox`, que o plugin
+  ficam marcadas onde estão. Descartado: agentes `revisor-roblox` e `validador-roblox`, que o plugin
   mostraria a todo projeto e que repetiriam o resto dos agentes. Também descartado: um módulo do
   gancho só para o Roblox, que não tem falha vista que o peça. Num projeto sem Roblox, essas partes
   não fazem nada do Roblox: o matcher só casa com um servidor que tenha um `multi_edit` (R2).
@@ -303,5 +303,4 @@ como estão, salvo se ele pedir mudança.
 
 - ~~**O que o "sim" faz** (R4).~~ Respondida em 2026-12-11: "A: prepara sozinho (Recomendado)".
 - ~~**O texto da pergunta** (R3).~~ Respondida em 2026-12-11: "A: esse texto (Recomendado)".
-- Os detalhes de implementação ("Decisões", "Do agente"), que a EST está mostrando ao autor do kit.
-  Se ele pedir mudança, ela entra aqui antes do G1.
+- ~~Os detalhes de implementação ("Decisões", "Do agente").~~ Aprovados com a spec, em 2026-12-11.
