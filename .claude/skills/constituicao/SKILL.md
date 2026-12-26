@@ -69,7 +69,9 @@ ok do usuário.
 ### 4. Fechar
 
 - Comece a mensagem pela linha da etapa
-- Mostre o que foi escrito e o que ficou como suposição (`⚠️` em legado)
+- Dê o link de cada documento, com o caminho como texto (`[specs/mission.md](specs/mission.md)`), uma
+  linha do que é cada um e por qual começar
+- Mostre o que ficou como suposição (`**Suposição:**`, em legado)
 - Liste as perguntas em aberto e quem responde
 - Aponte a Fase 1 como próximo passo, **sem** implementá-la (a skill `spec-de-fase` começa por ela)
 

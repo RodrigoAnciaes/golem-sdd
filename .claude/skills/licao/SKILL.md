@@ -207,6 +207,8 @@ no mesmo commit, senão o índice chega defasado na `main`. A regra do passo 3 (
 mensagem diz que o índice ficou para depois. Se a lição nasceu de uma correção do
 usuário, **cite a frase dele**: é o que torna o registro verificável depois.
 
+A mensagem ao usuário é a do passo 8, depois do passo 7.
+
 ## 7. Oferecer o acervo geral (só no Golem central)
 
 No Golem central, o acervo geral (`~/Golem/docs/licoes/`) é lido pelo gancho em **todos** os projetos
@@ -303,6 +305,27 @@ python3 "${CLAUDE_SKILL_DIR}/../../regua.py" --conferir
 ```
 
 O que fica no central não entra no commit do projeto: o central fica, normalmente, fora do git.
+
+## 8. Contar ao usuário
+
+Na mensagem final, diga:
+
+- o link da lição, com o caminho como texto (`[docs/licoes/<id>.md](docs/licoes/<id>.md)`), e uma linha
+  do que ela ensina;
+- se nasceu uma regra, o texto dela e o link do arquivo; se uma lição ou uma regra que já existia mudou,
+  o antes e o depois;
+- se ela foi ao acervo geral, o caminho inteiro da cópia e, se a cópia já existia, o antes e o depois;
+- como desfazer: basta ele pedir "desfaça essa lição".
+
+**Desfazer é voltar tudo o que esta lição gravou**, com o ok do usuário:
+
+- antes do commit, a lição sai do disco e do stage (`git rm --cached`), ou volta ao texto de antes, se já
+  existia; a regra que nasceu ou mudou com ela volta também; e o índice se regera. Depois do commit,
+  reverta-o;
+- a cópia do acervo geral não está no git do projeto: apague-a, ou devolva a ela o texto de antes. A
+  linha desta lição e deste projeto no `.claude/indice/subidas.txt` do central sai, ou volta à de
+  antes: sem isso, a régua acusa divergência na lição que voltou. Depois, regere o índice do central
+  (`cd "${GOLEM_CENTRAL:-$HOME/Golem}" && python3 "${CLAUDE_SKILL_DIR}/../../regua.py" --gerar`).
 
 ## Restrições
 

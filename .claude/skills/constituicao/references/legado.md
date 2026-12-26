@@ -35,7 +35,7 @@ Liste separadamente **o que você não conseguiu determinar**. Espere a correç�
 
 ### 4. Marcação de incerteza
 
-Toda linha inferida do código sem confirmação humana leva `⚠️ suposição`. Elas são a pauta da
+Toda linha inferida do código sem confirmação humana leva `**Suposição:**`. Elas são a pauta da
 revisão. Só remova a marca quando alguém confirmar.
 
 ## Primeira fase em legado

@@ -1,8 +1,8 @@
 # Fase 5: como o kit fala com o usuário — Plano
 
 O fluxo é o da receita `completo` do kit (`AGENTS.md`, "Como o Golem trabalha aqui"): revisor e validador
-a cada grupo, no Opus; sem parada entre os grupos; o guardião sobre o diff inteiro antes do PEDIDO. O G3 é
-só de documentação e segue o caminho rápido (só o revisor). Em cada grupo, as `refs:` das lições que a régua
+a cada grupo, no Opus; sem parada entre os grupos; o guardião sobre o diff inteiro antes do PEDIDO. O G3,
+só de documentação, começou no caminho rápido e saiu dele (ver "Alterações de escopo"). Em cada grupo, as `refs:` das lições que a régua
 acusar se acertam no mesmo commit. Um commit por grupo, na branch da fase, aprovado com a
 spec em 2026-12-26.
 
@@ -38,10 +38,10 @@ linhas citadas reconferidas.
 
 ## G3 — Os links, o antes e depois e a marca de suposição (R5, R7)
 
-- [ ] `templates/AGENTS.md` e `AGENTS.md`: a convenção "Como falar com o usuário", igual nos dois.
-- [ ] `spec-de-fase`, `constituicao`, `licao` e `diagnostico`: o passo de fechar. A `diagnostico` ganha
+- [x] `templates/AGENTS.md` e `AGENTS.md`: a convenção "Como falar com o usuário", igual nos dois.
+- [x] `spec-de-fase`, `constituicao`, `licao` e `diagnostico`: o passo de fechar. A `diagnostico` ganha
   também a busca da linha `emojis` do central (R2).
-- [ ] `constituicao/SKILL.md` e `references/legado.md`: `**Suposição:**` no lugar do ⚠️.
+- [x] `constituicao/SKILL.md` e `references/legado.md`: `**Suposição:**` no lugar do ⚠️.
 
 ## G4 — A `configurar` e a `iniciar-sdd` (R2, R3, R5, R6)
 
@@ -71,8 +71,9 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 | Data | O que mudou | Por quê | Decidido por |
 |---|---|---|---|
 | 2026-12-26 | R4: com partes pela frente, a linha é sempre a da etapa 3; na última, com a revisão já feita, o "Depois" é a etapa 5 | na espera do revisor do grupo, a linha da etapa 4 diria "Depois: validar a fase" com grupos por fazer (revisor do G2) | o agente, dentro do R4 |
+| 2026-12-26 | O G3 saiu do caminho rápido: revisor e validador | o revisor achou um bloqueio no "como desfazer" da `licao` (regra 11) | o agente, pela regra 11 |
 
 ## Estado para a retomada
 
-A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). O G1 e o G2 estão
-feitos; o próximo é o G3.
+A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). Do G1 ao G3
+estão feitos; o próximo é o G4.
