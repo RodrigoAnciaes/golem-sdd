@@ -107,11 +107,11 @@ Se a fase gasta dinheiro (API paga, serviço por uso), o teto entra no `requirem
 
 ### 6. Fechar
 
-Comece a mensagem pela linha da etapa. Resuma a spec, dê o link de cada
-arquivo, com o caminho como texto (`[specs/…/requirements.md](specs/…/requirements.md)`), uma linha do
-que é cada um e por qual começar, e **pare**. A implementação é outro passo, com aprovação explícita do
-usuário. Termine a mensagem com o fecho do projeto (Resumo, O que
-você faz agora, Worktree, Espera; formato em `docs/operacao-das-conversas.md`).
+Comece a mensagem pela linha da etapa. Resuma a spec, dê o link de cada arquivo, com o caminho como
+texto (`[specs/…/requirements.md](specs/…/requirements.md)`), uma linha do que é cada um e por qual
+começar, e **pare**. A implementação é outro passo, com aprovação explícita do usuário. Termine a
+mensagem com o fecho do projeto (Resumo, O que você faz agora, Worktree, Espera; formato em
+`docs/operacao-das-conversas.md`).
 
 ## Restrições
 

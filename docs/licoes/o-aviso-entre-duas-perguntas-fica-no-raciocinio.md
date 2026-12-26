@@ -31,7 +31,7 @@ dentro da própria chamada: na descrição da opção ou no texto da pergunta (v
 `completo`; a `economico` é a verificação 5 da fase 1). Vale também para a linha que devia abrir uma
 etapa: ponha-a no começo do texto da primeira pergunta ou da mensagem que termina o turno.
 
-**Atualização de 2026-12-26: o mesmo erro, sem pergunta nenhuma por perto.** Na fase 5, a primeira
+**Atualização de 2026-12-26: o mesmo erro, fora do intervalo entre duas perguntas.** Na fase 5, a primeira
 redação da linha da etapa ("vai ao usuário, em texto, antes da próxima ação") saiu em uma de duas
 rodadas, e ali porque o agente a pôs dentro da pergunta. Com a linha pedida no texto da pergunta e na
 mensagem que termina o turno, saiu em 6 de 6 lugares, em duas rodadas (E3 e E4 do `requirements.md`).

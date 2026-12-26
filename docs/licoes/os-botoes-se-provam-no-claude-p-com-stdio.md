@@ -23,7 +23,9 @@ respostas vão em texto e os botões de uma skill não se provam ali.
 chamada da `AskUserQuestion` sai como um `control_request` do tipo `can_use_tool`, com as perguntas e as
 opções. O script responde com um `control_response` que devolve o `input` mais o campo `answers` (o texto
 da pergunta e o rótulo escolhido), e a sessão segue como se o usuário tivesse clicado. Pelo mesmo canal
-passam os pedidos de permissão, que o script também tem de responder.
+passam os pedidos de permissão, que o script também tem de responder. O pedido do usuário não vai na
+linha de comando: vai pelo stdin, como `{"type":"user","message":{"role":"user","content":"…"}}`, e o
+stdin fica aberto até o `result`.
 
 **Como perceber da próxima vez:** um critério diz "pelo usuário" só porque a skill pergunta com botões,
 ou a transcrição do `-p` traz a pergunta em texto numerado, sem a `AskUserQuestion`. Nos dois casos,

@@ -94,16 +94,17 @@ Diga o valor por extenso e de qual receita ele vem, pela tabela do guia.
 3. **"Parar ao fim de cada parte para você aprovar?"** do mesmo jeito: "Sim", para e espera o seu
    ok (recomendado: é o que a `economico` faz), e "Não", segue sem parar; na `completo`, a
    recomendada é o "Não".
-4. **"Como você prefere as respostas?"**, com "Com marcadores coloridos (✅ ⚠️ 💡)" e "Só texto".
-   Nenhuma é recomendada: é gosto. Na descrição das duas: "Só nas respostas a você; nunca em código,
-   commits nem arquivos."
+4. **"Como você prefere as respostas?"**, com "Com marcadores coloridos (✅ ⚠️ 💡)" e "Só texto". Os
+   rótulos são esses, inteiros, com os três marcadores no primeiro. Nenhuma é recomendada: é gosto. Na
+   descrição das duas: "Só nas respostas a você; nunca em código, commits nem arquivos."
 
-Se já há uma linha `revisor`, `parar_a_cada_parte` ou `emojis`, marque "(o atual)" na opção do valor que
+Se já há uma linha `revisor`, `parar_a_cada_parte` ou `emojis`, ponha "(o atual)" no fim do rótulo do valor que
 vale agora (a linha do projeto ganha da do central). Não há opção "manter": o valor atual já é uma das
 opções.
 
 Com o pedido "tire a minha escolha dos emojis", pule as perguntas: a mudança é apagar a linha `emojis`
-do arquivo em que ela está (com as duas, a do projeto, salvo se ele pedir em todos). Siga ao ok do passo 3 e ao `aplicar`.
+do arquivo em que ela está (com as duas, a do projeto, salvo se ele pedir em todos). Siga ao ok do passo
+3 e ao `aplicar`.
 
 A escolha é do usuário.
 
@@ -136,7 +137,8 @@ dentro do texto da própria pergunta, porque um texto à parte, antes dela, se p
      "do jeito padrão do Claude Code");
 2. **onde grava e para quem vale:** o caminho inteiro do `golem.toml`, e "vale nos seus N projetos" (as
    linhas do `projetos.md` do central; sem nenhuma, "nos projetos que você registrar") ou "só neste
-   projeto";
+   projeto". Se vai gravar no central e o `golem.toml` deste projeto já tem a linha de algo que muda, a
+   do central não vale aqui: diga isso, e ofereça mais um botão, "Gravar só neste projeto";
 3. **o arquivo inteiro**, com os comentários, depois da frase "Gravo este `golem.toml` e rodo o `golem
    aplicar`?". O resumo do item 1 não o substitui.
 
@@ -197,6 +199,5 @@ do modo sem Python do passo 6 (ela vem aqui, uma vez só). Se ainda não houver 
   apagá-la: "peça 'tire a minha escolha dos emojis'". O central fica, normalmente, fora do git: não diga
   "volte pelo git".
 - Se a saída do `aplicar` lista o `AGENTS.md` (e, na cópia, os agentes) de algum projeto, diga quais, e
-  que o commit em cada um é dele. No
-  plugin, mostre a saída do `onde`: ela diz, linha por linha, o que vale do central e o que vale do
-  projeto.
+  que o commit em cada um é dele. No plugin, mostre a saída do `onde`: ela diz, linha por linha, o que
+  vale do central e o que vale do projeto.

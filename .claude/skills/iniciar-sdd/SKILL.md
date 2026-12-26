@@ -76,7 +76,8 @@ A linha `emojis` vale já nas suas mensagens: a pasta do central não tem `AGENT
 item que merece atenção, e nunca em arquivo. Com `"nao"`, nenhum emoji. Sem a linha, fale como sempre,
 até a resposta da pergunta 7.
 
-As perguntas têm sempre a mesma forma, em duas partes.
+As perguntas têm sempre a mesma forma, em duas partes. Só sem a ferramenta de pergunta (fora do Claude
+Code) elas vão todas, com a do nome, em texto numerado, numa mensagem só.
 
 ### Parte 1: o nome, em texto
 
@@ -100,8 +101,7 @@ respondeu "não" por engano marca o projeto com o "sim", e aí o `registrar` do 
 
 **Uma chamada só** da ferramenta de pergunta, com todas as que valem para este registro: a 2, a 3, a 4
 ou a 5, e a 7. São no máximo quatro, o limite da ferramenta. O texto da primeira começa pela linha da
-etapa. Com a ferramenta à mão, nunca as faça em texto numerado, nem uma por vez. Sem ela (fora do Claude
-Code), todas as perguntas, com a do nome, vão em texto numerado, numa mensagem só.
+etapa. Com a ferramenta à mão, nunca as faça em texto numerado, nem uma por vez.
 
 2. **"Você já tem uma pasta para este projeto?"**
    - "Não: crie em `projetos/<nome>/`, no Golem central (Recomendado)": uma pasta por projeto,
@@ -138,7 +138,8 @@ pessoa"), nunca "cliente".
 **Os emojis**, só sem a linha `emojis`:
 
 7. **"Como você prefere as respostas?"**, com dois botões, nenhum recomendado: "Com marcadores
-   coloridos (✅ ⚠️ 💡)" e "Só texto". Na descrição das duas: "Vale em todos os seus projetos, só nas
+   coloridos (✅ ⚠️ 💡)" e "Só texto". Os rótulos são esses, inteiros, com os três marcadores no primeiro.
+   Na descrição das duas: "Vale em todos os seus projetos, só nas
    respostas a você; nunca em código, commits nem arquivos." A resposta vira, no passo 6, a linha
    `emojis = "sim"` ou `emojis = "nao"`. Ela não se pergunta de novo; para mudar, o pedido é
    "configurar o Golem".
@@ -300,7 +301,8 @@ projetos com ele.
 
 ## 8. Fechar
 
-Comece a mensagem pela linha da etapa. Mostre a árvore criada no projeto, o que foi preenchido e o que ficou como `<< a preencher >>`.
+Comece a mensagem pela linha da etapa. Mostre a árvore criada no projeto, o que foi
+preenchido e o que ficou como `<< a preencher >>`.
 
 Diga o que mudou no Golem central, com o caminho inteiro de cada arquivo:
 
