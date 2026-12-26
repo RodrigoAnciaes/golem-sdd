@@ -122,7 +122,7 @@ São 8 sessões: quatro itens, duas rodadas cada.
 ## Evidência (2026-12-26)
 
 **Automatizadas**, no head da fase, com o `BASE` em `a27cdc0`:
-- a suíte: `272 passed in 98.07s (0:01:38)`, sem falhas nem puladas; a régua: `ok`, sem `AVISO`;
+- a suíte: `272 passed`, sem falhas nem puladas; a régua: `ok`, sem `AVISO`;
 - o bloco: `git diff` dos dois `AGENTS.md` traz só as quatro linhas da convenção em cada um;
 - a etapa: `1 1 1 1 1 1 1`; a marca: vazio, e `SKILL.md:1`, `references/legado.md:1`;
 - `wc -w`: 2.642 e 2.583; `.agents` e `.codex`: vazio; imports novos: nada.
@@ -135,14 +135,16 @@ São 8 sessões: quatro itens, duas rodadas cada.
    saída 1, e os dois `AGENTS.md` com o mesmo md5.
 
 **As rodadas**, com o plugin instalado de uma cópia do commit (a pasta comparada com ele), Claude Code
-2.1.358, `claude-sonnet-5-6` e `claude-opus-5-6`. Foram 12 sessões:
+2.1.358, `claude-sonnet-5-6` e `claude-opus-5-6`. Foram 14 sessões:
 - as oito do `fb2c35c`. A L2 e a L4 passaram nos dois modelos; a L1 e a L3, só no Opus: no Sonnet, os
   rótulos da pergunta dos emojis saíram diferentes do pedido ("Com marcadores coloridos", sem os exemplos,
   e "Marcadores (o atual)");
 - a correção fixou os rótulos nas duas skills, e a L1 e a L3 foram refeitas nos dois modelos, no `0fe88ee`:
-  as quatro passaram.
+  as quatro passaram;
+- a regra do projeto com linha própria, que veio depois, mexe no caminho da L3: ela foi refeita outra vez nos
+  dois modelos, no `35917e6`, e passou.
 
-A tabela traz a L1 e a L3 refeitas:
+A tabela traz as últimas de cada item:
 
 | | Sonnet | Opus |
 |---|---|---|
@@ -160,7 +162,6 @@ parte 1; o que passou dela não faz parte do critério.
 validador do G4; a cópia do Codex: `24 arquivo(s) mudaram`, e o `awk` da `implementar-fase` gerada imprime a
 seção 3. O caso sem Python ganhou o item da gravação à mão depois da segunda leitura.
 
-**O que nenhuma rodada exercita:** a `configurar` num projeto que tem linha própria no `golem.toml`. A regra
-veio do guardião, depois das rodadas, e só a conta foi provada, pelo `golem.py onde`: com `revisor = "nunca"`
+**O que nenhuma rodada exercita:** a `configurar` num projeto que tem linha própria no `golem.toml`. Só a conta foi provada, pelo `golem.py onde`: com `revisor = "nunca"`
 no central e a resposta "Sempre", o texto antigo deixava `revisor: nunca (do central)`, e o novo dá `revisor:
 sempre (deste projeto)`. Que o Claude a segue fica pela leitura do revisor.
