@@ -45,15 +45,15 @@ linhas citadas reconferidas.
 
 ## G4 — A `configurar` e a `iniciar-sdd` (R2, R3, R5, R6)
 
-- [ ] `configurar/SKILL.md`: a pergunta dos emojis; o antes e depois em palavras simples dentro da
+- [x] `configurar/SKILL.md`: a pergunta dos emojis; o antes e depois em palavras simples dentro da
   pergunta de gravar; o fecho com onde gravou e como voltar; a descrição, com o gatilho "quero respostas
   com emojis".
-- [ ] `iniciar-sdd/SKILL.md`: a busca das duas linhas do central; o nome em texto e o resto numa chamada
+- [x] `iniciar-sdd/SKILL.md`: a busca das duas linhas do central; o nome em texto e o resto numa chamada
   só; a pergunta dos emojis e a gravação; o `aplicar --todos` quando a resposta acabou de ser
   gravada e já havia projetos; o fecho com o que mudou e onde. O passo da cópia manda à `configurar`.
-- [ ] `README.md` ("Instalar", passo 5, e "Registrar um projeto") e a linha da `configurar` no
+- [x] `README.md` ("Instalar", passo 5, e "Registrar um projeto") e a linha da `configurar` no
   `WORKFLOW.md`.
-- [ ] As `refs:` da lição `o-aviso-entre-duas-perguntas-fica-no-raciocinio`, que citam linhas da
+- [x] As `refs:` da lição `o-aviso-entre-duas-perguntas-fica-no-raciocinio`, que citam linhas da
   `configurar`.
 
 O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo caminho completo.
@@ -75,5 +75,5 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 
 ## Estado para a retomada
 
-A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). Do G1 ao G3
-estão feitos; o próximo é o G4.
+A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). Do G1 ao G4
+estão feitos; o próximo é o G5.

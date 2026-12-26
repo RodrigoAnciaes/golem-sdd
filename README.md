@@ -134,8 +134,9 @@ você registra. Os seus outros projetos não mudam. A configuração também se 
 5. **Opcional: configure o Golem.** Sem configuração, vale a receita `economico`: um revisor por
    fase, e a implementação para a cada parte para o seu ok. Para mudar, abra o Claude Code no
    `~/Golem` (ou num projeto) e peça "configurar o Golem": a resposta vale para todos os projetos, salvo
-   se você disser "só neste projeto". As receitas e o que cada uma custa estão em
-   `docs/guia-configuracao.md`.
+   se você disser "só neste projeto". É ali também que se muda a escolha das respostas com emojis ou só
+   texto. Antes de gravar, o Golem mostra o que muda e, depois, como voltar. As receitas e o
+   que cada uma custa estão em `docs/guia-configuracao.md`.
 
 ## Registrar um projeto
 
@@ -145,8 +146,10 @@ você registra. Os seus outros projetos não mudam. A configuração também se 
    jogo" também serve). Ela pergunta o nome do projeto e se você já tem uma pasta para ele; sem
    pasta, cria `~/Golem/projetos/<nome>/`. Pergunta também se o projeto é um jogo do Roblox: com o
    "sim", ela o prepara para o Roblox Studio (o extra Roblox, abaixo). Na primeira vez, pergunta
-   ainda se você costuma fazer projetos para estúdios ou outras pessoas: o que se aprende num
-   projeto assim não vai ao acervo geral de lições, que todos os seus projetos leem. Depois prepara
+   ainda se você costuma fazer projetos para estúdios ou outras pessoas (o que se aprende num
+   projeto assim não vai ao acervo geral de lições, que todos os seus projetos leem) e se você
+   prefere as respostas com marcadores coloridos ou só texto. O nome se digita; o resto vem numa caixa
+   só de botões. Depois prepara
    a pasta (um repositório git, com o `AGENTS.md`, as lições e os modelos), põe o projeto no
    registro, liga o Golem nele, gera o índice das lições e aplica a configuração do central ao
    `AGENTS.md` do projeto.
