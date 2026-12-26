@@ -64,7 +64,7 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 - [x] As lições, pela skill `licao`: a nova, da ferramenta de pergunta no `-p` (E2), com a correção da
   `validar-fase/SKILL.md:32-33`; e a evidência do E3 na que já existe.
 - [x] **Quem muda, varre:** as contagens e os textos antigos nos documentos e nas skills.
-- [ ] O guardião sobre o diff inteiro, e as correções dele.
+- [x] O guardião sobre o diff inteiro, e as correções dele.
 
 ## Alterações de escopo durante a fase
 
@@ -72,8 +72,9 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 |---|---|---|---|
 | 2026-12-26 | R4: com partes pela frente, a linha é sempre a da etapa 3; na última, com a revisão já feita, o "Depois" é a etapa 5 | na espera do revisor do grupo, a linha da etapa 4 diria "Depois: validar a fase" com grupos por fazer (revisor do G2) | o agente, dentro do R4 |
 | 2026-12-26 | O G3 saiu do caminho rápido: revisor e validador | o revisor achou um bloqueio no "como desfazer" da `licao` (regra 11) | o agente, pela regra 11 |
+| 2026-12-26 | A `configurar` num projeto com linha própria grava nele, e compara cada linha com a do central antes da receita | a linha do projeto ganha da do central: sem isso, o antes e o depois do R6 prometeria uma mudança que não acontece (guardião e validador do G4) | o agente, dentro do R6 |
 
 ## Estado para a retomada
 
 A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). Os grupos de
-1 a 5 estão feitos; faltam o guardião, o PR e o PEDIDO.
+1 a 5 estão feitos; faltam o PR e o PEDIDO.

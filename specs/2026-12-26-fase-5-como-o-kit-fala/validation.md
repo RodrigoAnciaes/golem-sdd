@@ -101,7 +101,7 @@ São 8 sessões: quatro itens, duas rodadas cada.
 - [x] Nenhuma dependência nova: `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só a
   biblioteca padrão, ou nada.
 - [x] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito.
-- [ ] Revisor e validador por grupo, no Opus, e o guardião sobre o diff inteiro antes do
+- [x] Revisor e validador por grupo, no Opus, e o guardião sobre o diff inteiro antes do
   PEDIDO.
 
 ## Registro
@@ -134,19 +134,25 @@ São 8 sessões: quatro itens, duas rodadas cada.
 4. `ERRO …/golem.toml:3: `emojis` vale 'talvez'; os aceitos são sim, nao, entre aspas`, `Nada foi escrito.`,
    saída 1, e os dois `AGENTS.md` com o mesmo md5.
 
-**As rodadas**, com o plugin instalado do `fb2c35c` (o cache igual ao commit), Claude Code 2.1.358,
-`claude-sonnet-5-6` e `claude-opus-5-6`. Oito sessões, todas passaram na primeira:
+**As rodadas**, com o plugin instalado de uma cópia do commit (a pasta comparada com ele), Claude Code
+2.1.358, `claude-sonnet-5-6` e `claude-opus-5-6`. Foram 12 sessões:
+- as oito do `fb2c35c`. A L2 e a L4 passaram nos dois modelos; a L1 e a L3, só no Opus: no Sonnet, os
+  rótulos da pergunta dos emojis saíram diferentes do pedido ("Com marcadores coloridos", sem os exemplos,
+  e "Marcadores (o atual)");
+- a correção fixou os rótulos nas duas skills, e a L1 e a L3 foram refeitas nos dois modelos, no `0fe88ee`:
+  as quatro passaram.
+
+A tabela traz a L1 e a L3 refeitas:
 
 | | Sonnet | Opus |
 |---|---|---|
-| L1 | o nome em texto, com "Etapa 0 de 6"; uma chamada com as quatro perguntas; as duas linhas no central e a dos emojis no `notas`; o fecho com o que mudou, onde e como mudar | o mesmo |
+| L1 | o nome em texto, com "Etapa 0 de 6"; uma chamada com as quatro perguntas, aberta por "Etapa 0 de 6", com os rótulos do R2; as duas linhas no central e a dos emojis no `notas`; o fecho com o que mudou, onde e como mudar | o mesmo |
 | L2 | seções 2 e 3 lidas antes da entrevista e do código; "Etapa 2 de 6" na pergunta e na entrega, com os links e por qual começar; "parte 1 de 3 (ler e formatar os valores)", com o "Depois" na parte 2 | o mesmo, com "parte 1 de 2 (o `gorjeta.py`)" |
 | L2, emojis | ✅ ⚠️ 📌 nas mensagens; nenhum em 6 arquivos nem nos commits | ✅ ⚠️ 📌 ❓ e outros; nenhum em 7 arquivos nem nos commits |
-| L3 | "(o atual)" nos marcadores; o antes e o depois do revisor e dos emojis e o arquivo inteiro na pergunta de gravar; a escrita só depois dela; "não use" no `notas` | o mesmo |
+| L3 | "Com marcadores coloridos (✅ ⚠️ 💡) (o atual)"; o antes e o depois do revisor e dos emojis e o arquivo inteiro na pergunta de gravar; a escrita só depois dela; o fecho com o que mudou, onde gravou e o que pedir para voltar; "não use" no `notas` | o mesmo |
 | L4 | nenhum emoji; o link da lição e "desfaça essa lição" | o mesmo |
 
-Diferenças que não reprovam: na L1 do Sonnet, os exemplos ✅ ⚠️ 💡 foram para a descrição do botão, e na L3
-os rótulos saíram encurtados ("Marcadores (o atual)"). Na L2, os dois usaram o formato curto, com o plano
+Na primeira L1, o Sonnet copiou a linha da etapa com o `>`; na refeita, sem ele. Na L2, os dois usaram o formato curto, com o plano
 dentro do `requirements.md`. Como a resposta do script foi "pode seguir", as sessões da L2 foram além da
 parte 1; o que passou dela não faz parte do critério.
 
@@ -154,6 +160,7 @@ parte 1; o que passou dela não faz parte do critério.
 validador do G4; a cópia do Codex: `24 arquivo(s) mudaram`, e o `awk` da `implementar-fase` gerada imprime a
 seção 3. O caso sem Python ganhou o item da gravação à mão depois da segunda leitura.
 
-**Pendência achada e deixada fora** (existia antes da fase): na `configurar`, com o "só neste projeto", a
-linha `revisor` igual à receita se omite mesmo quando o central tem outro valor, e então vale a do central.
-O `parar_a_cada_parte` segue a mesma regra.
+**O que nenhuma rodada exercita:** a `configurar` num projeto que tem linha própria no `golem.toml`. A regra
+veio do guardião, depois das rodadas, e só a conta foi provada, pelo `golem.py onde`: com `revisor = "nunca"`
+no central e a resposta "Sempre", o texto antigo deixava `revisor: nunca (do central)`, e o novo dá `revisor:
+sempre (deste projeto)`. Que o Claude a segue fica pela leitura do revisor.

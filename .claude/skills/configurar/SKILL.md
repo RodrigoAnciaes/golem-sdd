@@ -45,8 +45,11 @@ cat "${GOLEM_CENTRAL:-$HOME/Golem}/projetos.md" 2>/dev/null  # os projetos regis
 
 No modo plugin, grave no `golem.toml` do central, salvo se o usuário pedir "só neste projeto"; diga no
 texto da primeira pergunta em qual dos dois arquivos vai gravar e que ele pode responder "só neste
-projeto". Sem nenhum dos dois, vale a
-receita `economico`.
+projeto". Sem nenhum dos dois, vale a receita `economico`.
+
+**Se o `golem.toml` do projeto já tem a linha `receita`, `revisor`, `parar_a_cada_parte` ou `emojis`**, ela
+ganha da do central: siga como no "só neste projeto", e diga isso na primeira pergunta. Se ele pedir "em
+todos", grave no central e diga, na pergunta de gravar, que linhas deste projeto continuam valendo aqui.
 
 Se o arquivo existe, ponha-o inteiro no texto da primeira pergunta do passo 2: um texto à parte,
 entre a leitura e a pergunta, se perde (lição `o-aviso-entre-duas-perguntas-fica-no-raciocinio`).
@@ -114,7 +117,8 @@ Escreva a `receita` e só as linhas que diferem dela: o `revisor`, se a resposta
 valor da receita; o `parar_a_cada_parte` (`sempre` para sim, `nunca` para não), pela mesma regra.
 Uma linha `revisor` ou `parar_a_cada_parte` que já existia sai quando a resposta é o valor da
 receita. A `emojis` não vem da receita: escreva sempre a linha, `"sim"` (com marcadores) ou `"nao"` (só
-texto). Com o "só neste projeto", ela só fica no arquivo do projeto se for diferente da do central.
+texto). Com o "só neste projeto", compare cada uma das três com o que valeria sem ela, que é a linha do
+central, se há, e só depois a receita: escreva a que for diferente, e tire a que for igual.
 Mantenha as linhas das outras chaves e os comentários que já existiam. A tabela das receitas está no
 guia.
 
@@ -125,7 +129,8 @@ receita = "economico"            # so-eu | economico | completo
 ```
 
 Se as respostas não mudam nada no arquivo, não grave nem peça o ok: siga aos passos 4 e 5, porque o
-`aplicar` pode estar pendente, e diga na mensagem final que a configuração já era essa.
+`aplicar` pode estar pendente, e diga na mensagem final que a configuração já era essa (e, com o
+"em todos", que linhas deste projeto continuam valendo aqui).
 
 Senão, peça o ok com botões ("Gravar e aplicar" ou "Não gravar"). Tudo o que ele precisa ler vai
 dentro do texto da própria pergunta, porque um texto à parte, antes dela, se perde. Nesta ordem:
@@ -137,8 +142,7 @@ dentro do texto da própria pergunta, porque um texto à parte, antes dela, se p
      "do jeito padrão do Claude Code");
 2. **onde grava e para quem vale:** o caminho inteiro do `golem.toml`, e "vale nos seus N projetos" (as
    linhas do `projetos.md` do central; sem nenhuma, "nos projetos que você registrar") ou "só neste
-   projeto". Se vai gravar no central e o `golem.toml` deste projeto já tem a linha de algo que muda, a
-   do central não vale aqui: diga isso, e ofereça mais um botão, "Gravar só neste projeto";
+   projeto";
 3. **o arquivo inteiro**, com os comentários, depois da frase "Gravo este `golem.toml` e rodo o `golem
    aplicar`?". O resumo do item 1 não o substitui.
 
