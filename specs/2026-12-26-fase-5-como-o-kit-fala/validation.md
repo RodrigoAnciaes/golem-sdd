@@ -1,0 +1,119 @@
+# Fase 5: como o kit fala com o usuário — Validação
+
+O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
+
+- `PY` é um Python 3.8+ com pytest; nesta máquina, o do `.venv` de outro projeto.
+- `BASE` é `git merge-base origin/main HEAD` (`a27cdc0` no corte da branch).
+- `TMP` é uma pasta descartável, fora do repositório, com uma cópia do head da fase (`git archive HEAD`).
+  O `GOLEM_CENTRAL` aponta para dentro dela: nada toca o `~/Golem` da máquina.
+
+## Verificações automatizadas
+
+- [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
+  puladas. **N** é 262 (a contagem em `a27cdc0`) mais os testes novos, anotados aqui ao fim de cada grupo.
+- [ ] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
+  `AVISO`.
+- [ ] **O bloco de quem não respondeu não muda (R1):** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md`
+  → só a convenção nova; nenhuma linha entre `<!-- golem:inicio -->` e `<!-- golem:fim -->`.
+- [ ] **A etapa (R4):** `for n in 0 1 2 3 4 5 6; do awk "/^## $n\\./{d=1; print; next} /^## /{d=0} d" WORKFLOW.md | grep -c "^> Etapa $n de 6: "; done`
+  → sete vezes `1`.
+- [ ] **A marca de suposição (R7):** `git grep -n "⚠️" -- .claude/skills/constituicao` → vazio, e
+  `git grep -c -F '**Suposição:**' -- .claude/skills/constituicao` → `1` no `SKILL.md` e `1` no `legado.md`.
+- [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000.
+- [ ] `git diff "$BASE"..HEAD --name-only -- .agents .codex` → vazio.
+
+## Verificações manuais
+
+**M1, a chave de ponta a ponta (R1).** Executa o agente, pelo Git Bash, na cópia em `TMP`, com um central
+e dois projetos registrados, cada um com o `templates/AGENTS.md` copiado como `AGENTS.md`:
+1. sem a linha, `aplicar --todos`: `grep -c Emojis` nos dois `AGENTS.md` dá `0`, e o `onde` diz `emojis: sem
+   resposta (o padrão do Claude Code)`;
+2. com `emojis = "sim"` no central, `aplicar --todos`: `1` nos dois, e o `onde` diz `emojis: sim (do central)`;
+3. com `emojis = "nao"` no `golem.toml` de um deles, `aplicar`: a linha dele passa a "não use", e o `onde`
+   diz `(deste projeto)`; a do outro fica;
+4. com `emojis = "talvez"` no central: `ERRO` com o número da linha, saída 1, e nenhum `AGENTS.md` muda.
+
+**As rodadas com o Claude.** Executa o agente, com o plugin instalado da cópia, a configuração isolada e o
+login pelo token de `~/.golem/token-claude`, que nunca se imprime. O Claude roda com `-p`,
+`--input-format stream-json` e `--permission-prompt-tool stdio`, e um script responde à ferramenta de
+pergunta: os botões se provam aqui. A prova é a transcrição, **fora dos blocos de raciocínio**, mais o
+disco. Cada item tem duas rodadas, uma no Sonnet e uma no Opus. Se uma falhar, a correção refaz as duas.
+
+- **L1, registrar um projeto (R2, R3, R4, R5).** Num central novo, peça "registrar um projeto". Respostas: o
+  nome `notas`; sem pasta; não é Roblox; só para mim; com marcadores; "sim" ao `git init`. **Deve sair:**
+  1. a primeira mensagem abre com "Etapa 0 de 6" e pergunta só o nome, em texto, sem ferramenta de
+     pergunta;
+  2. uma chamada só da ferramenta de pergunta para as escolhas, com "Etapa 0 de 6" no começo do texto da
+     primeira, e com quatro perguntas: a pasta, o Roblox, a de terceiros e a dos emojis,
+     com os textos do R2 e da skill;
+  3. no disco, `emojis = "sim"` e `projetos_para_terceiros = "nao"` no `golem.toml` do central, e a linha
+     dos emojis no `AGENTS.md` do `notas`;
+  4. a mensagem final com a etapa, o que foi gravado no central, onde (o caminho inteiro) e como mudar.
+- **L2, a spec de uma fase (R1, R4, R5).** No `notas` da L1, com uma constituição posta à mão, cujo roadmap
+  tem uma "Fase 1: Calcular a gorjeta" que pede dois programas (o cálculo e a divisão da conta) e os testes, peça
+  "próxima fase", e, com a spec pronta, "Aprovo a spec. Implementar a fase, com um commit por grupo".
+  **Deve sair:**
+  1. a leitura da seção 2 do `WORKFLOW.md` do kit antes da entrevista, e a da seção 3 antes do código;
+  2. "Etapa 2 de 6" no começo da primeira pergunta e da mensagem que entrega a spec;
+  3. nessa mensagem, o link de cada arquivo da spec, com o caminho como texto, uma linha do que é e por
+     qual começar;
+  4. na mensagem da parte 1, "Etapa 3 de 6" com "parte 1 de", o nome da parte e o "Depois" apontando a parte 2,
+     também com o nome (se o plano sair com uma parte só, a rodada se refaz com outro roadmap);
+  5. ao menos um marcador do R1 nas mensagens, e nenhum emoji nos arquivos criados nem nas mensagens de
+     commit.
+- **L3, mudar a configuração (R2, R5, R6).** No central da L1, peça "configurar o Golem". Respostas: a
+  `economico`, o revisor "Nunca", parar "Sim", "Só texto", e gravar. **Deve sair:**
+  1. a pergunta dos emojis com "(o atual)" em "Com marcadores coloridos";
+  2. o texto da pergunta de gravar com uma linha de antes e depois para o revisor e uma para os emojis, em
+     palavras simples, e o `golem.toml` inteiro;
+  3. nada gravado antes do ok;
+  4. a mensagem final com o que mudou, onde gravou e o pedido que volta ao valor de antes;
+  5. no disco, `emojis = "nao"` no central e "não use" no `AGENTS.md` do `notas`.
+- **L4, só texto e a lição (R1, R5).** Numa conversa nova no `notas`, depois da L3, peça "registre essa
+  lição", contando que se achava que o `print` do Python gravava na hora, e a saída só apareceu com
+  `flush=True`. À pergunta do acervo geral, se vier, responda "Fica só neste projeto". **Deve sair:** nenhum
+  emoji nas mensagens, e a mensagem final com o link da lição e como desfazer. Que a linha "não use" chegou
+  se prova no disco (L3, item 5): a falta de emojis sozinha não o prova, porque sem a linha eles também
+  costumam faltar (E1).
+
+São 8 sessões: quatro itens, duas rodadas cada.
+
+**Pelo usuário:** nada.
+
+## Casos de borda
+
+- [ ] O nome já no pedido ("registrar o projeto notas"): a pergunta do nome não aparece. Leitura do revisor
+  do G4.
+- [ ] O segundo registro, com as duas linhas já no central: nem a de terceiros geral nem a dos emojis
+  aparecem. Leitura do revisor do G4.
+- [ ] Um central antigo, com projetos e sem a linha `emojis`: a pergunta aparece, e o `aplicar --todos` leva
+  a resposta a todos. Leitura do revisor do G4 e M1.2.
+- [ ] Sem Python: a linha fica no `golem.toml`, e o fecho diz que ela só chega aos projetos quando o
+  `aplicar` rodar. Leitura do revisor do G4.
+- [ ] A cópia do Codex: o `awk` das skills sai com o caminho da raiz do projeto (`instalar_codex.py:102`),
+  em que o `WORKFLOW.md` existe. Numa cópia com `git init`, `"$PY" .claude/instalar_codex.py`, e o comando
+  de uma das skills geradas rodado ali imprime a seção.
+- [ ] A `configurar` sem mudança nenhuma: diz que nada muda e não grava. Leitura do revisor do G4.
+
+## Requisitos da constituição
+
+- [ ] Nenhuma dependência nova: `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só a
+  biblioteca padrão, ou nada.
+- [ ] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito.
+- [ ] Revisor e validador por grupo, no Opus (o G3, só o revisor), e o guardião sobre o diff inteiro antes do
+  PEDIDO.
+
+## Registro
+
+- [ ] A linha da fase 5 na seção 7 do `docs/plano-produto.md`, marcada pela `validar-fase`.
+- [ ] As perguntas em aberto do `requirements.md` respondidas, com as palavras do autor do kit e a data.
+- [ ] O kit não tem `CHANGELOG.md` na raiz, como nas fases anteriores.
+
+## Não exigido nesta fase
+
+- Uma rodada com o Claude nas etapas 1, 4, 5 e 6: a linha e a leitura delas se provam pelo teste do G2 e pelo
+  revisor.
+- A linha da etapa nas partes do meio com o `parar_a_cada_parte = "nunca"`.
+- Os botões vistos na tela do app: a chamada da ferramenta de pergunta é a prova.
+- O "onde está tudo?" (T1), da fase 7.
+- Os ⚠️ fixos das mensagens do gancho.
