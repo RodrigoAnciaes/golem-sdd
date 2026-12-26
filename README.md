@@ -134,7 +134,7 @@ você registra. Os seus outros projetos não mudam. A configuração também se 
 5. **Opcional: configure o Golem.** Sem configuração, vale a receita `economico`: um revisor por
    fase, e a implementação para a cada parte para o seu ok. Para mudar, abra o Claude Code no
    `~/Golem` (ou num projeto) e peça "configurar o Golem": a resposta vale para todos os projetos, salvo
-   se você disser "só neste projeto". É ali também que se muda a escolha das respostas com emojis ou só
+   se você disser "só neste projeto" ou se o projeto já tiver a configuração dele. É ali também que se muda a escolha das respostas com emojis ou só
    texto. Antes de gravar, o Golem mostra o que muda e, depois, como voltar. As receitas e o
    que cada uma custa estão em `docs/guia-configuracao.md`.
 

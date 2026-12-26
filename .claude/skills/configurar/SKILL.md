@@ -20,8 +20,8 @@ usuário perguntar algo que esta skill não responde.
 ## 1. Ver o que já existe
 
 Primeiro, o modo: no Golem central (o plugin), a configuração se faz uma vez, no `golem.toml` do
-central, e vale em todos os projetos; o `golem.toml` do projeto só muda o que o usuário pedir "só neste
-projeto". Na cópia (o kit dentro do projeto), é o `golem.toml` da raiz, como sempre. Sem Python também
+central, e vale em todos os projetos; o `golem.toml` do projeto só existe para o que o usuário
+pediu "só neste projeto", e ali a linha dele ganha. Na cópia (o kit dentro do projeto), é o `golem.toml` da raiz, como sempre. Sem Python também
 funciona:
 
 ```bash
@@ -47,9 +47,10 @@ No modo plugin, grave no `golem.toml` do central, salvo se o usuário pedir "só
 texto da primeira pergunta em qual dos dois arquivos vai gravar e que ele pode responder "só neste
 projeto". Sem nenhum dos dois, vale a receita `economico`.
 
-**Se o `golem.toml` do projeto já tem a linha `receita`, `revisor`, `parar_a_cada_parte` ou `emojis`**, ela
-ganha da do central: siga como no "só neste projeto", e diga isso na primeira pergunta. Se ele pedir "em
-todos", grave no central e diga, na pergunta de gravar, que linhas deste projeto continuam valendo aqui.
+**Num projeto registrado, nunca na pasta do central** (ali o `golem.toml` é o próprio central): se o
+`golem.toml` do projeto já tem a linha `receita`, `revisor`, `parar_a_cada_parte` ou `emojis`, ela ganha
+da do central. Siga como no "só neste projeto", e diga isso na primeira pergunta. Se ele pedir "em todos",
+grave no central e diga, na pergunta de gravar, que linhas deste projeto continuam valendo aqui.
 
 Se o arquivo existe, ponha-o inteiro no texto da primeira pergunta do passo 2: um texto à parte,
 entre a leitura e a pergunta, se perde (lição `o-aviso-entre-duas-perguntas-fica-no-raciocinio`).
@@ -117,8 +118,9 @@ Escreva a `receita` e só as linhas que diferem dela: o `revisor`, se a resposta
 valor da receita; o `parar_a_cada_parte` (`sempre` para sim, `nunca` para não), pela mesma regra.
 Uma linha `revisor` ou `parar_a_cada_parte` que já existia sai quando a resposta é o valor da
 receita. A `emojis` não vem da receita: escreva sempre a linha, `"sim"` (com marcadores) ou `"nao"` (só
-texto). Com o "só neste projeto", compare cada uma das três com o que valeria sem ela, que é a linha do
-central, se há, e só depois a receita: escreva a que for diferente, e tire a que for igual.
+texto). Com o "só neste projeto", compare cada uma das quatro, também a `receita`, com o que valeria sem ela,
+que é a linha do central, se há, e só depois a receita (sem nenhuma, a `economico`): escreva a que for
+diferente, e tire a que for igual.
 Mantenha as linhas das outras chaves e os comentários que já existiam. A tabela das receitas está no
 guia.
 
@@ -136,7 +138,7 @@ Senão, peça o ok com botões ("Gravar e aplicar" ou "Não gravar"). Tudo o que
 dentro do texto da própria pergunta, porque um texto à parte, antes dela, se perde. Nesta ordem:
 
 1. **o que muda, em palavras simples**, uma linha por mudança, com o antes e o depois. O "hoje" é o que
-   vale agora, venha da linha ou da receita. Sem nome de chave. Por exemplo:
+   vale agora, venha da linha ou da receita (no "em todos", o que vale pelo central). Sem nome de chave. Por exemplo:
    - "O revisor: hoje roda uma vez por fase → passa a não rodar";
    - "As respostas: hoje com marcadores coloridos → passam a só texto" (sem a linha `emojis`, o "hoje" é
      "do jeito padrão do Claude Code");
@@ -192,8 +194,8 @@ do modo sem Python do passo 6 (ela vem aqui, uma vez só). Se ainda não houver 
 "$PY" "${CLAUDE_SKILL_DIR}/../../golem.py" onde               # de onde vem cada linha agora
 ```
 
-- Se nada foi gravado, diga só que a configuração já era essa e o que o `aplicar` escreveu, se escreveu:
-  os itens da conversa nova e do antes e depois não valem.
+- Se nada foi gravado, diga o que o passo 3 manda e o que o `aplicar` escreveu, se escreveu: os
+  itens da conversa nova e do antes e depois não valem.
 - Mostre a saída. Se vier `ERRO`, corrija o `golem.toml` com o usuário, e a linha que ele cita vai
   no texto da pergunta de correção.
 - Diga que a configuração nova vale numa **conversa nova**: o `AGENTS.md` desta já foi lido.

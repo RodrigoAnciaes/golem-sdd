@@ -72,7 +72,7 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 |---|---|---|---|
 | 2026-12-26 | R4: com partes pela frente, a linha é sempre a da etapa 3; na última, com a revisão já feita, o "Depois" é a etapa 5 | na espera do revisor do grupo, a linha da etapa 4 diria "Depois: validar a fase" com grupos por fazer (revisor do G2) | o agente, dentro do R4 |
 | 2026-12-26 | O G3 saiu do caminho rápido: revisor e validador | o revisor achou um bloqueio no "como desfazer" da `licao` (regra 11) | o agente, pela regra 11 |
-| 2026-12-26 | A `configurar` num projeto com linha própria grava nele, e compara cada linha com a do central antes da receita | a linha do projeto ganha da do central: sem isso, o antes e o depois do R6 prometeria uma mudança que não acontece (guardião e validador do G4) | o agente, dentro do R6 |
+| 2026-12-26 | A `configurar` num projeto com linha própria grava nele, e compara cada linha com a do central antes da receita; na pasta do central, nada muda | a linha do projeto ganha da do central: sem isso, o antes e o depois do R6 prometeria uma mudança que não acontece (guardião e validador do G4) | o agente, dentro do R6 |
 
 ## Estado para a retomada
 
