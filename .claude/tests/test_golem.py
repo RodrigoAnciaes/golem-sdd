@@ -75,7 +75,8 @@ def test_linha_vale_mais_que_a_receita(tmp_path):
     skill = (RAIZ / ".claude" / "skills" / "diagnostico" / "SKILL.md").read_text(encoding="utf-8")
     assert linha in skill.splitlines(), linha
     # Todo bloco possível cabe no teto do R4, contado em CRLF, como o `wc -c` do validation.md o
-    # conta no Windows. O teto 10 é o de dois dígitos.
+    # conta no Windows. O teto 10 é o de dois dígitos. A linha dos emojis fica fora da conta: só a tem
+    # quem a pediu, e o texto dela está preso em test_cada_resposta_poe_a_sua_linha_e_so_ela.
     maior = 0
     for receita, (rev, val, gua), (m_rev, m_val), quando, gancho, conversas in itertools.product(
             golem.RECEITAS, itertools.product(golem.ETAPA, repeat=3),
@@ -606,6 +607,87 @@ def test_o_onde_diz_se_o_projeto_e_para_terceiros(plugin, tmp_path):
     assert plugin.rodar("golem.py", "registrar", str(outro), "--terceiros").returncode == 0
     r = plugin.rodar("golem.py", "onde", cwd=outro)
     assert "para terceiros: sim" in r.stdout and "cliente" not in r.stdout.lower(), r.stdout
+
+
+# ------------------------------------------- os emojis nas respostas (fase 5)
+
+
+def _linhas_de_emojis(pasta: Path) -> list:
+    texto = (pasta / "AGENTS.md").read_text(encoding="utf-8")
+    return [l for l in texto.splitlines() if l.startswith("- **Emojis:**")]
+
+
+@pytest.mark.parametrize("receita", list(golem.RECEITAS))
+def test_sem_a_linha_o_bloco_nao_fala_de_emojis(tmp_path, receita):
+    """Quem não respondeu fica com o padrão do Claude Code: nem "sim" nem "não"."""
+    escrever(tmp_path, f'receita = "{receita}"\n')
+    c = golem.configuracao(tmp_path)
+    assert "emojis" not in c
+    assert "emojis" not in golem.bloco(c).lower()
+
+
+def test_cada_resposta_poe_a_sua_linha_e_so_ela(tmp_path):
+    escrever(tmp_path, "")
+    sem = golem.bloco(golem.configuracao(tmp_path)).splitlines()
+    novas = {}
+    for valor in ("sim", "nao"):
+        escrever(tmp_path, f'emojis = "{valor}"\n')
+        com = golem.bloco(golem.configuracao(tmp_path)).splitlines()
+        novas[valor] = [l for l in com if l not in sem]
+        assert [l for l in com if l in sem] == sem, "o resto do bloco mudou"
+        assert len(novas[valor]) == 1, novas[valor]
+    # O texto do R1 da fase 5, por extenso: o sentido de cada marcador é parte dele.
+    assert novas["sim"] == [
+        "- **Emojis:** sim, só nas respostas ao usuário, como marcadores de sentido fixo: ✅ feito, "
+        "❌ falhou, ⚠️ atenção, 🔴 🟡 🟢 gravidade, 💡 recomendação, 📌 decisão, ❓ espera resposta. "
+        "Um por item que merece atenção, não em toda linha. Nunca em código, commits, PRs nem "
+        "arquivos."]
+    assert novas["nao"] == ["- **Emojis:** não use nas respostas ao usuário."]
+
+
+def test_outro_valor_de_emojis_falha_com_o_numero_da_linha():
+    erro = erro_de('receita = "economico"\nemojis = "talvez"\n')
+    assert "golem.toml:2" in erro and "sim, nao" in erro, erro
+
+
+def test_os_emojis_do_central_chegam_a_todos_e_os_do_projeto_valem_por_cima(plugin, tmp_path):
+    outro = tmp_path / "outro"
+    outro.mkdir()
+    for pasta in (plugin.projeto, outro):
+        (pasta / "AGENTS.md").write_text("# Regras\n", encoding="utf-8")
+        assert plugin.rodar("golem.py", "registrar", str(pasta)).returncode == 0
+    escrever(plugin.central, 'emojis = "sim"\n')
+    escrever(outro, 'emojis = "nao"\n')
+    r = plugin.rodar("golem.py", "aplicar", "--todos")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert [l[:18] for l in _linhas_de_emojis(plugin.projeto)] == ["- **Emojis:** sim,"]
+    assert _linhas_de_emojis(outro) == ["- **Emojis:** não use nas respostas ao usuário."]
+
+
+def test_na_copia_os_emojis_do_projeto_valem(copia_do_kit):
+    with (copia_do_kit / "AGENTS.md").open(encoding="utf-8") as f:
+        assert "**Emojis:**" not in f.read()
+    escrever(copia_do_kit, 'emojis = "sim"\n')
+    r = rodar_aplicar(copia_do_kit)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert len(_linhas_de_emojis(copia_do_kit)) == 1
+
+
+def test_o_onde_diz_os_emojis_nos_tres_estados(plugin, copia_do_kit):
+    def emojis(**kw):
+        r = plugin.rodar("golem.py", "onde", **kw)
+        assert r.returncode == 0, r.stdout + r.stderr
+        return [l.strip() for l in r.stdout.splitlines() if l.strip().startswith("emojis:")]
+
+    assert emojis() == ["emojis: sem resposta (o padrão do Claude Code)"]
+    escrever(plugin.central, 'emojis = "sim"\n')
+    assert emojis() == ["emojis: sim (do central)"]
+    escrever(plugin.projeto, 'emojis = "nao"\n')
+    assert emojis() == ["emojis: nao (deste projeto)"]
+    r = subprocess.run([sys.executable, str(copia_do_kit / ".claude" / "golem.py"), "onde"],
+                       capture_output=True, text=True, encoding="utf-8", cwd=copia_do_kit,
+                       env=plugin.env)
+    assert "emojis: sem resposta (o padrão do Claude Code)" in r.stdout, r.stdout
 
 
 @pytest.fixture

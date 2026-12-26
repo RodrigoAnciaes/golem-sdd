@@ -11,15 +11,15 @@ linhas citadas reconferidas.
 
 ## G1 — A chave `emojis` (R1)
 
-- [ ] `.claude/golem.py`: a chave em `VALORES`; o estado sem resposta, fora do `FORA_DAS_RECEITAS`; as
+- [x] `.claude/golem.py`: a chave em `VALORES`; o estado sem resposta, fora do `FORA_DAS_RECEITAS`; as
   duas linhas do `bloco`; o `onde` com "sem resposta (o padrão do Claude Code)".
-- [ ] `.claude/tests/test_golem.py`, testes novos:
+- [x] `.claude/tests/test_golem.py`, testes novos:
   - sem a linha, o bloco de cada receita não fala de emojis;
   - `"sim"` e `"nao"` põem cada um a sua linha, e outro valor é erro com o número da linha;
   - a do central chega ao `AGENTS.md` de um projeto pelo `aplicar --todos`, e a do projeto vale por cima;
   - na cópia, a do projeto vale, sem erro;
   - o `onde` nos três estados.
-- [ ] `docs/guia-configuracao.md`: a chave na lista e no exemplo.
+- [x] `docs/guia-configuracao.md`: a chave na lista e no exemplo.
 
 ## G2 — A etapa (R4)
 

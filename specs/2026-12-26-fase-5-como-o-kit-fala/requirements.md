@@ -231,7 +231,8 @@ plugin instalado de uma cópia descartável do kit com o protótipo; nada disso 
 `specs/2026-11-22-fase-4b-acervo-geral/validation.md:216-219`.
 
 **O custo em tokens:** a linha `"sim"` tem 306 bytes, cerca de 80 tokens por conversa (a 3,8 bytes por
-token, `docs/plano-produto.md:25-28`).
+token, `docs/plano-produto.md:25-28`). Ela fica fora do teto de uns 1.200 bytes do bloco (o R4 da fase 1):
+com ela, o maior bloco passa dele, e só paga isso quem pediu os emojis.
 
 ## Padrões a seguir
 
