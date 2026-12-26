@@ -21,6 +21,24 @@ da pasta desta skill: `${CLAUDE_SKILL_DIR}/../../..`. Nos comandos abaixo, `KIT`
 Bash não guarda variáveis de uma chamada para a outra: cada bloco a define de novo. Se a primeira
 linha disser `ERRO`, pare: sem o kit, nada abaixo funciona.
 
+## A etapa
+
+Antes de tudo, releia a seção desta etapa no `WORKFLOW.md` do kit, e só ela:
+
+```bash
+awk '/^## 0\./{d=1; print; next} /^## /{d=0} d' "${CLAUDE_SKILL_DIR}/../../../WORKFLOW.md"
+```
+
+Confira com ela o que você vai fazer: o que entra, o que sai e o que o usuário decide.
+
+A **linha da etapa** é a que começa por `> Etapa 0 de 6`. Ela vai, copiada sem o `>`, em dois lugares: no
+começo do texto da primeira pergunta com botões e na primeira linha de toda mensagem que termina o
+turno. Nunca solta entre duas ferramentas: ali o texto não chega ao usuário.
+
+Se o comando não achar o arquivo, siga para o passo 1, que diz se o caminho do kit está errado. No modo
+cópia, ele só falta até a cópia: rode o comando de novo no passo 9, logo depois de copiar o
+`WORKFLOW.md`, e até ali as mensagens saem sem a linha.
+
 ## 1. Ver o modo e o que existe
 
 ```bash
@@ -42,7 +60,8 @@ fi
 
 ## 2. Perguntar
 
-Com botões (no Claude Code, a ferramenta de pergunta), ou em texto numerado onde não houver botões:
+Com botões (no Claude Code, a ferramenta de pergunta), ou em texto numerado onde não houver botões. O
+texto da primeira pergunta começa pela linha da etapa:
 
 1. **"Qual é o nome do projeto?"** O nome entra numa linha da tabela do registro: sem `|` e sem
    quebra de linha.
@@ -233,7 +252,7 @@ Pule o índice e o `aplicar`, e diga ao usuário que pulou: o bloco do `AGENTS.m
 
 ## 8. Fechar
 
-Mostre a árvore criada no projeto, o que foi preenchido e o que ficou como `<< a preencher >>`.
+Comece a mensagem pela linha da etapa. Mostre a árvore criada no projeto, o que foi preenchido e o que ficou como `<< a preencher >>`.
 Depois:
 
 - **Abra uma sessão nova do Claude Code na pasta do projeto** (`<pasta>`). Na primeira vez, ele
@@ -260,6 +279,7 @@ Com o kit copiado na `.claude/` do projeto (o caminho do Codex), o projeto é a 
    de fora as do Roblox. Na cópia, o `validador.md`, o gancho e, quando copiado, o guia do
    Roblox estão no projeto, e as lições do Roblox chegam por eles. A cópia não pergunta pelo Roblox: quem faz um jogo nela segue a seção 2
    do `docs/guia-roblox.md` do kit.
+   Com o `WORKFLOW.md` copiado, leia a seção da etapa ("A etapa", acima), se ela ainda não saiu.
 3. Rode a régua e o `aplicar` como no passo 7, na raiz do projeto, pelo `.claude/` dele.
 4. Se o projeto usa o Codex, rode também `python3 "$KIT/.claude/instalar_codex.py"`: ele gera
    `.agents/skills/`, `.codex/agents/` e `.codex/hooks.json` (detalhe no `README.md` do kit, "Usando

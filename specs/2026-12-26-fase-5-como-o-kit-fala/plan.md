@@ -23,15 +23,15 @@ linhas citadas reconferidas.
 
 ## G2 — A etapa (R4)
 
-- [ ] `WORKFLOW.md`: a linha pronta nas sete seções, e a frase, na abertura, de que as skills a leem dali.
-- [ ] As seis skills de etapa: o `awk` da seção no começo, a conferência da seção com o que se vai fazer, e
+- [x] `WORKFLOW.md`: a linha pronta nas sete seções, e a frase, na abertura, de que as skills a leem dali.
+- [x] As seis skills de etapa: o `awk` da seção no começo, a conferência da seção com o que se vai fazer, e
   os dois lugares em que a linha sai, escritos no passo que faz a pergunta e no que fecha.
-- [ ] Na `implementar-fase`, também: a parte com o nome e o total, o "Depois" de cada caso, e a releitura da 3
+- [x] Na `implementar-fase`, também: a parte com o nome e o total, o "Depois" de cada caso, e a releitura da 3
   a cada grupo, da 4 antes da revisão e da 5 no grupo de verificação.
-- [ ] A `ref` da lição `o-grep-do-git-for-windows-aborta-com-i-e-varios-e`, que cita
+- [x] A `ref` da lição `o-grep-do-git-for-windows-aborta-com-i-e-varios-e`, que cita
   `implementar-fase/SKILL.md:24-28`: sem isso, o `test_as_refs_das_licoes_do_kit_estao_em_dia`
   (`test_regua.py:331`) reprova.
-- [ ] `.claude/tests/test_plugin.py`, testes novos:
+- [x] `.claude/tests/test_plugin.py`, testes novos:
   - as sete seções têm a linha, igual ao texto do R4, e o nome é o do título, em minúscula e sem o
     parêntese;
   - cada skill de etapa lê a seção do número dela (a `implementar-fase`, a 3, a 4 e a 5).
@@ -70,7 +70,9 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 
 | Data | O que mudou | Por quê | Decidido por |
 |---|---|---|---|
+| 2026-12-26 | R4: com partes pela frente, a linha é sempre a da etapa 3; na última, com a revisão já feita, o "Depois" é a etapa 5 | na espera do revisor do grupo, a linha da etapa 4 diria "Depois: validar a fase" com grupos por fazer (revisor do G2) | o agente, dentro do R4 |
 
 ## Estado para a retomada
 
-A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). O próximo é o G1.
+A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). O G1 e o G2 estão
+feitos; o próximo é o G3.

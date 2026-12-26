@@ -13,6 +13,20 @@ a branch da fase.
 **Decide:** **entrevista antes de escrever.** Fase pequena usa o formato curto do `AGENTS.md`, se
 ele existir, em vez de improvisar uma "spec enxuta".
 
+## A etapa
+
+Antes de tudo, releia a seção desta etapa no `WORKFLOW.md` do kit, e só ela:
+
+```bash
+awk '/^## 2\./{d=1; print; next} /^## /{d=0} d' "${CLAUDE_SKILL_DIR}/../../../WORKFLOW.md"
+```
+
+Confira com ela o que você vai fazer: o que entra, o que sai e o que o usuário decide.
+
+A **linha da etapa** é a que começa por `> Etapa 2 de 6`. Ela vai, copiada sem o `>`, em dois lugares: no
+começo do texto da primeira pergunta com botões e na primeira linha de toda mensagem que termina o
+turno. Nunca solta entre duas ferramentas: ali o texto não chega ao usuário.
+
 ## Arquivos de referência
 
 | Ao fazer | Leia |
@@ -60,9 +74,10 @@ Se várias conversas trabalham em paralelo, confira antes que o número da fase 
 
 ### 3. Entrevistar, antes de escrever qualquer arquivo
 
-Uma rodada só, agrupada em **escopo**, **decisões** e **contexto**. As perguntas estão em
-`references/entrevista.md`. Se a resposta exigir algo fora de `specs/tech-stack.md`, pare: isso é
-proposta de mudança de stack e precisa de aprovação humana antes de virar spec.
+Uma rodada só, agrupada em **escopo**, **decisões** e **contexto**. O texto da primeira
+pergunta começa pela linha da etapa. As perguntas estão em `references/entrevista.md`. Se a
+resposta exigir algo fora de `specs/tech-stack.md`, pare: isso é proposta de mudança de stack e precisa
+de aprovação humana antes de virar spec.
 
 ### 4. Ler a constituição e os precedentes
 
@@ -92,9 +107,9 @@ Se a fase gasta dinheiro (API paga, serviço por uso), o teto entra no `requirem
 
 ### 6. Fechar
 
-Resuma a spec e **pare**. A implementação é outro passo, com aprovação explícita do usuário. Termine
-a mensagem com o fecho do projeto (Resumo, O que você faz agora, Worktree, Espera; formato em
-`docs/operacao-das-conversas.md`).
+Comece a mensagem pela linha da etapa. Resuma a spec e **pare**. A implementação é outro
+passo, com aprovação explícita do usuário. Termine a mensagem com o fecho do projeto (Resumo, O que
+você faz agora, Worktree, Espera; formato em `docs/operacao-das-conversas.md`).
 
 ## Restrições
 

@@ -11,7 +11,7 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 
 - [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
   puladas. **N** é 262 (a contagem em `a27cdc0`) mais os testes novos, anotados aqui ao fim de cada grupo.
-  Fim do G1: `270 passed` (8 novos).
+  Fim do G1: `270 passed` (8 novos). Fim do G2: `272 passed` (2 novos).
 - [ ] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
   `AVISO`.
 - [ ] **O bloco de quem não respondeu não muda (R1):** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md`

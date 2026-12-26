@@ -7,7 +7,7 @@ origem: kit
 custo: "cinco grep.exe.stackdump na fase 1, buscas refeitas por quatro subagentes e uma busca de lições perdida numa sessão de teste"
 gatilho: "a implementar-fase passou a mandar buscar lições com grep -il, e uma sessão rodou grep -il -e python -e teste"
 refs:
-  - ".claude/skills/implementar-fase/SKILL.md:24-28 `Busque as lições da área que vai tocar` (a busca das lições)"
+  - ".claude/skills/implementar-fase/SKILL.md:56-60 `Busque as lições da área que vai tocar` (a busca das lições)"
 gatilhos:
   - '(?<!git )\bgrep\b[^|;&\n]*\s-e\s[^|;&\n]*\s-e\s'
   - 'stackdump'

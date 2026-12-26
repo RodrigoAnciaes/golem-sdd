@@ -109,9 +109,10 @@ A opção A do cartão, escolhida em 2026-12-26:
   de toda mensagem que termina o turno. Nunca como texto solto entre duas ferramentas, que fica no
   raciocínio (ver "Contexto", E3).
 - **Na etapa 3**, a linha leva a parte, com o nome dela: "Etapa 3 de 6: implementar por grupos, parte 2 de
-  4 (a tela de busca)." O total não conta o grupo de verificação, que é a etapa 5. Com partes pela frente, o
-  "Depois" é a parte seguinte, com o nome. Na última, é a etapa 4 ou, se nenhuma revisão roda (a `so-eu`),
-  a etapa 5.
+  4 (a tela de busca)." O total não conta o grupo de verificação, que é a etapa 5. Com partes pela frente, a
+  mensagem leva sempre a linha da etapa 3, também na espera do revisor do grupo, e o "Depois" é a parte
+  seguinte, com o nome. Na última, é a etapa 4 ou, com a revisão já feita ou sem nenhuma (a `so-eu`), a
+  etapa 5.
 
 ### R5. Os links e o antes e depois (T2)
 

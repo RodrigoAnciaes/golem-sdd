@@ -13,6 +13,20 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 
 Cria os três documentos que governam todo o resto do trabalho. Nada de código nesta etapa.
 
+## A etapa
+
+Antes de tudo, releia a seção desta etapa no `WORKFLOW.md` do kit, e só ela:
+
+```bash
+awk '/^## 1\./{d=1; print; next} /^## /{d=0} d' "${CLAUDE_SKILL_DIR}/../../../WORKFLOW.md"
+```
+
+Confira com ela o que você vai fazer: o que entra, o que sai e o que o usuário decide.
+
+A **linha da etapa** é a que começa por `> Etapa 1 de 6`. Ela vai, copiada sem o `>`, em dois lugares: no
+começo do texto da primeira pergunta com botões e na primeira linha de toda mensagem que termina o
+turno. Nunca solta entre duas ferramentas: ali o texto não chega ao usuário.
+
 ## Arquivos de referência
 
 Carregue **apenas** o que estiver escrevendo no momento. Cada um traz seções obrigatórias,
@@ -35,9 +49,10 @@ do entendimento, correção humana, só então documento.
 
 ### 2. Entrevistar antes de escrever
 
-Uma rodada de perguntas, agrupada em três temas: missão, stack e roadmap. **Nenhum arquivo é
-escrito antes das respostas.** As perguntas de cada tema estão nos arquivos de referência; escolha
-as que o insumo ainda não respondeu e descarte o resto.
+Uma rodada de perguntas, agrupada em três temas: missão, stack e roadmap. O texto da primeira
+pergunta começa pela linha da etapa. **Nenhum arquivo é escrito antes das respostas.** As
+perguntas de cada tema estão nos arquivos de referência; escolha as que o insumo ainda não respondeu e
+descarte o resto.
 
 Resposta do usuário que afirma um fato técnico ("já temos acesso a X", "isso já existe") entra com
 as palavras dele e fica marcada "a conferir" até alguém achar o caminho no código ou na config.
@@ -53,6 +68,7 @@ ok do usuário.
 
 ### 4. Fechar
 
+- Comece a mensagem pela linha da etapa
 - Mostre o que foi escrito e o que ficou como suposição (`⚠️` em legado)
 - Liste as perguntas em aberto e quem responde
 - Aponte a Fase 1 como próximo passo, **sem** implementá-la (a skill `spec-de-fase` começa por ela)

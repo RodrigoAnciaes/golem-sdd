@@ -87,6 +87,73 @@ def test_nenhuma_skill_nem_agente_chama_um_arquivo_do_kit_pelo_caminho_do_projet
     assert not soltas, "chamadas pelo caminho do projeto:\n" + "\n".join(soltas)
 
 
+# As etapas do WORKFLOW.md que cada skill relê (o R4 da fase 5).
+ETAPAS = {"iniciar-sdd": [0], "constituicao": [1], "spec-de-fase": [2], "implementar-fase": [3, 4, 5],
+          "validar-fase": [5], "replanejar-roadmap": [6]}
+
+
+def _secao(n: int) -> list:
+    """As linhas da seção `## n.` do WORKFLOW.md, como o `awk` das skills as lê."""
+    linhas, dentro = [], False
+    for linha in (RAIZ / "WORKFLOW.md").read_text(encoding="utf-8").splitlines():
+        if linha.startswith("## "):
+            dentro = linha.startswith(f"## {n}.")
+        if dentro:
+            linhas.append(linha)
+    return linhas
+
+
+def test_cada_etapa_do_workflow_abre_com_a_linha_dela():
+    """O texto por extenso é o do R4 da spec da fase 5: a linha chega ao usuário como está aqui."""
+    linhas = {}
+    for n in range(7):
+        secao = _secao(n)
+        assert secao, f"o WORKFLOW.md não tem a seção {n}"
+        linhas[n] = [l for l in secao if l.startswith("> Etapa ")]
+        assert len(linhas[n]) == 1 and secao[2] == linhas[n][0], f"etapa {n}: {linhas[n]}"
+        titulo = re.sub(r"^## \d\. | \(.*\)$", "", secao[0]).lower()
+        assert re.fullmatch(rf"> Etapa {n} de 6: {titulo}\. Por quê: .+\. Depois: .+\.",
+                            linhas[n][0]), linhas[n][0]
+    assert not _secao(7), "etapa nova: o \"de 6\" mudou"
+    assert linhas == {
+        0: ["> Etapa 0 de 6: "
+            "preparar o projeto. Por quê: o Golem precisa das regras, das pastas e do "
+            "registro para trabalhar nele. Depois: constituição (etapa 1)."],
+        1: ["> Etapa 1 de 6: "
+            "constituição. Por quê: o que o projeto é, para quem e com que ferramentas é o "
+            "que toda spec vai citar. Depois: spec da fase (etapa 2)."],
+        2: ["> Etapa 2 de 6: "
+            "spec da fase. Por quê: o que não está escrito some na próxima conversa. Depois: "
+            "implementar por grupos (etapa 3), só com o seu ok."],
+        3: ["> Etapa 3 de 6: "
+            "implementar por grupos. Por quê: um pedaço pequeno por vez é mais fácil de "
+            "conferir e de desfazer. Depois: revisar e validar (etapa 4)."],
+        4: ["> Etapa 4 de 6: "
+            "revisar e validar. Por quê: quem não escreveu acha o que o autor não vê. Depois:"
+            " validar a fase (etapa 5)."],
+        5: ["> Etapa 5 de 6: "
+            "validar a fase. Por quê: só rodar cada critério mostra se está pronto. Depois: a"
+            " próxima fase (etapa 2) ou replanejar (etapa 6)."],
+        6: ["> Etapa 6 de 6: "
+            "replanejar. Por quê: o que se aprendeu muda o que falta fazer. Depois: a próxima"
+            " fase (etapa 2)."],
+    }
+
+
+def test_cada_skill_de_etapa_rele_a_secao_dela():
+    for skill, numeros in ETAPAS.items():
+        texto = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+        comandos = re.findall(r"^awk '/\^## (\d)\\\./\{d=1; print; next\} /\^## /\{d=0\} d' "
+                              r'"\$\{CLAUDE_SKILL_DIR\}/\.\./\.\./\.\./WORKFLOW\.md"$', texto, re.M)
+        assert comandos == [str(numeros[0])], f"{skill}: {comandos}"
+        assert f"`> Etapa {numeros[0]} de 6`" in texto, skill
+        corrido = " ".join(texto.split())
+        assert "começo do texto da primeira pergunta com botões" in corrido, skill
+        assert "na primeira linha de toda mensagem que termina o turno" in corrido, skill
+        for n in numeros[1:]:
+            assert f"- **etapa {n}:**" in texto, f"{skill}: falta reler a etapa {n}"
+
+
 def test_todo_caminho_pela_pasta_da_skill_existe_no_kit():
     faltam = []
     for md in sorted(SKILLS.glob("*/SKILL.md")):
