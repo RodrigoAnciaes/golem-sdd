@@ -191,7 +191,8 @@ As que não estão no `docs/plano-produto.md` vêm das notas da EST (`ideacao-fl
   (peça nova para o que o `aplicar` já faz). **O custo aceito:** o `AGENTS.md` vai ao git do projeto, e
   num repositório compartilhado a linha vale também para o agente das outras pessoas. A saída é
   `emojis = "nao"` no `golem.toml` daquele projeto, que impõe o "não use" a todos ali: não há valor que
-  devolva o "sem resposta" a um projeto só. No central, volta-se ao "sem resposta" apagando a linha à mão. E
+  devolva o "sem resposta" a um projeto só. No central, volta-se ao "sem resposta" apagando a linha (à mão, ou
+  pedindo "tire a minha escolha dos emojis" à `configurar`). E
   quem abre a `configurar` só para mudar a receita também responde à dos emojis.
 - **A linha da etapa pronta no `WORKFLOW.md`.** Descartado: cada skill com o texto dela, seis cópias que
   divergem.

@@ -60,10 +60,10 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 
 ## G5 — A verificação e o registro
 
-- [ ] Os comandos do `validation.md`, com a saída colada, e as rodadas L1 a L4.
-- [ ] As lições, pela skill `licao`: a nova, da ferramenta de pergunta no `-p` (E2), com a correção da
+- [x] Os comandos do `validation.md`, com a saída colada, e as rodadas L1 a L4.
+- [x] As lições, pela skill `licao`: a nova, da ferramenta de pergunta no `-p` (E2), com a correção da
   `validar-fase/SKILL.md:32-33`; e a evidência do E3 na que já existe.
-- [ ] **Quem muda, varre:** as contagens e os textos antigos nos documentos e nas skills.
+- [x] **Quem muda, varre:** as contagens e os textos antigos nos documentos e nas skills.
 - [ ] O guardião sobre o diff inteiro, e as correções dele.
 
 ## Alterações de escopo durante a fase
@@ -75,5 +75,5 @@ O G4 é só de texto, mas muda o que as skills gravam no central: vai pelo camin
 
 ## Estado para a retomada
 
-A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). Do G1 ao G4
-estão feitos; o próximo é o G5.
+A spec está aprovada e as duas perguntas do cartão, respondidas (2026-12-26). Os grupos de
+1 a 5 estão feitos; faltam o guardião, o PR e o PEDIDO.

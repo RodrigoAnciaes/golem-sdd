@@ -9,19 +9,19 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 
 ## Verificações automatizadas
 
-- [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
+- [x] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
   puladas. **N** é 262 (a contagem em `a27cdc0`) mais os testes novos, anotados aqui ao fim de cada grupo.
-  Fim do G1: `270 passed` (8 novos). Fim do G2: `272 passed` (2 novos). Fim do G3 e do G4: `272 passed`.
-- [ ] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
+  Fim do G1: `270 passed` (8 novos). Fim do G2: `272 passed` (2 novos). Fim do G3, do G4 e do G5: `272 passed`.
+- [x] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
   `AVISO`.
-- [ ] **O bloco de quem não respondeu não muda (R1):** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md`
+- [x] **O bloco de quem não respondeu não muda (R1):** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md`
   → só a convenção nova; nenhuma linha entre `<!-- golem:inicio -->` e `<!-- golem:fim -->`.
-- [ ] **A etapa (R4):** `for n in 0 1 2 3 4 5 6; do awk "/^## $n\\./{d=1; print; next} /^## /{d=0} d" WORKFLOW.md | grep -c "^> Etapa $n de 6: "; done`
+- [x] **A etapa (R4):** `for n in 0 1 2 3 4 5 6; do awk "/^## $n\\./{d=1; print; next} /^## /{d=0} d" WORKFLOW.md | grep -c "^> Etapa $n de 6: "; done`
   → sete vezes `1`.
-- [ ] **A marca de suposição (R7):** `git grep -n "⚠️" -- .claude/skills/constituicao` → vazio, e
+- [x] **A marca de suposição (R7):** `git grep -n "⚠️" -- .claude/skills/constituicao` → vazio, e
   `git grep -c -F '**Suposição:**' -- .claude/skills/constituicao` → `1` no `SKILL.md` e `1` no `legado.md`.
-- [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000.
-- [ ] `git diff "$BASE"..HEAD --name-only -- .agents .codex` → vazio.
+- [x] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000.
+- [x] `git diff "$BASE"..HEAD --name-only -- .agents .codex` → vazio.
 
 ## Verificações manuais
 
@@ -83,32 +83,32 @@ São 8 sessões: quatro itens, duas rodadas cada.
 
 ## Casos de borda
 
-- [ ] O nome já no pedido ("registrar o projeto notas"): a pergunta do nome não aparece. Leitura do revisor
+- [x] O nome já no pedido ("registrar o projeto notas"): a pergunta do nome não aparece. Leitura do revisor
   do G4.
-- [ ] O segundo registro, com as duas linhas já no central: nem a de terceiros geral nem a dos emojis
+- [x] O segundo registro, com as duas linhas já no central: nem a de terceiros geral nem a dos emojis
   aparecem. Leitura do revisor do G4.
-- [ ] Um central antigo, com projetos e sem a linha `emojis`: a pergunta aparece, e o `aplicar --todos` leva
+- [x] Um central antigo, com projetos e sem a linha `emojis`: a pergunta aparece, e o `aplicar --todos` leva
   a resposta a todos. Leitura do revisor do G4 e M1.2.
-- [ ] Sem Python: a linha fica no `golem.toml`, e o fecho diz que ela só chega aos projetos quando o
+- [x] Sem Python: a linha fica no `golem.toml`, e o fecho diz que ela só chega aos projetos quando o
   `aplicar` rodar. Leitura do revisor do G4.
-- [ ] A cópia do Codex: o `awk` das skills sai com o caminho da raiz do projeto (`instalar_codex.py:102`),
+- [x] A cópia do Codex: o `awk` das skills sai com o caminho da raiz do projeto (`instalar_codex.py:102`),
   em que o `WORKFLOW.md` existe. Numa cópia com `git init`, `"$PY" .claude/instalar_codex.py`, e o comando
   de uma das skills geradas rodado ali imprime a seção.
-- [ ] A `configurar` sem mudança nenhuma: diz que nada muda e não grava. Leitura do revisor do G4.
+- [x] A `configurar` sem mudança nenhuma: diz que nada muda e não grava. Leitura do revisor do G4.
 
 ## Requisitos da constituição
 
-- [ ] Nenhuma dependência nova: `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só a
+- [x] Nenhuma dependência nova: `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só a
   biblioteca padrão, ou nada.
-- [ ] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito.
+- [x] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito.
 - [ ] Revisor e validador por grupo, no Opus, e o guardião sobre o diff inteiro antes do
   PEDIDO.
 
 ## Registro
 
-- [ ] A linha da fase 5 na seção 7 do `docs/plano-produto.md`, marcada pela `validar-fase`.
-- [ ] As perguntas em aberto do `requirements.md` respondidas, com as palavras do autor do kit e a data.
-- [ ] O kit não tem `CHANGELOG.md` na raiz, como nas fases anteriores.
+- [x] A linha da fase 5 na seção 7 do `docs/plano-produto.md`, marcada pela `validar-fase`.
+- [x] As perguntas em aberto do `requirements.md` respondidas, com as palavras do autor do kit e a data.
+- [x] O kit não tem `CHANGELOG.md` na raiz, como nas fases anteriores.
 
 ## Não exigido nesta fase
 
@@ -118,3 +118,42 @@ São 8 sessões: quatro itens, duas rodadas cada.
 - Os botões vistos na tela do app: a chamada da ferramenta de pergunta é a prova.
 - O "onde está tudo?" (T1), da fase 7.
 - Os ⚠️ fixos das mensagens do gancho.
+
+## Evidência (2026-12-26)
+
+**Automatizadas**, no head da fase, com o `BASE` em `a27cdc0`:
+- a suíte: `272 passed in 98.07s (0:01:38)`, sem falhas nem puladas; a régua: `ok`, sem `AVISO`;
+- o bloco: `git diff` dos dois `AGENTS.md` traz só as quatro linhas da convenção em cada um;
+- a etapa: `1 1 1 1 1 1 1`; a marca: vazio, e `SKILL.md:1`, `references/legado.md:1`;
+- `wc -w`: 2.642 e 2.583; `.agents` e `.codex`: vazio; imports novos: nada.
+
+**M1**, com dois projetos (`a` e `b`):
+1. `Emojis` 0 e 0; `emojis: sem resposta (o padrão do Claude Code)`;
+2. 1 e 1; `emojis: sim (do central)`;
+3. no `b`, "não use nas respostas ao usuário" e `emojis: nao (deste projeto)`; o `a` ficou;
+4. `ERRO …/golem.toml:3: `emojis` vale 'talvez'; os aceitos são sim, nao, entre aspas`, `Nada foi escrito.`,
+   saída 1, e os dois `AGENTS.md` com o mesmo md5.
+
+**As rodadas**, com o plugin instalado do `fb2c35c` (o cache igual ao commit), Claude Code 2.1.358,
+`claude-sonnet-5-6` e `claude-opus-5-6`. Oito sessões, todas passaram na primeira:
+
+| | Sonnet | Opus |
+|---|---|---|
+| L1 | o nome em texto, com "Etapa 0 de 6"; uma chamada com as quatro perguntas; as duas linhas no central e a dos emojis no `notas`; o fecho com o que mudou, onde e como mudar | o mesmo |
+| L2 | seções 2 e 3 lidas antes da entrevista e do código; "Etapa 2 de 6" na pergunta e na entrega, com os links e por qual começar; "parte 1 de 3 (ler e formatar os valores)", com o "Depois" na parte 2 | o mesmo, com "parte 1 de 2 (o `gorjeta.py`)" |
+| L2, emojis | ✅ ⚠️ 📌 nas mensagens; nenhum em 6 arquivos nem nos commits | ✅ ⚠️ 📌 ❓ e outros; nenhum em 7 arquivos nem nos commits |
+| L3 | "(o atual)" nos marcadores; o antes e o depois do revisor e dos emojis e o arquivo inteiro na pergunta de gravar; a escrita só depois dela; "não use" no `notas` | o mesmo |
+| L4 | nenhum emoji; o link da lição e "desfaça essa lição" | o mesmo |
+
+Diferenças que não reprovam: na L1 do Sonnet, os exemplos ✅ ⚠️ 💡 foram para a descrição do botão, e na L3
+os rótulos saíram encurtados ("Marcadores (o atual)"). Na L2, os dois usaram o formato curto, com o plano
+dentro do `requirements.md`. Como a resposta do script foi "pode seguir", as sessões da L2 foram além da
+parte 1; o que passou dela não faz parte do critério.
+
+**Casos de borda:** os de leitura, pelo revisor do G4; o central antigo e o laço da busca, também rodados pelo
+validador do G4; a cópia do Codex: `24 arquivo(s) mudaram`, e o `awk` da `implementar-fase` gerada imprime a
+seção 3. O caso sem Python ganhou o item da gravação à mão depois da segunda leitura.
+
+**Pendência achada e deixada fora** (existia antes da fase): na `configurar`, com o "só neste projeto", a
+linha `revisor` igual à receita se omite mesmo quando o central tem outro valor, e então vale a do central.
+O `parar_a_cada_parte` segue a mesma regra.

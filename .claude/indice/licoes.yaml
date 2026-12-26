@@ -92,6 +92,13 @@ licoes:
     gatilho: "testes do gancho.sh que rodam o sh do Git Bash pelo subprocess do Python, no Windows"
     gatilhos: ["\\bPROGRAMFILES\\b", "(^|/)\\.claude/tests/test_(gancho|codex)\\.py$"]
     arquivo: docs/licoes/o-windows-muda-o-que-o-sh-recebe-do-python.md
+  os-botoes-se-provam-no-claude-p-com-stdio:
+    area: "processo"
+    tipo: "premissa-falsa"
+    data: "2026-12-26"
+    gatilho: "a spec da fase 5 precisava provar uma caixa só de botões, e a validar-fase dizia que no -p não há a ferramenta de pergunta"
+    gatilhos: ["(claude(\\.exe)?|\\$cc)\"?\\s+-p\\b", "specs/[^/]+/validation\\.md$"]
+    arquivo: docs/licoes/os-botoes-se-provam-no-claude-p-com-stdio.md
   proibir-pelo-efeito-deixa-a-brecha-do-que-nao-tem-o-efeito:
     area: "processo"
     tipo: "premissa-falsa"
@@ -120,4 +127,4 @@ licoes:
     gatilho: "um teste manual da skill diagnostico: abrir o Claude Code com o LOCALAPPDATA numa pasta vazia, para ver o caminho de uma máquina sem Python"
     gatilhos: ["\\bLOCALAPPDATA=\\S", "\\$env:LOCALAPPDATA\\s*=", "\\bwinpty\\b"]
     arquivo: docs/licoes/trocar-o-localappdata-nao-esconde-o-python-do-agente.md
-total: 17
+total: 18

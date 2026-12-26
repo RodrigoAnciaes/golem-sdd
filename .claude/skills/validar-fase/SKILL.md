@@ -43,8 +43,10 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
   rode uma rodada (duas, se o item pede comportamento do agente) e escreva a troca no item: quem
   executou e quantas rodadas. A exceção é o critério que depende do que só o modo interativo faz,
   como a confiança na pasta, que libera o plugin de projeto: esse vai pela aba, abaixo.
-  - No `-p` não há a ferramenta de pergunta: a pergunta da skill sai em texto, e se responde com
-    `claude -p --resume <id da sessão> "<resposta>"`.
+  - No `-p` simples não há a ferramenta de pergunta: a pergunta da skill sai em texto, e se responde
+    com `claude -p --resume <id da sessão> "<resposta>"`. Os botões também se provam sem o usuário: com
+    `--input-format stream-json --output-format stream-json --verbose --permission-prompt-tool stdio`,
+    a pergunta chega a um script, que a responde (lição `os-botoes-se-provam-no-claude-p-com-stdio`).
   - As permissões que o teste precisa vão na linha (`--allowedTools` ou `--permission-mode`).
   - O `-p` lê o `CLAUDE.md` global do usuário: não é uma máquina limpa. Registre isso no item
     quando o critério depende da configuração.

@@ -10,6 +10,7 @@ refs:
   - ".claude/skills/configurar/SKILL.md:87-90 `é o aviso do que fica sem revisão` (o aviso, agora na descrição do botão \"Nunca\")"
   - ".claude/skills/configurar/SKILL.md:130-131 `dentro do texto da própria pergunta` (o arquivo, agora no texto da pergunta de gravar)"
   - "specs/2026-11-13-fase-1-configuracao/plan.md, G6, verificação 3 refeita (as duas rodadas)"
+  - "specs/2026-12-26-fase-5-como-o-kit-fala/requirements.md, Contexto, E3 e E4"
 gatilhos:
   - '/SKILL\.md$'
 ---
@@ -27,4 +28,10 @@ do "Nunca" ("o validador (a cada parte) e o guardião (antes do merge) continuam
 uma sequência de chamadas de ferramenta (entre duas perguntas, antes de gravar), procure esse texto
 na transcrição fora dos blocos de raciocínio. Se ele só aparece no raciocínio, ponha o conteúdo
 dentro da própria chamada: na descrição da opção ou no texto da pergunta (visto funcionar na
-`completo`; a `economico` é a verificação 5 da fase 1).
+`completo`; a `economico` é a verificação 5 da fase 1). Vale também para a linha que devia abrir uma
+etapa: ponha-a no começo do texto da primeira pergunta ou da mensagem que termina o turno.
+
+**Atualização de 2026-12-26: o mesmo erro, sem pergunta nenhuma por perto.** Na fase 5, a primeira
+redação da linha da etapa ("vai ao usuário, em texto, antes da próxima ação") saiu em uma de duas
+rodadas, e ali porque o agente a pôs dentro da pergunta. Com a linha pedida no texto da pergunta e na
+mensagem que termina o turno, saiu em 6 de 6 lugares, em duas rodadas (E3 e E4 do `requirements.md`).
