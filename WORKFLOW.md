@@ -4,6 +4,9 @@ Cada etapa tem uma skill que a dispara, uma entrada, uma saída e um ponto em qu
 decide**. O agente decide o detalhe de implementação sozinho; o que muda o produto, a stack, o
 escopo ou o que sai para fora é do usuário (regra 10 do `AGENTS.md`).
 
+A linha que abre cada etapa (`> Etapa N de 6: …`) é a que as skills mostram ao usuário: elas a leem
+daqui, a cada vez.
+
 ```
 preparar → constituição → spec da fase → implementar por grupos → validar a fase → replanejar
                                ▲            (revisor e validador,        │
@@ -13,6 +16,8 @@ preparar → constituição → spec da fase → implementar por grupos → vali
 ---
 
 ## 0. Preparar o projeto
+
+> Etapa 0 de 6: preparar o projeto. Por quê: o Golem precisa das regras, das pastas e do registro para trabalhar nele. Depois: constituição (etapa 1).
 
 | | |
 |---|---|
@@ -24,6 +29,8 @@ preparar → constituição → spec da fase → implementar por grupos → vali
 ---
 
 ## 1. Constituição
+
+> Etapa 1 de 6: constituição. Por quê: o que o projeto é, para quem e com que ferramentas é o que toda spec vai citar. Depois: spec da fase (etapa 2).
 
 | | |
 |---|---|
@@ -43,6 +50,8 @@ uma vez e, abandonada no meio, a `main` continua funcionando. Falhou em um? Divi
 ---
 
 ## 2. Spec da fase
+
+> Etapa 2 de 6: spec da fase. Por quê: o que não está escrito some na próxima conversa. Depois: implementar por grupos (etapa 3), só com o seu ok.
 
 | | |
 |---|---|
@@ -70,6 +79,8 @@ aprovação (regra 3). Modelos na pasta `templates/fase/` do kit, que não preci
 ---
 
 ## 3. Implementar por grupos
+
+> Etapa 3 de 6: implementar por grupos. Por quê: um pedaço pequeno por vez é mais fácil de conferir e de desfazer. Depois: revisar e validar (etapa 4).
 
 | | |
 |---|---|
@@ -111,6 +122,8 @@ motivos da regra 7), aviso à gerente ou um item na caixa de achados
 
 ## 4. Revisar e validar (conforme a receita)
 
+> Etapa 4 de 6: revisar e validar. Por quê: quem não escreveu acha o que o autor não vê. Depois: validar a fase (etapa 5).
+
 | | |
 |---|---|
 | **Agentes** | `revisor` e `validador`, abertos pela própria conversa, independentes entre si (no Claude Code, os do kit: `golem:revisor` e `golem:validador` no Golem central, `.claude/agents/` na cópia; no Codex, `.codex/agents/`) |
@@ -134,6 +147,8 @@ nenhuma revisão de grupo viu.
 
 ## 5. Validar a fase
 
+> Etapa 5 de 6: validar a fase. Por quê: só rodar cada critério mostra se está pronto. Depois: a próxima fase (etapa 2) ou replanejar (etapa 6).
+
 | | |
 |---|---|
 | **Skill** | `validar-fase` ("validar a fase") |
@@ -153,6 +168,8 @@ nenhuma revisão de grupo viu.
 ---
 
 ## 6. Replanejar
+
+> Etapa 6 de 6: replanejar. Por quê: o que se aprendeu muda o que falta fazer. Depois: a próxima fase (etapa 2).
 
 | | |
 |---|---|
@@ -176,7 +193,7 @@ fica em "Depois (não planejado)".
 | `auditar-specs` | de tempos em tempos: a distância entre o que as specs dizem e o que o código faz. Só relata; corrigir é decisão do usuário |
 | `iniciar-conversa` | no começo de toda sessão: confere o git e o registro da gerente e abre só o que a tarefa de hoje exige |
 | `diagnostico` | quando o gancho avisa que não achou o Python: pergunta se há Python e onde, procura nos lugares de costume e grava o caminho no `golem.local.toml` |
-| `configurar` | para escolher a receita (`so-eu`, `economico`, `completo`), o revisor e o parar a cada parte: escreve o `golem.toml` e roda o `aplicar` (o guia, `docs/guia-configuracao.md`, fica no kit) |
+| `configurar` | para escolher a receita (`so-eu`, `economico`, `completo`), o revisor, o parar a cada parte e as respostas com emojis ou só texto: mostra o antes e o depois, escreve o `golem.toml` e roda o `aplicar` (o guia, `docs/guia-configuracao.md`, fica no kit) |
 | `sessao-gerente` | faz de uma conversa a gerente (GER), quando há várias frentes em paralelo (`docs/operacao-das-conversas.md`) |
 
 A lista completa das skills está em `.claude/skills/` do kit (no Golem central, elas aparecem como

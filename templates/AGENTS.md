@@ -100,6 +100,10 @@ Receita `economico`; o guia é `docs/guia-configuracao.md`.
   o nome antigo nos documentos e nos agentes (`.claude/agents/`, quando o projeto os tem) e corrija
   no mesmo commit. Caminho errado num agente não dá erro: ele lê nada e responde com a mesma
   confiança.
+- **Como falar com o usuário.** Documento criado ou mudado que ele vai ler ou aprovar vem com o link,
+  o caminho como texto (`[specs/x.md](specs/x.md)`; fora da pasta do projeto, o caminho inteiro), e uma
+  linha do que é. Mudança em algo dele (a configuração, uma regra, uma lição, o roteiro) diz o antes e
+  o depois, onde gravou e como desfazer.
 - O que é **gerado** (o índice da régua) se refaz pela régua do kit (`regua.py --gerar`; a skill
   `licao` diz o comando), nunca à mão. O bloco "Como o Golem trabalha aqui" (e, na cópia, o
   `model:` dos agentes) sai do `golem.toml` pelo `aplicar` do kit, que a skill `configurar` roda; no

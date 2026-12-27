@@ -12,6 +12,20 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 exercitado vira `[~]` com o motivo escrito; nunca `[x]` por analogia. Não fecha a fase com item
 reprovado.
 
+## A etapa
+
+Antes de tudo, releia a seção desta etapa no `WORKFLOW.md` do kit, e só ela:
+
+```bash
+awk '/^## 5\./{d=1; print; next} /^## /{d=0} d' "${CLAUDE_SKILL_DIR}/../../../WORKFLOW.md"
+```
+
+Confira com ela o que você vai fazer: o que entra, o que sai e o que o usuário decide.
+
+A **linha da etapa** é a que começa por `> Etapa 5 de 6`. Ela vai, copiada sem o `>`, em dois lugares: no
+começo do texto da primeira pergunta com botões e na primeira linha de toda mensagem que termina o
+turno. Nunca solta entre duas ferramentas: ali o texto não chega ao usuário.
+
 ## 1. Validação com evidência
 
 Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
@@ -29,8 +43,10 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
   rode uma rodada (duas, se o item pede comportamento do agente) e escreva a troca no item: quem
   executou e quantas rodadas. A exceção é o critério que depende do que só o modo interativo faz,
   como a confiança na pasta, que libera o plugin de projeto: esse vai pela aba, abaixo.
-  - No `-p` não há a ferramenta de pergunta: a pergunta da skill sai em texto, e se responde com
-    `claude -p --resume <id da sessão> "<resposta>"`.
+  - No `-p` simples não há a ferramenta de pergunta: a pergunta da skill sai em texto, e se responde
+    com `claude -p --resume <id da sessão> "<resposta>"`. Os botões também se provam sem o usuário: com
+    `--input-format stream-json --output-format stream-json --verbose --permission-prompt-tool stdio`,
+    a pergunta chega a um script, que a responde (lição `os-botoes-se-provam-no-claude-p-com-stdio`).
   - As permissões que o teste precisa vão na linha (`--allowedTools` ou `--permission-mode`).
   - O `-p` lê o `CLAUDE.md` global do usuário: não é uma máquina limpa. Registre isso no item
     quando o critério depende da configuração.
@@ -81,8 +97,8 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
   - Fora do app desktop, sem a aba, o item inteiro vai ao usuário.
 - **Verificações manuais pelo usuário:** só o que precisa dos olhos ou das mãos dele (uma tela
   num editor, como o jogo no Studio do Roblox, ou a tecla no modo interativo). Antes de passar um
-  item a ele, confira se o `-p` ou a aba do terminal o fazem. Liste os passos e espere a
-  confirmação dele. Você não marca item manual como pronto sozinho.
+  item a ele, confira se o `-p` ou a aba do terminal o fazem. Comece pela linha da etapa, liste os
+  passos e espere a confirmação dele. Você não marca item manual como pronto sozinho.
 - **Casos de borda:** exercite-os de fato; se não houver como, diga que não foram cobertos.
 - **Requisitos da constituição:** confira dependências contra `specs/tech-stack.md` e as convenções
   contra os arquivos de referência.
@@ -148,4 +164,4 @@ merge é local, na `main`, e é **nível 3**: quem o faz é o usuário. Entregue
 - Nunca `git merge` local na `main` (sem remoto, ele é do usuário, acima), reescrever histórico
   nem forçar push
 - Depois do merge, confirme que a `main` continua verde
-- Termine com o fecho do projeto (Resumo, O que você faz agora, Worktree, Espera)
+- Comece a mensagem final pela linha da etapa e termine com o fecho do projeto (Resumo, O que você faz agora, Worktree, Espera)

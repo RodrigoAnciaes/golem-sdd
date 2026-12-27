@@ -14,6 +14,38 @@ saem sincronizados ou a fase não fechou.
 que o usuário final vê, quando aparece dependência nova ou quando a mudança toca uma fronteira com
 outro sistema ou outra equipe.
 
+## A etapa
+
+Antes de tudo, releia a seção desta etapa no `WORKFLOW.md` do kit, e só ela:
+
+```bash
+awk '/^## 3\./{d=1; print; next} /^## /{d=0} d' "${CLAUDE_SKILL_DIR}/../../../WORKFLOW.md"
+```
+
+Confira com ela o que você vai fazer: o que entra, o que sai e o que o usuário decide.
+
+A **linha da etapa** é a que começa por `> Etapa 3 de 6`. Ela vai, copiada sem o `>`, em dois lugares: no
+começo do texto da primeira pergunta com botões de cada etapa e na primeira linha de toda mensagem que
+termina o turno. Nunca solta entre duas ferramentas: ali o texto não chega ao usuário.
+
+Esta skill passa por três etapas. Rode o mesmo comando, com o número trocado, em cada virada, e use a
+linha da etapa em que está:
+
+- **etapa 3:** de novo no começo de cada grupo;
+- **etapa 4:** antes de chamar o revisor ou o validador; a linha dela só sai na revisão que vem depois
+  da última parte;
+- **etapa 5:** ao entrar no grupo de verificação, o último do plano.
+
+Na etapa 3, a linha leva a parte, com o nome dela, e o "Depois" muda:
+
+> Etapa 3 de 6: implementar por grupos, parte 2 de 4 (a tela de busca). Por quê: um pedaço pequeno por
+> vez é mais fácil de conferir e de desfazer. Depois: parte 3 (o filtro por data).
+
+- O total não conta o grupo de verificação.
+- Com partes pela frente, a mensagem que termina o turno leva sempre a linha da etapa 3, e o "Depois" é a
+  parte seguinte, com o nome: também na espera do revisor do grupo e depois do veredito dele.
+- Na última parte, o "Depois" é a etapa 4; com a revisão já feita, ou se nenhuma roda, é a etapa 5.
+
 ## Antes de escrever código
 
 1. Confirme a branch: precisa ser a da fase, nunca a `main`.
@@ -48,16 +80,16 @@ outro sistema ou outra equipe.
      - **por fase:** nada aqui. Os que estiverem em `sempre` (ou em `perguntar`, com o sim) rodam
        uma vez, ao fim do último grupo de implementação (antes do grupo de verificação), sobre o
        diff da fase inteira. Com bloqueio, corrija e revise de novo antes de seguir;
-     - **`perguntar`:** antes de rodar, a pergunta com botões, com o custo no texto da própria
-       pergunta (regra 11); só roda com o sim. O caminho rápido também é da regra 11;
+     - **`perguntar`:** antes de rodar, a pergunta com botões, com a linha da etapa e o custo no
+       texto da própria pergunta (regra 11); só roda com o sim. O caminho rápido também é da regra 11;
   3. **se o usuário pediu commits ao aprovar o plano** (regra 6 do `AGENTS.md`), o commit do
      grupo na branch da fase, por caminho explícito (`git add <arquivos>`, nunca `git add -A`);
      sem esse pedido, o trabalho fica pronto para commit;
   4. as tarefas marcadas `[x]` no `plan.md`;
-  5. **com o parar a cada parte:** o que o grupo mudou (o `git show --stat HEAD` com o commit do
-     grupo, ou o `git diff --stat` sem ele, e o trecho que importa) e uma linha do que mudou, e o
-     turno termina esperando o ok do usuário. No último grupo de implementação, a revisão por
-     fase, se houver, roda antes dessa parada, e o veredito vai junto.
+  5. **com o parar a cada parte:** a linha da etapa, o que o grupo mudou (o `git show --stat
+     HEAD` com o commit do grupo, ou o `git diff --stat` sem ele, e o trecho que importa) e uma linha
+     do que mudou, e o turno termina esperando o ok do usuário. No último grupo de implementação, a
+     revisão por fase, se houver, roda antes dessa parada, e o veredito vai junto.
 - **Sem o parar a cada parte, fim de grupo não é fim de turno.** Com o plano aprovado, diga numa
   linha curta, sem fecho, o que mudou, e comece o próximo grupo no mesmo turno. O turno só termina
   num bloqueio real (um PEDIDO à conversa gerente, a GER; uma decisão ou um gasto do usuário; a
@@ -91,6 +123,8 @@ Registre a mudança na tabela "Alterações de escopo durante a fase" do `plan.m
 
 ## Pare e pergunte quando
 
+A pergunta, ou a mensagem que termina o turno, começa pela linha da etapa.
+
 - for preciso algo fora de `specs/tech-stack.md`, inclusive dependência transitiva
 - a spec for ambígua a ponto de duas implementações razoáveis divergirem no que o usuário final vê
 - o caminho mais simples exigir mexer em área marcada como frágil ou sensível
@@ -105,6 +139,7 @@ oferece ao usuário abrir a EST num cartão, e o turno espera com `Espera: EST �
 
 ## Ao terminar o último grupo
 
+- A mensagem começa pela linha da etapa
 - `plan.md` reflete o que realmente foi feito
 - As suítes das pastas tocadas passando, com o total e as puladas conferidos
 - A revisão por fase, se o bloco a pede, feita sobre o diff da fase inteira

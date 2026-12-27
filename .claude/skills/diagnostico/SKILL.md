@@ -37,6 +37,17 @@ fi
 
 Se a primeira linha disser `ERRO`, pare: sem o kit, o modo sai errado.
 
+A pasta do central não tem `AGENTS.md`. Rodando nela, leia também como o usuário prefere as respostas:
+
+```bash
+grep -E '^[[:space:]]*emojis[[:space:]]*=' "${GOLEM_CENTRAL:-$HOME/Golem}/golem.toml" 2>/dev/null \
+    || echo "emojis: sem resposta"
+```
+
+Com `"sim"`, use marcadores nas suas mensagens (✅ feito, ❌ falhou, ⚠️ atenção, 💡 recomendação, ❓
+espera resposta), um por item que merece atenção, e nunca em arquivo. Com `"nao"`, nenhum emoji. Sem
+resposta, fale como sempre.
+
 **No modo plugin**, o `golem.local.toml` desta skill é o do central
 (`${GOLEM_CENTRAL:-$HOME/Golem}/golem.local.toml`), fora de qualquer git: leia e grave nele, e pule a
 conferência do `.gitignore`. Mostre também a linha `python` do `golem.local.toml` do projeto, se
@@ -173,4 +184,12 @@ echo '{"tool_input":{"command":"pytest -q"}}' | sh "${CLAUDE_SKILL_DIR}/../../ho
   o ok para regerar, com a saída dele no texto da pergunta. Com o ok, o `git add` das lições e o
   `--gerar`, como na skill `licao`, e diga ao usuário que o índice mudou e que o commit é dele.
 
-Conte ao usuário o que foi gravado e onde, e o resultado do teste.
+## 8. Fechar
+
+Vale também para quem pulou o passo 7. Conte ao usuário:
+
+- o resultado do teste, se ele rodou;
+- o que mudou: o valor de antes e o de agora, e em que arquivo (o caminho inteiro);
+- como voltar, com o pedido. Do Python: "volte o Python do gancho ao valor de antes" (a linha volta ao
+  que era, ou sai, se não havia). Do modo sem Python: "ligue o gancho das lições de novo", que volta as
+  duas mudanças, a linha do `golem.toml` e a do bloco do `AGENTS.md`.

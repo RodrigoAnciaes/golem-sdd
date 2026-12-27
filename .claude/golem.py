@@ -109,9 +109,11 @@ VALORES = {
     "gancho_teto": None,  # um inteiro de TETO_MIN a TETO_MAX
     "agents_teto": None,  # um inteiro de 1 em diante
     "projetos_para_terceiros": ("sim", "nao"),
+    "emojis": ("sim", "nao"),  # sem a linha, sem resposta: vale o padrão do Claude Code
 }
 # As chaves que não dependem da receita, com o valor sem a linha. A `projetos_para_terceiros` é a
-# resposta da pergunta geral do registro (fase 4b), e só se lê do golem.toml do central.
+# resposta da pergunta geral do registro (fase 4b), e só se lê do golem.toml do central. A `emojis`
+# fica fora daqui de propósito: ela vale também no projeto e, sem a linha, não tem valor.
 FORA_DAS_RECEITAS = {"projetos_para_terceiros": "nao"}
 
 # Os recomendados do kit (docs/guia-configuracao.md mostra esta tabela).
@@ -213,7 +215,7 @@ def configuracao(raiz: Path = RAIZ) -> dict:
     """A configuração inteira: a receita, com as linhas do central e as do projeto por cima.
 
     Por chave, vale a linha do projeto, senão a do central, senão a da receita. A receita é a do
-    projeto, senão a do central, senão a `economico`.
+    projeto, senão a do central, senão a `economico`. A `emojis` só entra com a linha escrita.
     """
     do_central, do_projeto = niveis(raiz)
     receita = do_projeto.get("receita", do_central.get("receita", PADRAO))
@@ -285,6 +287,14 @@ def bloco(c: dict, plugin: bool = False) -> str:
             else "desligado: antes de editar um arquivo ou rodar um comando, procure em "
                  "`docs/licoes/` as lições que citam o nome dele."),
     ]
+    if c.get("emojis") == "sim":
+        linhas.append(
+            "- **Emojis:** sim, só nas respostas ao usuário, como marcadores de sentido fixo: "
+            "✅ feito, ❌ falhou, ⚠️ atenção, 🔴 🟡 🟢 gravidade, 💡 recomendação, 📌 decisão, "
+            "❓ espera resposta. Um por item que merece atenção, não em toda linha. Nunca em "
+            "código, commits, PRs nem arquivos.")
+    elif c.get("emojis") == "nao":
+        linhas.append("- **Emojis:** não use nas respostas ao usuário.")
     if "perguntar" in (c["revisor"], c["validador"], c["guardiao"]):
         linhas += ["", "Com `perguntar`, pergunte com botões na hora, dizendo o custo (\"abre 1 "
                        "conversa extra\"), e só rode com o sim; sem botões, em texto numerado."]
@@ -601,6 +611,9 @@ def onde(raiz: Path = RAIZ) -> int:
     for chave in VALORES:
         if chave in FORA_DAS_RECEITAS and not plugin:
             continue                      # só vale no central
+        if chave not in cfg:
+            print(f"  {chave}: sem resposta (o padrão do Claude Code)")
+            continue
         if chave in do_projeto:
             origem = "deste projeto"
         elif chave in do_central:

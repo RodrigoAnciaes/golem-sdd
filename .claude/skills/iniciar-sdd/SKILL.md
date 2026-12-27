@@ -1,6 +1,6 @@
 ---
 name: iniciar-sdd
-description: Prepara um projeto para o Golem e, no Golem central, registra o projeto e liga o kit nele. Pergunta o nome, se já existe uma pasta, se o projeto é um jogo do Roblox e, uma vez, se o usuário faz projetos para estúdios ou outras pessoas; copia o AGENTS.md, as lições e os modelos, liga o plugin no projeto e gera o índice. Use quando o usuário disser "registrar um projeto", "registrar um jogo", "começar um projeto novo", "iniciar SDD neste projeto", "preparar o projeto para specs" ou invocar /iniciar-sdd.
+description: Prepara um projeto para o Golem e, no Golem central, registra o projeto e liga o kit nele. Pergunta o nome, se já existe uma pasta, se o projeto é um jogo do Roblox e, uma vez, se o usuário faz projetos para estúdios ou outras pessoas e se quer respostas com emojis; copia o AGENTS.md, as lições e os modelos, liga o plugin no projeto e gera o índice. Use quando o usuário disser "registrar um projeto", "registrar um jogo", "começar um projeto novo", "iniciar SDD neste projeto", "preparar o projeto para specs" ou invocar /iniciar-sdd.
 license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/RodrigoAnciaes/golem-sdd (texto em .claude/LICENSE)"
 ---
 
@@ -10,8 +10,8 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 que já existe.
 **Escreve:** na pasta do projeto, **só o que falta**: o `AGENTS.md`, o `CLAUDE.md`, as lições, os
 modelos, a `specs/`, o índice, o `.gitignore` e o "ligado" do plugin; num jogo do Roblox, também o
-extra Roblox (passo 5). No central, a linha do projeto no `projetos.md` e, no primeiro registro, a
-linha `projetos_para_terceiros` do `golem.toml` do central.
+extra Roblox (passo 5). No central, a linha do projeto no `projetos.md` e, no primeiro registro, as
+linhas `projetos_para_terceiros` e `emojis` do `golem.toml` do central.
 **Decide:** o que já existe e não deve ser recriado. Sobrescrever o `AGENTS.md` de um projeto vivo
 apaga regra comprada com falha. **Não escreve a constituição**: isso é a skill `constituicao`,
 chamada depois, já na pasta do projeto.
@@ -20,6 +20,24 @@ Os arquivos do kit (os modelos, a régua, o `golem.py`) moram na pasta do kit, e
 da pasta desta skill: `${CLAUDE_SKILL_DIR}/../../..`. Nos comandos abaixo, `KIT` é essa pasta. O
 Bash não guarda variáveis de uma chamada para a outra: cada bloco a define de novo. Se a primeira
 linha disser `ERRO`, pare: sem o kit, nada abaixo funciona.
+
+## A etapa
+
+Antes de tudo, releia a seção desta etapa no `WORKFLOW.md` do kit, e só ela:
+
+```bash
+awk '/^## 0\./{d=1; print; next} /^## /{d=0} d' "${CLAUDE_SKILL_DIR}/../../../WORKFLOW.md"
+```
+
+Confira com ela o que você vai fazer: o que entra, o que sai e o que o usuário decide.
+
+A **linha da etapa** é a que começa por `> Etapa 0 de 6`. Ela vai, copiada sem o `>`, em dois lugares: no
+começo do texto da primeira pergunta com botões e na primeira linha de toda mensagem que termina o
+turno. Nunca solta entre duas ferramentas: ali o texto não chega ao usuário.
+
+Se o comando não achar o arquivo, siga para o passo 1, que diz se o caminho do kit está errado. No modo
+cópia, ele só falta até a cópia: rode o comando de novo no passo 9, logo depois de copiar o
+`WORKFLOW.md`, e até ali as mensagens saem sem a linha.
 
 ## 1. Ver o modo e o que existe
 
@@ -42,43 +60,68 @@ fi
 
 ## 2. Perguntar
 
-Com botões (no Claude Code, a ferramenta de pergunta), ou em texto numerado onde não houver botões:
+**Primeiro, leia o que o central já sabe**, numa chamada só sua, e leia a saída antes de perguntar: que
+perguntas aparecem depende dela. Rode a busca a cada registro, mesmo que ela já tenha rodado nesta
+conversa: as linhas podem ter mudado à mão desde então.
+
+```bash
+for chave in projetos_para_terceiros emojis; do
+    grep -E "^[[:space:]]*${chave}[[:space:]]*=" "${GOLEM_CENTRAL:-$HOME/Golem}/golem.toml" 2>/dev/null \
+        || echo "${chave}: sem a linha; pergunte uma vez"
+done
+```
+
+A linha `emojis` vale já nas suas mensagens: a pasta do central não tem `AGENTS.md` que a traga. Com
+`"sim"`, use marcadores (✅ feito, ❌ falhou, ⚠️ atenção, 💡 recomendação, ❓ espera resposta), um por
+item que merece atenção, e nunca em arquivo. Com `"nao"`, nenhum emoji. Sem a linha, fale como sempre,
+até a resposta da pergunta 7.
+
+As perguntas têm sempre a mesma forma, em duas partes. Só sem a ferramenta de pergunta (fora do Claude
+Code) elas vão todas, com a do nome, em texto numerado, numa mensagem só.
+
+### Parte 1: o nome, em texto
 
 1. **"Qual é o nome do projeto?"** O nome entra numa linha da tabela do registro: sem `|` e sem
    quebra de linha.
+
+A mensagem traz a linha da etapa e esta pergunta, e o turno termina ali. O nome é de digitar: não use a
+ferramenta de pergunta para ele, nem o ponha num botão. Quem já disse o nome no pedido ("registrar o
+projeto notas") pula esta pergunta.
+
+Com o nome em mãos, dito agora ou no pedido, confira o registro (a lista do passo 1). Se o projeto já
+está lá, diga isso e pergunte se é para conferir o que falta nele, em vez de registrar de novo. Na
+conferência, a pasta e o "para terceiros" vêm do registro: a caixa da parte 2 leva só a 3, quando o
+registro diz `não`, e as gerais que faltarem (a 4 e a 7); sem nenhuma, não há caixa. Com
+"Sim, às vezes" na 4, a 5 também se faz. A coluna `Roblox` do registro diz se o
+extra entra: com `sim`, confira também o passo 5. Com `não`, faça de novo a pergunta 3: quem
+respondeu "não" por engano marca o projeto com o "sim", e aí o `registrar` do passo 6 roda com o
+`--roblox`, e o passo 5 também.
+
+### Parte 2: o resto, numa caixa só de botões
+
+**Uma chamada só** da ferramenta de pergunta, com todas as que valem para este registro: a 2, a 3, a 4
+ou a 5, e a 7. São no máximo quatro, o limite da ferramenta. O texto da primeira começa pela linha da
+etapa. Com a ferramenta à mão, nunca as faça em texto numerado, nem uma por vez.
+
 2. **"Você já tem uma pasta para este projeto?"**
    - "Não: crie em `projetos/<nome>/`, no Golem central (Recomendado)": uma pasta por projeto,
      dentro do central;
-   - "Sim, tenho": peça o caminho e confira que ele existe.
+   - "Sim, tenho": o caminho se pede depois, em texto.
 3. **"Este projeto é um jogo do Roblox?"**, com dois botões, nenhum recomendado: "Não" e "Sim, um
    jogo do Roblox (o Golem prepara o projeto para o Roblox Studio)". Com o "sim", o `registrar` do
    passo 6 leva o `--roblox`, e o passo 5 (o extra Roblox) roda depois do passo 4. Com o "não", o
    projeto não recebe nada do Roblox.
 
-Se o projeto já está no registro (a lista do passo 1), diga isso e pergunte se é para conferir o
-que falta nele, em vez de registrar de novo. Na conferência, a coluna `Roblox` do registro diz se o
-extra entra: com `sim`, confira também o passo 5. Com `não`, faça de novo a pergunta 3: quem
-respondeu "não" por engano marca o projeto com o "sim", e aí o `registrar` do passo 6 roda com o
-`--roblox`, e o passo 5 também.
-
 **Para quem é o projeto.** O Golem tem um acervo geral de lições, no central, que todos os projetos
 do usuário leem; o que se aprende num projeto feito para outra pessoa não vai para lá. A pergunta
-tem dois níveis, para não pesar em quem faz projetos só para si:
-
-```bash
-grep -E '^\s*projetos_para_terceiros\s*=' "${GOLEM_CENTRAL:-$HOME/Golem}/golem.toml" 2>/dev/null \
-    || echo "sem a linha: pergunte uma vez"
-```
-
-Rode a busca a cada registro, mesmo que ela já tenha rodado nesta conversa, e leia a saída antes de
-perguntar: a linha pode ter mudado à mão desde então, e os itens abaixo dependem dela.
+tem dois níveis, para não pesar em quem faz projetos só para si. Quem decide é a linha
+`projetos_para_terceiros`:
 
 4. **Sem a linha** (o primeiro registro): **"Você costuma fazer projetos para estúdios ou outras
-   pessoas?"** ("Não, só para mim (Recomendado)" e "Sim, às vezes"). Grave a resposta como a
-   última linha do `golem.toml` do central: `projetos_para_terceiros = "nao"` ou `"sim"`. Ela não
-   se pergunta de novo; para mudar, a linha se troca à mão. Com "sim", num central que já tem
-   projetos registrados, diga em uma linha que eles ficaram como "para mim", e que o usuário diga se
-   algum é para outra pessoa.
+   pessoas?"** ("Não, só para mim (Recomendado)" e "Sim, às vezes"). A resposta vira, no passo 6, a
+   linha `projetos_para_terceiros = "nao"` ou `"sim"`. Ela não se pergunta de novo; para mudar, a
+   linha se troca à mão. Com "sim", num central que já tem projetos registrados, diga no fecho (passo
+   8) que eles ficaram como "para mim", e que o usuário diga se algum é para outra pessoa.
 5. **Com `"sim"`**, pergunte por projeto: **"Você faz este projeto para você mesmo, nos seus
    próprios repositórios, ou para um estúdio ou outra pessoa?"**, com, no texto da pergunta: "Se
    for para outra pessoa, o Golem não leva nada deste projeto para o acervo geral, que todos os
@@ -91,6 +134,20 @@ perguntar: a linha pode ter mudado à mão desde então, e os itens abaixo depen
 
 Nas perguntas e nas respostas ao usuário, a palavra é "para terceiros" ("um estúdio ou outra
 pessoa"), nunca "cliente".
+
+**Os emojis**, só sem a linha `emojis`:
+
+7. **"Como você prefere as respostas?"**, com dois botões, nenhum recomendado: "Com marcadores
+   coloridos (✅ ⚠️ 💡)" e "Só texto". Os rótulos são esses, inteiros, com os três marcadores no primeiro.
+   Na descrição das duas: "Vale em todos os seus projetos, só nas
+   respostas a você; nunca em código, commits nem arquivos." A resposta vira, no passo 6, a linha
+   `emojis = "sim"` ou `emojis = "nao"`. Ela não se pergunta de novo; para mudar, o pedido é
+   "configurar o Golem".
+
+**Depois da caixa**, só duas respostas pedem mais uma parada, nesta ordem:
+
+- "Sim, tenho" uma pasta: peça o caminho, em texto, e confira que ele existe;
+- "Sim, às vezes", na 4: faça a 5, em botões.
 
 ## 3. A pasta e o git
 
@@ -202,6 +259,10 @@ Rodado de novo, não duplica nada; com o `--roblox` ou o `--terceiros`, marca o 
 não desmarca (desmarcar é à mão, no `projetos.md`). Se ele disser `ERRO`, mostre a mensagem ao
 usuário: nada foi escrito.
 
+**Depois do `registrar`, grave as respostas das perguntas 4 e 7**, as que foram feitas, no fim do
+`golem.toml` do central, uma linha cada: `projetos_para_terceiros` e `emojis`. Se a última linha do
+arquivo não termina em quebra de linha, ponha a quebra antes.
+
 ## 7. O índice das lições e a configuração
 
 ```bash
@@ -213,6 +274,10 @@ python3 "$KIT/.claude/regua.py" --gerar      # escreve .claude/indice/licoes.yam
 python3 "$KIT/.claude/regua.py" --conferir
 python3 "$KIT/.claude/golem.py" aplicar      # o bloco "Como o Golem trabalha aqui", do central
 ```
+
+Se a resposta da pergunta 7 acabou de ser gravada e o registro já tinha outros projetos, rode
+`aplicar --todos` no lugar do `aplicar`: a escolha passa a valer neles também. Guarde a saída: ela diz o
+`AGENTS.md` de quais projetos mudou.
 
 A última linha do índice é `total:` com o número de lições de `docs/licoes/` (fora o `README.md`).
 Se o `--gerar` recusar porque nenhuma lição está no git, faltou o `git add`.
@@ -227,13 +292,29 @@ Se o `--gerar` recusar porque nenhuma lição está no git, faltou o `git add`.
   terceiros, e a quinta é `sim` se ele é um jogo do Roblox. Sem o `projetos.md`, crie-o antes com o
   cabeçalho `| Projeto | Pasta | Registrado em | Para terceiros | Roblox |` e a linha
   `|---|---|---|---|---|`. Com o projeto já no registro, não acrescente outra linha: troque a
-  célula da linha que existe (a quinta, `sim`, no "sim" da pergunta 3 da conferência).
+  célula da linha que existe (a quinta, `sim`, no "sim" da pergunta 3 da conferência);
+- grave no `golem.toml` do central as respostas das perguntas 4 e 7, como no passo 6.
+
 Pule o índice e o `aplicar`, e diga ao usuário que pulou: o bloco do `AGENTS.md` fica com a receita
-`economico` do modelo até o `aplicar` rodar.
+`economico` do modelo até o `aplicar` rodar, e a escolha dos emojis, gravada no central, só chega aos
+projetos com ele.
 
 ## 8. Fechar
 
-Mostre a árvore criada no projeto, o que foi preenchido e o que ficou como `<< a preencher >>`.
+Comece a mensagem pela linha da etapa. Mostre a árvore criada no projeto, o que foi
+preenchido e o que ficou como `<< a preencher >>`.
+
+Diga o que mudou no Golem central, com o caminho inteiro de cada arquivo:
+
+- a linha do projeto no `projetos.md`; para tirá-lo do registro, ela se apaga à mão;
+- cada linha nova do `golem.toml`, em palavras simples (as respostas com marcadores ou só texto; se
+  você faz projetos para outras pessoas), e como mudar: a dos emojis, pedindo "configurar o Golem"; a
+  de terceiros, trocando a linha à mão. O central fica, normalmente, fora do git: não diga "volte
+  pelo git".
+
+Se o `aplicar --todos` rodou, diga também de quais outros projetos o `AGENTS.md` mudou, com o caminho, e
+que o commit em cada um é do usuário.
+
 Depois:
 
 - **Abra uma sessão nova do Claude Code na pasta do projeto** (`<pasta>`). Na primeira vez, ele
@@ -260,11 +341,13 @@ Com o kit copiado na `.claude/` do projeto (o caminho do Codex), o projeto é a 
    de fora as do Roblox. Na cópia, o `validador.md`, o gancho e, quando copiado, o guia do
    Roblox estão no projeto, e as lições do Roblox chegam por eles. A cópia não pergunta pelo Roblox: quem faz um jogo nela segue a seção 2
    do `docs/guia-roblox.md` do kit.
+   Com o `WORKFLOW.md` copiado, leia a seção da etapa ("A etapa", acima), se ela ainda não saiu.
 3. Rode a régua e o `aplicar` como no passo 7, na raiz do projeto, pelo `.claude/` dele.
 4. Se o projeto usa o Codex, rode também `python3 "$KIT/.claude/instalar_codex.py"`: ele gera
    `.agents/skills/`, `.codex/agents/` e `.codex/hooks.json` (detalhe no `README.md` do kit, "Usando
    com o Codex").
-5. Avise que skill nova só aparece numa sessão nova, e feche como no passo 8.
+5. Avise que skill nova só aparece numa sessão nova, e que "configurar o Golem" pergunta a receita e se
+   as respostas trazem emojis (a cópia não pergunta aqui). Feche como no passo 8, sem a parte do central.
 
 O `AGENTS.md` precisa conter a ordem de leitura das specs, os comandos reais do projeto, as
 convenções e as regras. Preencha os comandos lendo `package.json`, `Makefile`, `pyproject.toml` ou

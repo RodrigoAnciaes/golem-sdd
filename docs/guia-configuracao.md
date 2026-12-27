@@ -66,6 +66,12 @@ As receitas são os recomendados do kit. Cada linha escrita no `golem.toml` vale
   projeto é para terceiros (nada dele sobe ao acervo geral); com `nao`, não pergunta por projeto. Sem a
   linha, vale `nao`, e o próximo registro faz a pergunta geral.
   Num `golem.toml` de projeto, a linha é erro. Não custa nada.
+- **`emojis`** (`sim`, `nao`; fora das receitas): se as respostas a você trazem marcadores coloridos,
+  com sentido fixo (✅ feito, ⚠️ atenção, 💡 recomendação). Nunca entram em código, commits, PRs nem
+  arquivos. A skill `iniciar-sdd` pergunta uma vez, no primeiro registro, e a `configurar` muda depois.
+  Sem a linha, vale o padrão do Claude Code. A linha vai ao `AGENTS.md` do projeto: num repositório
+  compartilhado, vale também para o agente das outras pessoas. O `sim` custa uns 80 tokens por
+  conversa.
 
 ## O que nenhuma receita corta
 
@@ -111,6 +117,7 @@ receita = "economico"            # so-eu | economico | completo
 # gancho           = "ligado"      # ligado | desligado (máquina sem Python)
 # gancho_teto      = 2             # lições novas por ação, de 1 a 10
 # agents_teto      = 3000          # palavras do AGENTS.md antes do aviso da régua
+# emojis           = "sim"         # sim | nao (marcadores coloridos nas respostas a você)
 ```
 
 ## Sem Python

@@ -13,6 +13,20 @@ afetadas. Fase concluída fica como linha na tabela de concluídas e **não** vo
 **Decide:** **para e pede aprovação antes de aplicar.** Reordenar a fila é decisão do usuário, não
 conclusão da análise: a skill diagnostica e propõe.
 
+## A etapa
+
+Antes de tudo, releia a seção desta etapa no `WORKFLOW.md` do kit, e só ela:
+
+```bash
+awk '/^## 6\./{d=1; print; next} /^## /{d=0} d' "${CLAUDE_SKILL_DIR}/../../../WORKFLOW.md"
+```
+
+Confira com ela o que você vai fazer: o que entra, o que sai e o que o usuário decide.
+
+A **linha da etapa** é a que começa por `> Etapa 6 de 6`. Ela vai, copiada sem o `>`, em dois lugares: no
+começo do texto da primeira pergunta com botões e na primeira linha de toda mensagem que termina o
+turno. Nunca solta entre duas ferramentas: ali o texto não chega ao usuário.
+
 ## 1. Levantar o estado real
 
 - Fases concluídas e o que elas de fato entregaram (leia as specs delas, não só o roadmap)
@@ -26,7 +40,7 @@ Cada fato que sustenta uma proposta vem com a fonte (`arquivo:linha`, commit ou 
 
 ## 2. Diagnosticar antes de alterar
 
-Apresente ao usuário, **sem mexer em nada ainda**:
+Apresente ao usuário, começando pela linha da etapa e **sem mexer em nada ainda**:
 
 | Categoria | O que reportar |
 |---|---|
@@ -40,7 +54,8 @@ Use o teste de tamanho de fase e as regras de ordenação de
 `${CLAUDE_SKILL_DIR}/../../skills/constituicao/references/roadmap.md`.
 
 Cada proposta vai como cartão de decisão: o problema, as opções com a consequência, a recomendada
-primeiro e o porquê. Uma decisão aberta por mensagem quando elas não dependem uma da outra.
+primeiro e o porquê. Com botões, o texto da primeira pergunta começa pela linha da etapa. Uma decisão
+aberta por mensagem quando elas não dependem uma da outra.
 
 ## 3. Aplicar, depois da aprovação
 
