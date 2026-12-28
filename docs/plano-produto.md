@@ -613,7 +613,7 @@ separação, e as decisões 1 a 8 da seção 8, citam os números antigos: leia-
 Em 2026-11-22, a fase 4b entrou entre a 4 e a 5, sem renumerar as outras (decisão 14). Na spec da
 fase 3, a "fase 4" dos dois acervos, da raiz do gancho e do cliente marcado é a 4b. Em 2026-12-11,
 a fase 4c entrou entre a 4b e a 5, e a 6b entre a 6 e a 7, também sem renumerar as outras (decisões
-17 e 15).
+17 e 15). Em 2026-12-26, uma correção curta, sem número, entrou entre a 5 e a 6 (decisão 20).
 
 **Fica para quando acontecer** (decisão 18): separar o acervo geral de lições pela marca do Roblox,
 de modo que só os projetos com `sim` na coluna `Roblox` do registro recebam as lições do Roblox.
@@ -631,6 +631,7 @@ aviso da fase 4c na `licao`.
 | **4b. O acervo geral de lições** (feita: validada em 2026-12-02, branch `fase-4b-acervo-geral`, spec em `specs/2026-11-22-fase-4b-acervo-geral/`; decisão 14) | no Golem central, o acervo geral de lições, ao lado do acervo do jogo: o gancho lê os dois, com a raiz do gancho para os dois; a `licao` oferece subir a lição ao acervo geral, com o ok do usuário e sem citar o projeto (o `golem.py subir`); a régua avisa quando a lição do jogo e a geral divergem; e o jogo para terceiros fica marcado no registro e não sobe nada | — | M | feita; o "pronto" está no `validation.md` da fase (a lição geral chega pelo gancho num segundo jogo; o `subir` recusa o que cita o jogo; a régua avisa a divergência; provado com login na L1) |
 | **4c. O núcleo fala "projeto"; o Roblox é um extra** (feita: validada em 2026-12-11, branch `fase-4c-nucleo-projeto`, spec em `specs/2026-12-11-fase-4c-nucleo-projeto/`; decisões 17 e 18) | o vocabulário do núcleo troca "jogo" por "projeto", também no disco: o `jogos.md` vira `projetos.md`, a pasta `jogos/` vira `projetos/`, a linha `jogos_para_terceiros` vira `projetos_para_terceiros` e "registrar um jogo" vira "registrar um projeto", no `golem.py`, na régua, no gancho, nas skills, no README e nos guias; "jogo", "place" e "Studio" ficam no extra Roblox (os modelos de `templates/roblox/`, o `docs/guia-roblox.md` e as lições do Roblox); a `iniciar-sdd` pergunta com botões, ao registrar, se o projeto é um jogo do Roblox, e o "sim" liga o extra e grava a marca no registro; sem migração (ninguém usa um central de verdade). A spec fez o inventário e deixou o Studio MCP do gancho e dos agentes nos arquivos do núcleo, em partes marcadas como "o extra Roblox", leitura que o autor do kit aceitou (decisão 18) | — | M | feita; o "pronto" está no `validation.md` da fase (o `central` cria o `projetos.md` e a `projetos/`; o `registrar --roblox` marca a coluna `Roblox`; a `iniciar-sdd` pergunta pelo Roblox e, com o "sim", faz o extra; provado com login na L1) |
 | **5. Como o kit fala com o usuário** (feita: validada em 2026-12-26, branch `fase-5-como-o-kit-fala`, spec em `specs/2026-12-26-fase-5-como-o-kit-fala/`; decisões 10, 12, 16, 17 e 19) | a pergunta das respostas com emojis (a chave `emojis`), gravada na configuração do Golem central, que vale em todos os projetos (decisão 12); os links de todo documento criado ou mudado; toda mudança se explica, com o antes, o depois e como desfazer (T2); o resumo em palavras simples antes de gravar (T3); a linha da etapa (P1) e reler a etapa (P2); e a forma fixa das perguntas da `iniciar-sdd` (decisão 16) | — | M | feita; o "pronto" está no `validation.md` da fase (a escolha dos emojis chega ao projeto e às respostas; o registro pergunta o nome em texto e o resto numa caixa só; a `configurar` mostra o antes e o depois; provado com o Claude, L1 a L4) |
+| **Correção: o texto longo do gancho** (sem número; nova; decisão 20) | o que o gancho entrega numa ação deixa de chegar pela metade quando passa de 10.000 caracteres, o limite do Claude Code (o texto vai para um arquivo, e nada manda o Claude lê-lo); hoje as regras de área saem inteiras e sem teto, e a regra cortada fica marcada como entregue e não volta para o mesmo agente na sessão. O desenho é da spec | — | P | a definir na spec da correção |
 | **6. Estilo e reaproveitamento** (antes: 3) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; o gosto × risco com `riscos = "avisar" \| "perguntar"`, os combinados (o `deny` de permissão a avaliar) e a lição contada ao usuário; no Golem central, o estilo em dois níveis | 5, 6 | M | com 3 programas do usuário, as regras saem com exemplos do código dele, e o revisor acusa um módulo duplicado de propósito |
 | **6b. O índice da documentação do projeto** (nova; decisão 15) | o índice da `docs/` do projeto, gerado e conferido pela régua, com o mecanismo do catálogo da fase 6 (o terceiro uso, depois das lições e do catálogo); o índice dos ADRs; a `iniciar-conversa` abrindo a documentação e os ADRs pelo índice, e não pela pasta; e a linha da documentação do projeto na tabela da decisão 13 | — | P–M (a conferir) | a definir na spec da fase |
 | **7. Instalação fácil** (antes: 4; só o acabamento, porque a base do plugin vai para a fase 3) | o `/golem:comecar`, o `diagnostico` completo (a fase 0 entrega só a parte do Python), o guia do primeiro dia, o "onde está tudo?" (T1), a escolha das lições que o kit entrega (decisão 6) e, no fim da fase, a primeira release: um zip com o plugin, que se instala de uma pasta local, sem GitHub (decisão 12) | 7, 9 | M | uma pessoa sem o kit instala e começa a primeira spec seguindo só o guia do primeiro dia, num Windows sem Python instalado de antemão; o critério da release com zip fica para a spec da fase 7 (decisão 12) |
@@ -945,6 +946,23 @@ aviso da fase 4c na `licao`.
       registro do primeiro projeto, e depois pela `configurar`;
     - a forma das perguntas do registro (a decisão 16): "Nome em texto, resto em botões
       (Recomendado)".
+20. **O corte dos textos longos do gancho, em 2026-12-26.** A conversa de estratégia perguntou
+    "Quando corrigir o corte silencioso das regras longas do Golem?", com "Depois da fase 5"
+    (recomendada) e "Agora, em paralelo", e disse que "Hoje tudo cabe, então não há pressa". As
+    palavras dele: "Depois da fase 5". Pôr a correção antes da fase 6 é leitura da conversa de
+    estratégia, e não palavra dele. Nenhum corte foi visto no Golem: a correção é preventiva. A
+    pergunta foi quando fazê-la, e não se ela cabe na regra 10 (nada por precaução sem uma falha
+    vista); isso fica para a aprovação da spec. O que se conferiu:
+    - a documentação do Claude Code (https://code.claude.com/docs/en/hooks, "JSON output") limita
+      cada texto do gancho a 10.000 caracteres. Acima disso, o texto vai para um arquivo, e o Claude
+      recebe o caminho e uma prévia de até 2.000, sem um pedido para ler o arquivo;
+    - em `89c1ba0`, `.claude/hooks/licoes_relevantes.py` entrega as regras de área sem teto (`:635`) e
+      grava a marca de entregue antes da saída (`:637-638`). A marca só se desfaz se a saída falhar
+      (`:665-670`), e o corte vem depois, no Claude Code, onde o gancho não o vê;
+    - as sete regras do modelo Roblox (`templates/roblox/regras-de-area.md`), entregues juntas, somam
+      cerca de 4.600 caracteres. As lições entram no mesmo texto: com as quatro maiores do kit (o teto
+      da receita `completo`), o total chega a cerca de 8.400. Com o `gancho_teto` em 7 ou
+      mais (a configuração aceita até 10), o pior caso passa de 10.000.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes
