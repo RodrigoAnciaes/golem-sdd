@@ -230,6 +230,96 @@ def test_a_regra_de_gosto_fora_dos_limites_ou_do_lugar_avisa(acervo, blocos, tre
         assert r.stderr.count("AVISO") == 1 and trecho in r.stderr, r.stderr
 
 
+# --------------------------------------------------------------- o catálogo
+
+
+def _catalogo(acervo, *linhas) -> None:
+    (acervo.raiz / "app").mkdir()
+    (acervo.raiz / "app" / "datas.py").write_text(
+        "def proximo_dia_util(data):\n    return data\n\n\ndef dias_uteis_entre(a, b):\n    return 0\n",
+        encoding="utf-8")
+    (acervo.raiz / "docs" / "catalogo.md").write_text(
+        "# Catálogo\n\nO que já existe - uma linha por módulo.\n\n" + "\n".join(linhas) + "\n",
+        encoding="utf-8")
+
+
+@pytest.mark.parametrize("linha", [
+    "- `app/datas.py` `def proximo_dia_util(` `def dias_uteis_entre(` — dias úteis.",
+    "- `game.ReplicatedStorage.Moedas` `function Moedas.somar(` — soma as moedas.",
+])
+def test_a_linha_em_dia_do_catalogo_nao_avisa(acervo, linha):
+    acervo.licao("boa")
+    _catalogo(acervo, linha)
+    r = acervo.rodar_regua("--gerar")
+    assert r.returncode == 0 and "AVISO" not in r.stderr, r.stdout + r.stderr
+
+
+@pytest.mark.parametrize("linha, trecho", [
+    ("- `app/datas.py` — sem a interface.", ":5: fora do formato"),
+    ("- `app/datas.py` `def proximo_dia_util(` - com hífen comum.", ":5: fora do formato"),
+    ("- app/datas.py: sem crases", ":5: fora do formato"),
+    ("* `app/datas.py` `def proximo_dia_util(` — outro marcador.", ":5: fora do formato"),
+    ("  - `app/datas.py` `def proximo_dia_util(` — com recuo.", ":5: fora do formato"),
+    ("1. `app/datas.py` `def proximo_dia_util(` — numerada.", ":5: fora do formato"),
+    ("`app/datas.py` `def proximo_dia_util(` — sem marcador.", ":5: fora do formato"),
+    ("| `app/datas.py` | `def proximo_dia_util(` | numa tabela |", ":5: fora do formato"),
+    ("- `app/sumiu.py` `def x(` — x.", ":5: `app/sumiu.py` não existe"),
+    ("- `game.py` `def x(` — um arquivo da raiz, e não o place.", ":5: `game.py` não existe"),
+    ("- `~/nao-ha-esta-biblioteca/x.py` `def x(` — x.", "x.py` não existe"),
+    ("- `~ninguem/x.py` `def x(` — a pasta pessoal que não se resolve.", "x.py` não existe"),
+    ("- `app/datas.py` `def proximo_dia_util(` `def mudou(` — x.",
+     ":5: `def mudou(` não está mais em `app/datas.py`"),
+])
+def test_a_linha_velha_do_catalogo_avisa_e_a_regua_sai_0(acervo, linha, trecho):
+    acervo.licao("boa")
+    _catalogo(acervo, linha)
+    for modo in ("--gerar", "--conferir"):
+        r = acervo.rodar_regua(modo)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert r.stderr.count("AVISO") == 1 and trecho in r.stderr, r.stderr
+
+
+def test_o_arquivo_que_nao_se_le_avisa_e_nao_derruba_a_regua(acervo, monkeypatch):
+    """Visto na validação do G2: um arquivo sem permissão de leitura derrubava a régua."""
+    _catalogo(acervo, "- `app/datas.py` `def proximo_dia_util(` — dias úteis.")
+    regua = acervo.regua()
+    de_antes = regua.ler
+
+    def ler(caminho):
+        if caminho.name == "datas.py":
+            raise PermissionError(13, "sem permissão")
+        return de_antes(caminho)
+    monkeypatch.setattr(regua, "ler", ler)
+    assert regua.problemas_do_catalogo() == [
+        "docs/catalogo.md:5: `app/datas.py` não se lê (PermissionError)"]
+
+
+def test_o_caminho_comprido_demais_avisa_e_nao_derruba_a_regua(acervo, monkeypatch):
+    """No Linux e no macOS, o nome acima do limite dá erro já no `is_file`, antes da leitura."""
+    _catalogo(acervo, "- `app/datas.py` `def proximo_dia_util(` — dias úteis.")
+    regua = acervo.regua()
+    de_antes = type(acervo.raiz).is_file
+
+    def is_file(caminho, *a, **k):
+        if caminho.name == "datas.py":
+            raise OSError(36, "File name too long")
+        return de_antes(caminho, *a, **k)
+    monkeypatch.setattr(type(acervo.raiz), "is_file", is_file)
+    assert regua.problemas_do_catalogo() == [
+        "docs/catalogo.md:5: `app/datas.py` não se lê (OSError)"]
+
+
+def test_o_til_do_catalogo_e_a_pasta_pessoal(acervo, tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    (tmp_path / "biblioteca").mkdir()
+    (tmp_path / "biblioteca" / "texto.py").write_text("def sem_acento(t):\n", encoding="utf-8")
+    _catalogo(acervo, "- `~/biblioteca/texto.py` `def sem_acento(` — tira os acentos.",
+              "- `~/biblioteca/texto.py` `def outra(` — não há.")
+    assert acervo.regua().problemas_do_catalogo() == [
+        "docs/catalogo.md:6: `def outra(` não está mais em `~/biblioteca/texto.py`"]
+
+
 def test_sem_argumento_mostra_a_ajuda_e_nao_escreve(acervo):
     r = acervo.rodar_regua()
     assert r.returncode == 2 and "--gerar" in r.stdout

@@ -31,6 +31,9 @@ Avisa no stderr, sem mudar o código de saída (fase 4), no `--gerar` e no `--co
   Studio MCP, do extra Roblox) não se conferem;
 - as regras de estilo (`tipo: gosto`) do `docs/regras-de-area.md`: mais de `REGRAS_DE_GOSTO`, uma
   com mais de `BYTES_DA_REGRA_DE_GOSTO`, ou a linha `tipo: gosto` fora do lugar;
+- o `docs/catalogo.md` (a skill `catalogo`): a linha fora do formato, o arquivo que não existe e o
+  trecho da interface que não está mais no arquivo. O caminho do Studio (`game.` e uma maiúscula, do
+  extra Roblox) não se confere: a régua não lê o place;
 - o `AGENTS.md` da raiz acima do teto de palavras: a linha `agents_teto` do `golem.toml`, lida
   pelo `golem.py`, com 3.000 por padrão;
 - no modo plugin (fase 4b), a lição do projeto que divergiu da versão subida ao acervo geral do
@@ -51,6 +54,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -80,6 +84,7 @@ LICOES = RAIZ / "docs" / "licoes"
 INDICE = RAIZ / ".claude" / "indice"
 GANCHO = KIT / ".claude" / "hooks" / "licoes_relevantes.py"
 REGRAS_DE_AREA = RAIZ / "docs" / "regras-de-area.md"
+CATALOGO = RAIZ / "docs" / "catalogo.md"
 
 # O vocabulário controlado. Valor novo só com motivo, e atualize o README das lições junto.
 AREAS_VALIDAS = ("codigo", "deploy", "contrato", "processo")
@@ -397,6 +402,40 @@ def problemas_de_refs(estrito: bool = False) -> list:
     return fora
 
 
+# O que parece um item (com marcador, com número, numa tabela ou só com a crase); o resto é introdução.
+_ITEM_DO_CATALOGO = re.compile(r"\s*(?:[-*+]\s|(?:\d+[.)]|[-*+–—|])?\s*`)")
+# `- `caminho` `trecho` `trecho` — o que faz`, com um ou mais trechos.
+_LINHA_DO_CATALOGO = re.compile(r"- `([^`]+)`((?: `[^`]+`)+) — \S")
+
+
+def problemas_do_catalogo() -> list:
+    """Uma linha por item do docs/catalogo.md que envelheceu ou não se lê. [] sem o arquivo."""
+    fora = []
+    for n, linha in enumerate(ler(CATALOGO).splitlines(), 1):
+        if not _ITEM_DO_CATALOGO.match(linha):
+            continue
+        m = _LINHA_DO_CATALOGO.match(linha)
+        if not m:
+            fora.append(f"docs/catalogo.md:{n}: fora do formato ``- `caminho` `trecho da interface` "
+                        f"— o que faz`` (travessão, U+2014)")
+            continue
+        caminho = m.group(1)
+        if re.match(r"game\.[A-Z]", caminho):
+            continue
+        arq = RAIZ / os.path.expanduser(caminho)
+        try:
+            existe, texto = arq.is_file(), ler(arq)
+        except OSError as e:              # sem permissão, ou aberto só para outro programa
+            fora.append(f"docs/catalogo.md:{n}: `{caminho}` não se lê ({type(e).__name__})")
+            continue
+        if not existe:
+            fora.append(f"docs/catalogo.md:{n}: `{caminho}` não existe")
+            continue
+        fora.extend(f"docs/catalogo.md:{n}: `{trecho}` não está mais em `{caminho}`"
+                    for trecho in _ANCORA.findall(m.group(2)) if trecho not in texto)
+    return fora
+
+
 def _carregar_golem():
     """O `golem.py` do kit, ou None se ele falta ou não carrega."""
     sys.dont_write_bytecode = True
@@ -473,7 +512,7 @@ def aviso_do_teto() -> str | None:
 
 def avisar_sem_reprovar() -> None:
     """Avisos no stderr, sem mudar o código de saída: uma ref velha nunca impede o índice."""
-    for problema in problemas_de_refs() + avisos_das_regras_de_gosto():
+    for problema in problemas_de_refs() + avisos_das_regras_de_gosto() + problemas_do_catalogo():
         print(f"  AVISO    {problema}", file=sys.stderr)
     aviso = aviso_do_teto()
     if aviso:

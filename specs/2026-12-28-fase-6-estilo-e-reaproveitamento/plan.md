@@ -30,12 +30,12 @@ reconferidas.
 
 - [ ] **Antes da skill, a leitura pelo Studio:** com o Studio aberto pelo autor do kit num jogo de teste, listar os
   scripts e ler um pelo Studio MCP. Se não der, a pergunta volta a ele pela conversa de estratégia.
-- [ ] `.claude/regua.py`: a leitura do `docs/catalogo.md` e os três avisos.
-- [ ] `.claude/skills/catalogo/SKILL.md`: a skill, com a parte do Studio marcada como "o extra Roblox".
-- [ ] `test_regua.py`, testes novos: a linha em dia não avisa; avisam a fora do formato, o arquivo ausente e
+- [x] `.claude/regua.py`: a leitura do `docs/catalogo.md` e os três avisos.
+- [x] `.claude/skills/catalogo/SKILL.md`: a skill, com a parte do Studio marcada como "o extra Roblox".
+- [x] `test_regua.py`, testes novos: a linha em dia não avisa; avisam a fora do formato, o arquivo ausente e
   o trecho que sumiu, com a saída 0; o `~/` se resolve; o caminho do Studio se pula, e o
   `game.py` da raiz, não; sem o arquivo, nada.
-- [ ] `test_credito.py`: a `catalogo` na lista `SKILLS`.
+- [x] `test_credito.py`: a `catalogo` na lista `SKILLS`.
 
 ## G3 — O estilo (R1, R2)
 
@@ -73,4 +73,5 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 
 ## Estado para a retomada
 
-A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 está feito. Em andamento: o G2.
+A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 e o G2 estão feitos, menos a leitura pelo Studio, que
+espera o autor do kit abrir um jogo de teste. Em andamento: o G3.
