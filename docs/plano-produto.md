@@ -613,7 +613,10 @@ separação, e as decisões 1 a 8 da seção 8, citam os números antigos: leia-
 Em 2026-11-22, a fase 4b entrou entre a 4 e a 5, sem renumerar as outras (decisão 14). Na spec da
 fase 3, a "fase 4" dos dois acervos, da raiz do gancho e do cliente marcado é a 4b. Em 2026-12-11,
 a fase 4c entrou entre a 4b e a 5, e a 6b entre a 6 e a 7, também sem renumerar as outras (decisões
-17 e 15). Em 2026-12-26, uma correção curta, sem número, entrou entre a 5 e a 6 (decisão 20).
+17 e 15). Em 2026-12-26, uma correção curta, sem número, entrou entre a 5 e a 6 (decisão 20). Em
+2026-12-29, a fase 6 foi dividida em três: a 6, a 6c e a 6d, estas duas depois da 6b (decisão 21).
+Nas specs das fases 3 e 4b, a "fase 6" do estilo em dois níveis é a 6d; nas da fase 2, a "fase 3" dos
+combinados e dos limites é a 6c.
 
 **Fica para quando acontecer** (decisão 18): separar o acervo geral de lições pela marca do Roblox,
 de modo que só os projetos com `sim` na coluna `Roblox` do registro recebam as lições do Roblox.
@@ -632,8 +635,10 @@ aviso da fase 4c na `licao`.
 | **4c. O núcleo fala "projeto"; o Roblox é um extra** (feita: validada em 2026-12-11, branch `fase-4c-nucleo-projeto`, spec em `specs/2026-12-11-fase-4c-nucleo-projeto/`; decisões 17 e 18) | o vocabulário do núcleo troca "jogo" por "projeto", também no disco: o `jogos.md` vira `projetos.md`, a pasta `jogos/` vira `projetos/`, a linha `jogos_para_terceiros` vira `projetos_para_terceiros` e "registrar um jogo" vira "registrar um projeto", no `golem.py`, na régua, no gancho, nas skills, no README e nos guias; "jogo", "place" e "Studio" ficam no extra Roblox (os modelos de `templates/roblox/`, o `docs/guia-roblox.md` e as lições do Roblox); a `iniciar-sdd` pergunta com botões, ao registrar, se o projeto é um jogo do Roblox, e o "sim" liga o extra e grava a marca no registro; sem migração (ninguém usa um central de verdade). A spec fez o inventário e deixou o Studio MCP do gancho e dos agentes nos arquivos do núcleo, em partes marcadas como "o extra Roblox", leitura que o autor do kit aceitou (decisão 18) | — | M | feita; o "pronto" está no `validation.md` da fase (o `central` cria o `projetos.md` e a `projetos/`; o `registrar --roblox` marca a coluna `Roblox`; a `iniciar-sdd` pergunta pelo Roblox e, com o "sim", faz o extra; provado com login na L1) |
 | **5. Como o kit fala com o usuário** (feita: validada em 2026-12-26, branch `fase-5-como-o-kit-fala`, spec em `specs/2026-12-26-fase-5-como-o-kit-fala/`; decisões 10, 12, 16, 17 e 19) | a pergunta das respostas com emojis (a chave `emojis`), gravada na configuração do Golem central, que vale em todos os projetos (decisão 12); os links de todo documento criado ou mudado; toda mudança se explica, com o antes, o depois e como desfazer (T2); o resumo em palavras simples antes de gravar (T3); a linha da etapa (P1) e reler a etapa (P2); e a forma fixa das perguntas da `iniciar-sdd` (decisão 16) | — | M | feita; o "pronto" está no `validation.md` da fase (a escolha dos emojis chega ao projeto e às respostas; o registro pergunta o nome em texto e o resto numa caixa só; a `configurar` mostra o antes e o depois; provado com o Claude, L1 a L4) |
 | **Correção: o texto longo do gancho** (sem número; feita: validada em 2026-12-28, branch `correcao-texto-longo-do-gancho`, spec em `specs/2026-12-28-correcao-texto-longo-do-gancho/`; decisão 20) | quando o que o gancho entrega numa ação passa de 10.000 bytes, o texto abre com um aviso que manda o agente ler o arquivo com o texto inteiro, com a contagem de regras e lições. O texto continua cortado, pelo próprio agente (o Claude Code acima de 10.000 caracteres, o Codex acima de uns 2.500 tokens): o que acaba é a perda em silêncio | — | P | feita; o "pronto" está no `validation.md` da correção (num projeto com 14 regras de área e uma lição, tudo acima do limite, o Haiku, o Sonnet e o Opus abriram o arquivo salvo e cumpriram a última regra e a lição, em seis sessões) |
-| **6. Estilo e reaproveitamento** (antes: 3) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; o gosto × risco com `riscos = "avisar" \| "perguntar"`, os combinados (o `deny` de permissão a avaliar) e a lição contada ao usuário; no Golem central, o estilo em dois níveis | 5, 6 | M | com 3 programas do usuário, as regras saem com exemplos do código dele, e o revisor acusa um módulo duplicado de propósito |
+| **6. Estilo e reaproveitamento** (antes: 3; dividida em 2026-12-29, decisão 21) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; e, nas regras de estilo, a separação entre gosto e risco. O estilo aprovado vale só no projeto em que foi aprovado, até a 6d | 5, 6 | M | com 3 programas do usuário, as regras saem com exemplos do código dele, e o revisor acusa um módulo duplicado de propósito |
 | **6b. O índice da documentação do projeto** (nova; decisão 15) | o índice da `docs/` do projeto, gerado e conferido pela régua, com o mecanismo do catálogo da fase 6 (o terceiro uso, depois das lições e do catálogo); o índice dos ADRs; a `iniciar-conversa` abrindo a documentação e os ADRs pelo índice, e não pela pasta; e a linha da documentação do projeto na tabela da decisão 13 | — | P–M (a conferir) | a definir na spec da fase |
+| **6c. Os limites do usuário** (nova, saída da 6; decisão 21) | a chave `riscos = "avisar" \| "perguntar"`; os combinados (o `deny` de permissão a avaliar); e a lição contada ao usuário. Depende da 6, que separa o risco do gosto | — | P–M (estimativa) | a definir na spec da fase |
+| **6d. O estilo geral** (nova, saída da 6; decisões 11 e 21) | no Golem central, o estilo em dois níveis: o do projeto e o geral, que só recebe uma regra com o ok do usuário e sem citar o projeto. Depende da 6 | 5 | P–M (estimativa) | a definir na spec da fase |
 | **7. Instalação fácil** (antes: 4; só o acabamento, porque a base do plugin vai para a fase 3) | o `/golem:comecar`, o `diagnostico` completo (a fase 0 entrega só a parte do Python), o guia do primeiro dia, o "onde está tudo?" (T1), a escolha das lições que o kit entrega (decisão 6) e, no fim da fase, a primeira release: um zip com o plugin, que se instala de uma pasta local, sem GitHub (decisão 12) | 7, 9 | M | uma pessoa sem o kit instala e começa a primeira spec seguindo só o guia do primeiro dia, num Windows sem Python instalado de antemão; o critério da release com zip fica para a spec da fase 7 (decisão 12) |
 | **8. Configuração completa e medidor** (antes: 5) | o esforço por papel, o `golem aplicar --conferir`, a página HTML de configuração (se a fase 1 mostrar que a conversa com botões não basta), o medidor e a busca uniforme no índice; a retrospectiva de três perguntas no fim da fase (decidida para esta fase em 2026-11-13: "Fase 5", o número antigo); e, candidatos, os cartões da conversa gerente para abrir as conversas de estratégia e de método | 8, 10, 12 | M | trocar a `receita` e rodar o `aplicar` muda o que a fase 1 gera, o `--conferir` acusa a divergência, e o medidor mostra o gasto por papel antes e depois |
 | **9. Produto** (antes: 6) | o formato das versões, as notas de versão (a primeira release, com o zip, sai no fim da fase 7; decisão 12), como atualizar, a página do kit, a paridade do Codex e a fonte dele depois do plugin | 11, 13 | M–G | um usuário atualiza de uma versão para a outra sem perder as lições nem a configuração |
@@ -801,7 +806,8 @@ aviso da fase 4c na `licao`.
     - o kit é instalado uma vez, como plugin, desligado por padrão no usuário e ligado só nos
       jogos (o kit escreve o "ligado" ao registrar o jogo);
     - configurar e atualizar se fazem uma vez;
-    - lições e estilo ficam em dois níveis, e o geral só sobe com o ok dele e sem citar o projeto;
+    - lições e estilo ficam em dois níveis, e o geral só sobe com o ok dele e sem citar o projeto
+      (o do estilo, na fase 6d: decisão 21);
     - há um registro dos jogos;
     - o jogo sem Rojo fica numa subpasta do central ou na pasta que ele já tiver.
 
@@ -968,6 +974,21 @@ aviso da fase 4c na `licao`.
     (B) e não mudar nada, as palavras dele: "Aprovo a A". A mensagem dizia que a aprovação cobria a
     correção preventiva diante da regra 10 e a troca da promessa do roteiro: o texto segue cortado, mas
     avisa.
+21. **A divisão da fase 6, em 2026-12-29.** Antes da spec, a conversa da fase mostrou que a linha da
+    fase juntava sete peças e não cabia numa branch só (regra 2). As opções: três fases (A,
+    recomendada), duas (B) ou não dividir (C). À pergunta "Como dividir a fase 6 do Golem?", as
+    palavras dele: "Três fases". Como fica:
+    - a **6** leva a skill de estilo, com a separação entre gosto e risco, o catálogo e a conferência
+      (a pergunta na entrevista e o revisor). O "pronto" do roteiro, que só tocava nessas peças, fica
+      inteiro nela;
+    - a **6c** leva a chave `riscos`, os combinados e a lição contada ao usuário;
+    - a **6d** leva o estilo em dois níveis. O precedente é a fase 4b, que fez os dois níveis das
+      lições e foi uma fase inteira.
+
+    A 6b continua logo depois da 6 (decisão 15), e a 6c e a 6d vêm depois dela. O custo, dito a ele
+    na pergunta: mais duas specs e dois merges, e, até a 6d, o estilo vale só no projeto em que foi
+    aprovado. A consequência, que estava na proposta e não na pergunta: a parte da decisão 11 que põe
+    o estilo em dois níveis fica adiada. Os tamanhos da 6c e da 6d são estimativa da conversa da fase.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes
