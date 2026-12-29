@@ -10,20 +10,20 @@ reconferidas.
 
 ## G1 — O gancho e a régua das regras (R2, R3, R5)
 
-- [ ] `.claude/hooks/licoes_relevantes.py`: a lista de extensões, ao lado do `POR_CAMINHO`; a frase do gosto,
+- [x] `.claude/hooks/licoes_relevantes.py`: a lista de extensões, ao lado do `POR_CAMINHO`; a frase do gosto,
   antes das regras, quando alguma nova é de gosto; o topo do arquivo, com a linha `tipo:`.
-- [ ] `.claude/regua.py`: o número repetido e o `tipo:` de outro valor como erro; o número e o tamanho das de gosto
+- [x] `.claude/regua.py`: o número repetido e o `tipo:` de outro valor como erro; o número e o tamanho das de gosto
   como aviso; o topo do arquivo.
-- [ ] `test_gancho.py`, testes novos:
+- [x] `test_gancho.py`, testes novos:
   - o arquivo de código fora de `src/` recebe a regra, no `file_path` e no `apply_patch`, com a extensão em
     maiúscula também; `notas.md` e `dados.csv` não recebem;
   - a frase do gosto sai uma vez com duas regras de gosto, e não sai só com regras sem `tipo:`;
   - as sete do Roblox, 7 regras de gosto de 350 bytes e as duas maiores lições do kit, uma em cada acervo do
     modo plugin, saem sem o aviso de corte.
-- [ ] `test_regua.py`, testes novos: o número repetido e o `tipo:` inválido reprovam, e uma linha
+- [x] `test_regua.py`, testes novos: o número repetido e o `tipo:` inválido reprovam, e uma linha
   `tipo:` no corpo da regra não; a oitava regra de gosto e a de 351 bytes e o `tipo: gosto` fora do
   lugar avisam e saem com 0; no limite, nada.
-- [ ] `README.md` ("O que adaptar primeiro", a parte do `POR_CAMINHO`) e a skill `licao`, passo 3 (a linha
+- [x] `README.md` ("O que adaptar primeiro", a parte do `POR_CAMINHO`) e a skill `licao`, passo 3 (a linha
   `tipo:`, opcional).
 
 ## G2 — O catálogo (R4, R5)
@@ -73,4 +73,4 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 
 ## Estado para a retomada
 
-A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. Em andamento: o G1.
+A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 está feito. Em andamento: o G2.

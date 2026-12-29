@@ -58,7 +58,8 @@ exemplos do código dele, e o revisor acusa um módulo duplicado de propósito.
   cobre as linguagens comuns: `py`, `js`, `jsx`, `mjs`, `cjs`, `ts`, `tsx`, `vue`, `svelte`, `html`,
   `css`, `scss`, `java`, `kt`, `scala`, `go`, `rs`, `c`, `h`, `cc`, `cpp`, `hpp`, `cs`, `rb`, `php`, `swift`,
   `dart`, `lua`, `luau`, `r`, `jl`, `sql`, `sh`, `ps1`, `bat`. O que acende hoje continua acendendo.
-- **O efeito a mais:** as lições de área `codigo` sem `gatilhos:` chegam também nesses arquivos.
+- **O efeito a mais:** as lições de área `codigo` sem `gatilhos:` chegam também nesses arquivos. Num arquivo que
+  já acendia outra área (`deploy/x.sh`), elas dividem o teto com as dessa área, e o resto vem na ação seguinte.
 - **O que fazer com o gosto.** Quando a entrega traz alguma regra de gosto, o gancho põe antes das regras,
   uma vez, esta frase: "As de `tipo: gosto` são o estilo que o usuário aprovou: siga-as no que você escrever.
   Se ele pedir diferente, faça o que ele pediu e avise no fim da parte, com três saídas: corrigir, deixar

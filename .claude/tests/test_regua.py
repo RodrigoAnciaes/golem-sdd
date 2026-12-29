@@ -182,6 +182,54 @@ def test_regra_de_area_malformada_e_acusada(acervo):
     assert "Regra 1" not in r.stdout
 
 
+def _regras(acervo, *blocos) -> None:
+    (acervo.raiz / "docs" / "regras-de-area.md").write_text(
+        "# Regras\n\n" + "\n\n---\n\n".join(blocos) + "\n", encoding="utf-8")
+
+
+def _de_gosto(n: int, bytes_: int = 100) -> str:
+    """Uma regra de estilo com o tamanho dado, do título ao fim."""
+    comeco = f"## Regra {n} — Título\nareas: codigo\ntipo: gosto\n\n"
+    return comeco + "x" * (bytes_ - len(comeco.encode("utf-8")))
+
+
+@pytest.mark.parametrize("bloco, trecho", [
+    ("## Regra 1 — Repetida\nareas: deploy\n\nx", "repete o número 1"),
+    ("## Regra 01 — Repetida\nareas: deploy\n\nx", "repete o número 01"),
+    ("## Regra 2 — Outro tipo\nareas: codigo\ntipo: risco\n\nx", "`tipo:` 'risco'"),
+    ("## Regra 2 — Tipo vazio\nareas: codigo\ntipo:\n\nx", "`tipo:` ''"),
+])
+def test_o_numero_repetido_e_o_tipo_de_outro_valor_reprovam(acervo, bloco, trecho):
+    acervo.licao("boa")
+    _regras(acervo, "## Regra 1 — Certa\nareas: codigo\n\nx", bloco)
+    r = acervo.rodar_regua("--gerar")
+    assert r.returncode == 1 and trecho in r.stdout, r.stdout
+    assert "Regra 1 — Certa" not in r.stdout and not acervo.indice.exists()
+
+
+def test_as_regras_de_gosto_no_limite_e_o_tipo_no_corpo_nao_avisam(acervo):
+    acervo.licao("boa")
+    _regras(acervo, *[_de_gosto(n, 350) for n in range(1, 8)],
+            "## Regra 8 — De risco\nareas: codigo\n\nO formato:\n\nareas: x\ntipo: numero")
+    r = acervo.rodar_regua("--gerar")
+    assert r.returncode == 0 and "AVISO" not in r.stderr, r.stdout + r.stderr
+
+
+@pytest.mark.parametrize("blocos, trecho", [
+    ([_de_gosto(n) for n in range(1, 9)], "tem 8 regras de estilo"),
+    ([_de_gosto(1, 351)], "'## Regra 1 — Título' tem 351 bytes"),
+    (["## Regra 1 — T\nareas: codigo\n\ntipo: gosto\n\nx"], "`tipo: gosto` fora do lugar"),
+    (["## Regra 1 — T\ntipo: gosto\nareas: codigo\n\nx"], "`tipo: gosto` fora do lugar"),
+])
+def test_a_regra_de_gosto_fora_dos_limites_ou_do_lugar_avisa(acervo, blocos, trecho):
+    acervo.licao("boa")
+    _regras(acervo, *blocos)
+    for modo in ("--gerar", "--conferir"):
+        r = acervo.rodar_regua(modo)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert r.stderr.count("AVISO") == 1 and trecho in r.stderr, r.stderr
+
+
 def test_sem_argumento_mostra_a_ajuda_e_nao_escreve(acervo):
     r = acervo.rodar_regua()
     assert r.returncode == 2 and "--gerar" in r.stdout

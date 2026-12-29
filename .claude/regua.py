@@ -17,7 +17,9 @@ Valida o frontmatter de cada lição:
 - `tipo` presente e em `TIPOS_VALIDOS`;
 - `gatilhos` (opcional) em lista de bloco, cada item uma expressão regular que compila e sem
   caractere de controle (entre aspas duplas, `\\b` vira backspace e a regex nunca casa).
-E, se existir `docs/regras-de-area.md`, que todo `## Regra N` tenha a linha `areas:` e áreas válidas.
+E, se existir `docs/regras-de-area.md`, que todo `## Regra N` tenha a linha `areas:` e áreas válidas,
+um número só dele (de duas com o mesmo, só uma chega por sessão) e, na linha `tipo:` logo abaixo da
+`areas:`, quando há, o valor `gosto`.
 
 Avisa no stderr, sem mudar o código de saída (fase 4), no `--gerar` e no `--conferir`:
 - a ref das lições (`refs:`) que começa por um caminho e não bate com ele: o arquivo que não
@@ -27,6 +29,8 @@ Avisa no stderr, sem mudar o código de saída (fase 4), no `--gerar` e no `--co
   arquivo que não existe não avisa: a instalação por cópia não leva o que elas citam (o teste do
   kit confere sem essa folga, com `estrito`). A prosa e o `game.…` (o caminho de um script no
   Studio MCP, do extra Roblox) não se conferem;
+- as regras de estilo (`tipo: gosto`) do `docs/regras-de-area.md`: mais de `REGRAS_DE_GOSTO`, uma
+  com mais de `BYTES_DA_REGRA_DE_GOSTO`, ou a linha `tipo: gosto` fora do lugar;
 - o `AGENTS.md` da raiz acima do teto de palavras: a linha `agents_teto` do `golem.toml`, lida
   pelo `golem.py`, com 3.000 por padrão;
 - no modo plugin (fase 4b), a lição do projeto que divergiu da versão subida ao acervo geral do
@@ -34,8 +38,9 @@ Avisa no stderr, sem mudar o código de saída (fase 4), no `--gerar` e no `--co
   central, que o `golem.py subir` grava), ou a versão geral sumiu.
 
 ONDE MUDAR O VOCABULÁRIO: `AREAS_VALIDAS` e `TIPOS_VALIDOS`, logo abaixo. Ao mudar uma área,
-ajuste junto o `POR_CAMINHO` e o `POR_COMANDO` de `.claude/hooks/licoes_relevantes.py` (o teste
-`test_areas_do_gancho_sao_validas` confere) e a lista do `docs/licoes/README.md`.
+ajuste junto o `POR_CAMINHO`, o `POR_COMANDO` e, na `codigo`, a `EXTENSOES_DE_CODIGO` de
+`.claude/hooks/licoes_relevantes.py` (o teste `test_areas_do_gancho_sao_validas` confere) e a lista
+do `docs/licoes/README.md`.
 
 Só biblioteca padrão. O git é opcional: com ele, o índice só vê as lições que o git rastreia (o
 índice descreve o repositório, não o disco), e a lição nova sem `git add` gera um aviso. Se há
@@ -79,6 +84,13 @@ REGRAS_DE_AREA = RAIZ / "docs" / "regras-de-area.md"
 # O vocabulário controlado. Valor novo só com motivo, e atualize o README das lições junto.
 AREAS_VALIDAS = ("codigo", "deploy", "contrato", "processo")
 TIPOS_VALIDOS = ("premissa-falsa", "armadilha", "erro-de-diagnostico", "custo-escondido")
+
+# As regras de estilo do `docs/regras-de-area.md`. O gancho as entrega juntas, com as outras regras e
+# as lições da ação: com estes dois limites, o texto coube no do agente (`LIMITE_DO_AGENTE`, no
+# gancho) num jogo do Roblox, com as duas maiores lições do kit e sem aviso do índice (o teste
+# `test_sete_regras_de_gosto_cabem_com_o_roblox`). O tamanho vai do título ao fim.
+REGRAS_DE_GOSTO = 7
+BYTES_DA_REGRA_DE_GOSTO = 350
 
 # O teto de palavras do AGENTS.md quando o golem.py não se lê: o mesmo `AGENTS_TETO` dele (um
 # teste confere). O teto de verdade é a linha `agents_teto` do golem.toml.
@@ -244,24 +256,31 @@ def validar_licoes() -> list:
     return erros
 
 
+def blocos_de_regra() -> list:
+    """Os blocos `## Regra …` do docs/regras-de-area.md, cada um até o próximo. [] sem o arquivo."""
+    return [b for b in re.split(r"\n(?=## Regra )", "\n" + ler(REGRAS_DE_AREA))
+            if b.startswith("## Regra ")]
+
+
 def validar_regras_de_area() -> list:
     """Todo `## Regra N` de docs/regras-de-area.md é lido pelo gancho? Sem o arquivo, nada a ver.
 
     Uma regra sem a linha `areas:` ou com hífen comum no lugar do travessão existe no Markdown e
     não é entregue a ninguém. O gancho não pode acusar (não pode cair); quem acusa é a régua.
     """
-    texto = ler(REGRAS_DE_AREA)
-    if not texto:
-        return []
-    erros = []
-    for bloco in re.split(r"\n(?=## Regra )", "\n" + texto):
-        if not bloco.startswith("## Regra "):
-            continue
+    erros, numeros = [], set()
+    for bloco in blocos_de_regra():
         cabecalho = bloco.splitlines()[0]
-        if not re.match(r"## Regra \d+\s+—\s+\S", cabecalho):
+        m = re.match(r"## Regra (\d+)\s+—\s+\S", cabecalho)
+        if not m:
             erros.append(f"docs/regras-de-area.md: {cabecalho!r} fora do formato "
                          f"`## Regra N — Título` (travessão, U+2014). A regra não é entregue")
             continue
+        if int(m.group(1)) in numeros:
+            erros.append(f"docs/regras-de-area.md: {cabecalho!r} repete o número {m.group(1)}. O "
+                         f"gancho entrega só uma das duas por sessão; dê a esta o próximo número "
+                         f"livre")
+        numeros.add(int(m.group(1)))
         ma = re.search(r"^areas:\s*(.+)$", bloco, re.M)
         if not ma:
             erros.append(f"docs/regras-de-area.md: {cabecalho!r} sem a linha `areas:` logo "
@@ -271,7 +290,36 @@ def validar_regras_de_area() -> list:
             if a and a not in AREAS_VALIDAS:
                 erros.append(f"docs/regras-de-area.md: {cabecalho!r} com area {a!r} fora de "
                              f"{', '.join(AREAS_VALIDAS)}")
+        tipo = _gancho().tipo_da_regra(bloco)
+        if tipo not in (None, "gosto"):
+            erros.append(f"docs/regras-de-area.md: {cabecalho!r} com `tipo:` {tipo!r}. Logo abaixo da "
+                         f"`areas:`, o único valor é `gosto` (o estilo aprovado)")
     return erros
+
+
+def avisos_das_regras_de_gosto() -> list:
+    """O que passa dos limites das regras de estilo, e a marca que não vale por estar fora do lugar."""
+    fora, quantas = [], 0
+    for bloco in blocos_de_regra():
+        cabecalho = bloco.splitlines()[0]
+        # Até o `---`, como o gancho entrega.
+        bloco = re.split(r"\n---\s*$", bloco, maxsplit=1, flags=re.M)[0].strip()
+        if _gancho().tipo_da_regra(bloco) != "gosto":
+            if re.search(r"^\s*tipo:\s*gosto\s*$", bloco, re.M):
+                fora.append(f"docs/regras-de-area.md: {cabecalho!r} com a linha `tipo: gosto` fora do "
+                            f"lugar: ela só vale logo abaixo da `areas:`")
+            continue
+        quantas += 1
+        tamanho = len(bloco.encode("utf-8"))
+        if tamanho > BYTES_DA_REGRA_DE_GOSTO:
+            fora.append(f"docs/regras-de-area.md: {cabecalho!r} tem {tamanho} bytes, acima dos "
+                        f"{BYTES_DA_REGRA_DE_GOSTO} de uma regra de estilo. Encurte-a: acima do "
+                        f"limite, o texto do gancho pode chegar cortado ao agente")
+    if quantas > REGRAS_DE_GOSTO:
+        fora.append(f"docs/regras-de-area.md tem {quantas} regras de estilo (`tipo: gosto`), acima de "
+                    f"{REGRAS_DE_GOSTO}. Tire uma (a skill `estilo` faz isso): acima do limite, o "
+                    f"texto do gancho pode chegar cortado ao agente")
+    return fora
 
 
 def validar_tudo() -> list:
@@ -423,9 +471,9 @@ def aviso_do_teto() -> str | None:
             f"`agents_teto` do golem.toml.")
 
 
-def avisar_refs_e_teto() -> None:
+def avisar_sem_reprovar() -> None:
     """Avisos no stderr, sem mudar o código de saída: uma ref velha nunca impede o índice."""
-    for problema in problemas_de_refs():
+    for problema in problemas_de_refs() + avisos_das_regras_de_gosto():
         print(f"  AVISO    {problema}", file=sys.stderr)
     aviso = aviso_do_teto()
     if aviso:
@@ -504,7 +552,7 @@ def comando_gerar() -> int:
         (INDICE / nome).write_text(gerador(), encoding="utf-8", newline="\n")
         print(f"  escrito  .claude/indice/{nome}")
     avisar_nao_rastreados()
-    avisar_refs_e_teto()
+    avisar_sem_reprovar()
     return 0
 
 
@@ -530,7 +578,7 @@ def comando_conferir() -> int:
             print(f"  ok       .claude/indice/{nome}")
     avisar_nao_rastreados()
     avisar_indice_fora_do_stage()
-    avisar_refs_e_teto()
+    avisar_sem_reprovar()
     return 1 if problema else 0
 
 

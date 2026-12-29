@@ -355,6 +355,56 @@ def test_sem_arquivo_de_regras_nada_muda(acervo, sessao):
     assert acervo.invocar({"file_path": "deploy/x.sh"}, sessao) == ""
 
 
+# --------------------------------------------------------------- o estilo aprovado (`tipo: gosto`)
+
+GOSTO = "As de `tipo: gosto` são o estilo que o usuário aprovou"
+
+
+def _regra(n: int, corpo: str = "Assim: `faz_soma()`.", tipo: str = "tipo: gosto\n",
+           area: str = "codigo") -> str:
+    return f"## Regra {n} — Título {n}\nareas: {area}\n{tipo}\n{corpo}\n"
+
+
+@pytest.mark.parametrize("entrada", [
+    {"file_path": "C:\\repo\\app\\main.py"},
+    {"file_path": "/repo/cmd/server/Main.GO"},
+    {"tool_name": "apply_patch",
+     "tool_input": {"command": "*** Begin Patch\n*** Add File: web/Pagina.TSX\n+x\n*** End Patch"}},
+])
+def test_o_codigo_fora_de_src_recebe_a_regra(acervo, sessao, entrada):
+    (acervo.raiz / "docs" / "regras-de-area.md").write_text(_regra(1), encoding="utf-8")
+    acervo.gerar()
+    payload = entrada if "tool_input" in entrada else {"tool_input": entrada}
+    assert "**Regra 1 — Título 1**" in contexto_de(invocar_gancho(acervo.script, payload, sessao))
+
+
+@pytest.mark.parametrize("arquivo", ["app/notas.md", "app/dados.csv", "py", "app/x.py.txt"])
+def test_o_que_nao_e_codigo_nao_recebe_a_regra(acervo, sessao, arquivo):
+    (acervo.raiz / "docs" / "regras-de-area.md").write_text(_regra(1), encoding="utf-8")
+    acervo.gerar()
+    assert acervo.invocar({"file_path": arquivo}, sessao) == ""
+
+
+def test_a_frase_do_gosto_sai_uma_vez_e_antes_das_regras(acervo, sessao):
+    (acervo.raiz / "docs" / "regras-de-area.md").write_text(
+        "\n".join([_regra(1, tipo=""), _regra(2), _regra(3)]), encoding="utf-8")
+    acervo.gerar()
+    texto = acervo.invocar({"file_path": "app/main.py"}, sessao)
+    assert texto.count(GOSTO) == 1 and texto.index(GOSTO) < texto.index("**Regra 1")
+    assert texto.count("\ntipo: gosto\n") == 2, "a marca tem de chegar em cada regra de gosto"
+
+
+def test_sem_regra_de_gosto_na_entrega_a_frase_nao_sai(acervo, sessao):
+    """A de gosto é de outra área; e o `tipo:` no meio do texto de uma regra não é a marca."""
+    (acervo.raiz / "docs" / "regras-de-area.md").write_text(
+        "\n".join([_regra(1, "Escreva assim:\n\nareas: codigo\ntipo: gosto", tipo=""),
+                   _regra(2, area="deploy")]),
+        encoding="utf-8")
+    acervo.gerar()
+    texto = acervo.invocar({"file_path": "app/main.py"}, sessao)
+    assert "**Regra 1" in texto and "**Regra 2" not in texto and GOSTO not in texto
+
+
 # --------------------------------------------------------------- o texto acima do limite do agente
 
 AVISO_DE_CORTE = "⚠️ Este texto passa do limite do agente e chega cortado."
@@ -410,8 +460,10 @@ def test_uma_regra_maior_que_o_limite_sai_inteira_e_com_o_aviso(acervo, tmp_path
 
 
 def test_areas_do_gancho_sao_validas(gancho, regua):
-    """As áreas de `POR_CAMINHO` e `POR_COMANDO` têm de existir no vocabulário da régua."""
-    usadas = {a for _t, a in gancho.POR_CAMINHO} | {a for _p, l in gancho.POR_COMANDO for a in l}
+    """As áreas de `POR_CAMINHO` e `POR_COMANDO`, e a `codigo` da `EXTENSOES_DE_CODIGO`, têm de
+    existir no vocabulário da régua."""
+    usadas = ({a for _t, a in gancho.POR_CAMINHO} | {a for _p, l in gancho.POR_COMANDO for a in l}
+              | {"codigo"})
     assert usadas <= set(regua.AREAS_VALIDAS), usadas - set(regua.AREAS_VALIDAS)
 
 
@@ -1372,14 +1424,16 @@ def _geral(plugin, *licoes, gerar: bool = True) -> None:
         assert r.returncode == 0, r.stdout + r.stderr
 
 
-def _no_projeto(plugin, sessao: Path, comando: str, raiz=None, env=None) -> str:
+def _no_projeto(plugin, sessao: Path, comando, raiz=None, env=None) -> str:
     """O `additionalContext` do gancho DO KIT (o `gancho.sh`), com o `CLAUDE_PROJECT_DIR` no projeto
-    (ou em `raiz`) e o `GOLEM_CENTRAL` no central; '' se ele não disse nada."""
+    (ou em `raiz`) e o `GOLEM_CENTRAL` no central; '' se ele não disse nada. `comando` também pode
+    ser o `tool_input` inteiro."""
     raiz = raiz or plugin.projeto
     _repassador(raiz / ".venv" / "bin" / "python")
     ambiente = {**(env or plugin.env), "CLAUDE_PROJECT_DIR": str(raiz)}
     payload = json.dumps({"session_id": "s", "scratchpad_dir": str(sessao),
-                          "tool_input": {"command": comando}})
+                          "tool_input": comando if isinstance(comando, dict)
+                          else {"command": comando}})
     lancador = plugin.kit / ".claude" / "hooks" / "gancho.sh"
     r = subprocess.run(_comando_do_lancador(_sh(), lancador, ambiente), input=payload,
                        capture_output=True, text=True, encoding="utf-8", env=ambiente, cwd=raiz)
@@ -1470,6 +1524,43 @@ def test_o_aviso_de_corte_conta_tambem_as_licoes_gerais(plugin, sessao):
     texto = _no_projeto(plugin, sessao, "docker ps && pytest -q")
     assert ids_de(texto) == ["licao-do-projeto", "so-no-geral"]
     assert texto.startswith(AVISO_DE_CORTE) and "1 regra(s) de área e 2 lição(ões)" in texto
+
+
+def test_sete_regras_de_gosto_cabem_com_o_roblox(plugin, sessao, gancho, regua):
+    """O pior caso da receita padrão: as sete do Roblox, as de gosto no limite da régua e as duas
+    maiores lições do kit, uma em cada acervo, com outra por vir, saem sem o corte do agente."""
+    riscos = (RAIZ_DO_KIT / "templates" / "roblox" / "regras-de-area.md").read_text(encoding="utf-8")
+    ultimo = max(map(int, re.findall(r"^## Regra (\d+)", riscos, re.M)))
+    gosto = []
+    for n in range(ultimo + 1, ultimo + 1 + regua.REGRAS_DE_GOSTO):
+        falta = regua.BYTES_DA_REGRA_DE_GOSTO - len(_regra(n, "").strip().encode("utf-8")) - 2
+        gosto.append(_regra(n, "x" * falta))
+        assert len(gosto[-1].strip().encode("utf-8")) == regua.BYTES_DA_REGRA_DE_GOSTO
+    (plugin.projeto / "docs" / "regras-de-area.md").write_text(
+        riscos.rstrip() + "\n\n" + "\n".join(gosto), encoding="utf-8")
+
+    pasta = RAIZ_DO_KIT / "docs" / "licoes"
+    sinais = {a.stem: gancho.sinal_de(a.stem, pasta) for a in pasta.glob("*.md")
+              if a.name != "README.md"}
+    maiores = sorted(sinais, key=lambda i: -len(sinais[i].encode("utf-8")))[:2]
+    (plugin.projeto / "docs" / "licoes" / "licao-do-projeto.md").unlink()
+    for raiz, ident in ((plugin.projeto, maiores[0]), (plugin.central, maiores[1]),
+                        (plugin.central, "z-por-vir")):
+        arq = escrever_licao(raiz, ident, r"'loja\.luau$'")
+        sinal = sinais.get(ident, "x")
+        arq.write_text(arq.read_text(encoding="utf-8").replace(f"sinal de {ident}.", sinal),
+                       encoding="utf-8")
+    for pasta_do_indice in (plugin.projeto, plugin.central):
+        subprocess.run(["git", "add", "-A", "docs"], cwd=plugin.projeto, check=True,
+                       capture_output=True)
+        r = plugin.rodar("regua.py", "--gerar", cwd=pasta_do_indice)
+        assert r.returncode == 0 and "AVISO" not in r.stderr, r.stdout + r.stderr
+
+    texto = _no_projeto(plugin, sessao, {"file_path": "src/loja.luau"})
+    assert ids_de(texto) == maiores and "(+1 ainda não vistas" in texto
+    assert texto.count("**Regra ") == ultimo + regua.REGRAS_DE_GOSTO and GOSTO in texto
+    assert all(sinais[i].splitlines()[0] in texto for i in maiores), "a lição saiu sem o sinal real"
+    assert AVISO_DE_CORTE not in texto, len(texto.encode("utf-8"))
 
 
 def test_no_teto_o_projeto_vem_antes_e_a_geral_na_acao_seguinte(plugin, sessao):

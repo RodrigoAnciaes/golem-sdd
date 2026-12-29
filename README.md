@@ -411,10 +411,11 @@ Na cópia (o Codex), o que mora no kit vai para dentro do projeto.
    - `AREAS_VALIDAS` e `TIPOS_VALIDOS`, no `.claude/regua.py` (no Golem central, a régua é do kit:
      mudar ali muda para todos os projetos): os valores que a régua aceita nos
      campos `area` e `tipo` de uma lição (atualize junto a lista do `docs/licoes/README.md`);
-   - `POR_CAMINHO` e `POR_COMANDO`, no `.claude/hooks/licoes_relevantes.py` (no Golem central,
-     também do kit): que trecho de caminho
-     de arquivo e que comando acendem cada área, isto é, quais lições sem `gatilhos:` chegam em
-     cada ação. As áreas usadas ali têm de estar em `AREAS_VALIDAS` (um teste confere).
+   - `POR_CAMINHO`, `EXTENSOES_DE_CODIGO` e `POR_COMANDO`, no `.claude/hooks/licoes_relevantes.py`
+     (no Golem central, também do kit): que trecho de caminho, que extensão de arquivo (só a área
+     `codigo`, em qualquer pasta) e que comando acendem cada área, isto é, quais regras de área e
+     quais lições sem `gatilhos:` chegam em cada ação. As áreas usadas ali têm de estar em
+     `AREAS_VALIDAS` (um teste confere).
 
 O resto pode ficar como está até incomodar. Quando uma regra produzir efeito ruim, mude a regra
 (é para isso que existe a conversa de método), em vez de contorná-la em silêncio.
