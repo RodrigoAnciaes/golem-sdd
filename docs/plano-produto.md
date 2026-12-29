@@ -410,18 +410,24 @@ isso numa linha, e a escolha é dele.
 2. A skill lê só esses arquivos e propõe regras curtas. Cada regra traz um exemplo `arquivo:linha`
    do código dele, por exemplo: como nomeia, como organiza um ModuleScript, como trata erro, se
    usa `--!strict` e anotação de tipo, a língua dos comentários e o tamanho das funções.
-3. Ele aprova, corrige ou recusa **uma regra por vez**. O que for formatação pura vai para o
-   `stylua.toml` (o StyLua aplica sem gastar token); o que for lint, para o `selene.toml`.
+3. Ele aprova, corrige ou recusa **uma regra por vez**. Formatação pura não vira regra: se o projeto já
+   tem um formatador configurado, a skill propõe o ajuste nele. O StyLua e o Selene ficam para a fase
+   10, porque no jogo sem Rojo o código não está em arquivo para eles lerem.
 4. As regras aprovadas vão para o `docs/regras-de-area.md`, no formato que o gancho já entende:
-   um bloco `## Regra N — Título` com a linha `areas: codigo`. O gancho entrega cada bloco inteiro,
-   uma vez por agente, a quem toca a área (`licoes_relevantes.py`, `regras_para`). Não há peça
-   nova.
-5. O revisor passa a tratar como achado "importante" o código fora do estilo aprovado.
+   um bloco `## Regra N — Título` com a linha `areas: codigo` e, logo abaixo, `tipo: gosto`, que separa
+   o estilo do risco. O gancho entrega cada bloco inteiro, uma vez por agente, a quem edita um arquivo de
+   código, em qualquer pasta (`licoes_relevantes.py`, `regras_para`), com uma frase que diz o que fazer com
+   o gosto. Na receita padrão, cabem até 7 dessas regras, de até 350 bytes cada, antes do corte do
+   gancho; acima dele, o texto abre com o aviso que manda ler o arquivo inteiro.
+5. O revisor trata como achado "importante" o código fora do estilo que o agente escreveu por conta
+   própria, e como "menor" o que o usuário pediu diferente (decisão 22).
 
 **Preferir o que já existe** (melhoria 6):
 - Um `docs/catalogo.md`: uma linha por módulo reaproveitável, com o caminho no projeto ou na
   pasta de biblioteca pessoal dele, o que faz e a interface.
-- Ele se monta com uma skill que lê o cabeçalho dos módulos e propõe as linhas, e ele aprova.
+- Ele se monta com uma skill que lê o cabeçalho dos módulos e propõe as linhas, e ele aprova. A régua
+  avisa, sem reprovar, da linha que envelheceu. No jogo sem Rojo, a skill lê o Studio aberto, e a régua não
+  tem como avisar (decisão 22).
 - A entrevista ganha a pergunta "qual programa seu já resolve parte disso?", e cada grupo do
   `plan.md` diz o que reaproveita.
 - Criar um módulo novo quando o catálogo tem um parecido exige uma linha de justificativa na spec.
@@ -526,7 +532,7 @@ reconferidos em 2026-11-15.
   Studio MCP, com os serviços do place (`game.ServerScriptService` e os outros) no `POR_CAMINHO`;
   as ferramentas de leitura do Studio MCP no `tools:` do revisor e do validador; e o guia
   `docs/guia-roblox.md`;
-- **na migração:** `.luau` e `default.project.json` no `POR_CAMINHO`; `rojo`, `argon`, `selene`,
+- **na migração:** `default.project.json` no `POR_CAMINHO` (o `.luau` já acende desde a fase 6); `rojo`, `argon`, `selene`,
   `stylua` e `wally` no `POR_COMANDO`; o framework de teste no lugar do executor.
 
 **O kit fora de um repositório JS ou Python.** O método não depende da linguagem. Só o ferramental
@@ -989,6 +995,16 @@ aviso da fase 4c na `licao`.
     na pergunta: mais duas specs e dois merges, e, até a 6d, o estilo vale só no projeto em que foi
     aprovado. A consequência, que estava na proposta e não na pergunta: a parte da decisão 11 que põe
     o estilo em dois níveis fica adiada. Os tamanhos da 6c e da 6d são estimativa da conversa da fase.
+22. **O estilo e o catálogo da fase 6, em 2026-12-29.** Duas perguntas levadas pela conversa de estratégia,
+    com as palavras dele, as duas na opção recomendada:
+    - o que fazer com o código fora do estilo aprovado: "Depende de quem saiu (Recomendado)". O agente
+      corrige o próprio descuido; o que o usuário pediu diferente fica, com uma linha de aviso e três
+      saídas (corrigir, deixar assim, me explica). Descartadas: sempre avisar e deixar, com mais avisos; e
+      sempre corrigir, que desfaria um pedido dele;
+    - se o catálogo serve também ao jogo do Roblox sem Rojo: "Sim, atende os dois (Recomendado)". O agente
+      monta a lista lendo o Studio aberto, e o usuário aprova. O custo aceito: no jogo, a lista pode
+      envelhecer sem aviso. Descartada: só os projetos com o código em arquivos, com o jogo esperando a
+      migração para o Rojo.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes

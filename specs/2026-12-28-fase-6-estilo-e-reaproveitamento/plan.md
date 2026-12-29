@@ -47,15 +47,15 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 
 ## G4 — A conferência e o caminho até as skills (R6, R7)
 
-- [ ] `.claude/agents/revisor.md`: abrir as regras e o catálogo, procurar o parecido de cada módulo ou função
+- [x] `.claude/agents/revisor.md`: abrir as regras e o catálogo, procurar o parecido de cada módulo ou função
   nova, e a tabela da gravidade.
-- [ ] `spec-de-fase/references/entrevista.md` e o passo 5 do `SKILL.md`; `templates/fase/plan.md` e
+- [x] `spec-de-fase/references/entrevista.md` e o passo 5 do `SKILL.md`; `templates/fase/plan.md` e
   `curta.md`: a linha **Reaproveita:**.
-- [ ] `implementar-fase/SKILL.md`: as regras sem o gancho, o pedido fora do estilo anotado no `plan.md`
+- [x] `implementar-fase/SKILL.md`: as regras sem o gancho, o pedido fora do estilo anotado no `plan.md`
   (no formato curto, nas Decisões do `requirements.md`) e a proposta das linhas do catálogo no fim da fase.
-- [ ] `templates/AGENTS.md` e `AGENTS.md`: o catálogo na regra 10, igual nos dois.
-- [ ] `README.md`, `WORKFLOW.md`, `docs/guia-roblox.md` e a linha da `iniciar-sdd`.
-- [ ] `docs/plano-produto.md`, seção 4: os itens 3, 4 e 5 do estilo e o catálogo, conforme esta spec; e, na seção
+- [x] `templates/AGENTS.md` e `AGENTS.md`: o catálogo na regra 10, igual nos dois.
+- [x] `README.md`, `WORKFLOW.md`, `docs/guia-roblox.md` e a linha da `iniciar-sdd`.
+- [x] `docs/plano-produto.md`, seção 4: os itens 3, 4 e 5 do estilo e o catálogo, conforme esta spec; e, na seção
   8, a decisão 22, com as duas respostas do autor do kit de 2026-12-29.
 
 ## G5 — A verificação e o registro
@@ -73,5 +73,5 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 
 ## Estado para a retomada
 
-A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1, o G2 e o G3 estão feitos, menos a leitura pelo Studio, que
-espera o autor do kit abrir um jogo de teste. Em andamento: o G4.
+A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 ao G4 estão feitos, menos a
+leitura pelo Studio, que espera o autor do kit abrir um jogo de teste. Em andamento: o G5.

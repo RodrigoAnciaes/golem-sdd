@@ -347,6 +347,10 @@ Code. No Codex, você repassa as mensagens à mão, como no terminal (abaixo).
 - **Já tem a estrutura:** peça "criar a constituição" (skill `constituicao`). Ela entrevista você
   antes de escrever qualquer arquivo. Em projeto que já tem código, ela reconstrói a constituição
   a partir do que existe.
+- **Já tem código seu:** peça "aprenda o meu estilo" (skill `estilo`) e aponte de 3 a 5 programas que
+  você gosta de como ficaram. Ela propõe regras com exemplos do seu código, você aprova uma por uma, e o
+  agente passa a segui-las. Peça também "monte o catálogo" (skill `catalogo`): a lista do que dá para
+  reaproveitar, que o agente consulta antes de criar um módulo novo.
 - **Depois:** "próxima fase" (`spec-de-fase`), "implementar a fase" (`implementar-fase`), "validar
   a fase" (`validar-fase`).
 
@@ -379,7 +383,8 @@ Na cópia (o Codex), o que mora no kit vai para dentro do projeto.
 | `docs/guia-roblox.md` | no kit | o Golem num jogo do Roblox sem Rojo: o Studio MCP, os modelos, os testes e como voltar atrás |
 | `docs/operacao-das-conversas.md` | no projeto | os papéis das conversas, quem decide o quê, o fecho, o merge e as travas |
 | `docs/licoes/` | no projeto, e no central | as lições: o formato no `README.md` e uma lição por arquivo. A do central é o acervo geral, que o gancho lê em todos os projetos; uma lição chega lá pela skill `licao`, com o seu ok |
-| `docs/regras-de-area.md` | no projeto | (opcional; você cria, e num jogo do Roblox a `iniciar-sdd` copia o do extra) regras que só valem para quem mexe numa área; o gancho as entrega junto com as lições. Formato no topo do `.claude/hooks/licoes_relevantes.py` do kit |
+| `docs/regras-de-area.md` | no projeto | (opcional; você cria, a skill `estilo` põe nele o seu estilo, e num jogo do Roblox a `iniciar-sdd` copia o do extra) regras que só valem para quem mexe numa área; o gancho as entrega junto com as lições. Formato no topo do `.claude/hooks/licoes_relevantes.py` do kit |
+| `docs/catalogo.md` | no projeto | (opcional; a skill `catalogo` monta) o que já existe e dá para reaproveitar, uma linha por módulo; a régua avisa da linha que envelheceu |
 | `docs/adr/` | no projeto | as decisões técnicas, uma por arquivo, com o modelo em `docs/adr/modelo.md` |
 | `specs/` | no projeto | a constituição e uma pasta por fase |
 | `CHANGELOG.md`, `.github/pull_request_template.md` | no projeto | o registro por data e o modelo de PR |
@@ -391,7 +396,7 @@ Na cópia (o Codex), o que mora no kit vai para dentro do projeto.
 | `.claude/agents/` | no kit | os subagentes `revisor` e `validador` |
 | `.claude/hooks/` | no kit | o gancho que entrega as lições antes de uma ação |
 | `.claude/golem.py` | no kit | o `aplicar` (o bloco "Como o Golem trabalha aqui" do `AGENTS.md`, e o `model:` dos agentes na cópia), o `central`, o `registrar`, o `onde` e o `subir` (a cópia de uma lição ao acervo geral) |
-| `.claude/regua.py` | no kit | a régua: gera o índice das lições (`--gerar`) e confere que ele está em dia (`--conferir`); avisa também da ref de lição que não bate com o arquivo citado e do `AGENTS.md` acima do teto (`agents_teto`) e, no plugin, da lição do projeto que divergiu da cópia no acervo geral; no plugin, no repositório da pasta corrente; na cópia, no projeto em que está |
+| `.claude/regua.py` | no kit | a régua: gera o índice das lições (`--gerar`) e confere que ele está em dia (`--conferir`); avisa também da ref de lição que não bate com o arquivo citado, do `AGENTS.md` acima do teto (`agents_teto`), da linha do catálogo que envelheceu, da regra de estilo além do limite e, no plugin, da lição do projeto que divergiu da cópia no acervo geral; no plugin, no repositório da pasta corrente; na cópia, no projeto em que está |
 | `.claude/settings.json` | no kit (na cópia, no projeto) | liga o gancho quando o kit está dentro do projeto; no plugin, quem liga o gancho é o `.claude/hooks/hooks.json` |
 | `.claude/instalar_codex.py` | no kit (na cópia, no projeto) | gera as cópias do Codex (`.agents/skills/`, `.codex/agents/`, `.codex/hooks.json`) e confere que estão em dia (`--conferir`) |
 | `.agents/skills/`, `.codex/` | na cópia | (geradas pelo instalador, só para o Codex) as cópias das skills, dos agentes e do gancho |

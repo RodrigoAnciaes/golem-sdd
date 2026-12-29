@@ -320,6 +320,8 @@ Depois:
 - **Abra uma sessão nova do Claude Code na pasta do projeto** (`<pasta>`). Na primeira vez, ele
   pergunta se você confia na pasta: aceite, e só então o Golem liga ali.
 - Lá, o próximo passo é a skill `constituicao`.
+- **Se o projeto já tem código**, uma linha: "Lá, você também pode pedir 'aprenda o meu estilo' (a skill
+  `estilo`) e 'monte o catálogo' do que já dá para reaproveitar (a skill `catalogo`)."
 - **Num jogo do Roblox**, antes da primeira fase: a seção 1 do `$KIT/docs/guia-roblox.md`
   (preparar o Studio), que é com as mãos do usuário no Studio. O executor de testes está em
   `$KIT/templates/roblox/Executor.luau`: ao pedir ao agente que o ponha no place, diga onde ele

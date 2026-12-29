@@ -15,6 +15,9 @@ anteriores não respondem.
 - Onde o dado é guardado, e o que acontece quando ele não existe?
 - Validação: onde é feita, o que acontece quando falha, que mensagem aparece?
 - Padrão de interface: reaproveita algo existente ou é novo? Qual arquivo serve de modelo?
+- **"Qual programa seu já resolve parte disso?"** Pergunte sempre, com estas palavras: pode estar
+  neste projeto ou noutra pasta dele. Se há `docs/catalogo.md`, leia-o antes e cite na pergunta o que
+  achou de parecido (a opção recomendada é usar o que existe).
 - Precisa de algo fora de `tech-stack.md`? (Se sim, **pare** e trate como proposta de mudança de
   stack.)
 

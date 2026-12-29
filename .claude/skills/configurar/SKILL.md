@@ -180,7 +180,8 @@ do modo sem Python do passo 6 (ela vem aqui, uma vez só). Se ainda não houver 
   texto da própria pergunta que o `aplicar` fica pendente e que o bloco do `AGENTS.md` continua com
   a configuração anterior até o `aplicar` rodar numa máquina com Python. Com o sim,
   ponha `gancho = "desligado"` no `golem.toml`. Isso vale já, sem Python: o gancho para de avisar a
-  cada ação, e as lições passam a ser buscadas à mão em `docs/licoes/`. Troque também, à mão, no
+  cada ação, e as lições e as regras de área passam a ser buscadas à mão (`docs/licoes/` e
+  `docs/regras-de-area.md`). Troque também, à mão, no
   bloco do `AGENTS.md`, só a linha do gancho pela que o `aplicar` gera (o texto está no passo 6 da
   skill `diagnostico`): sem isso, o bloco continua dizendo "ligado" a cada turno;
 - feche com o que mudou, onde gravou e como voltar, como no passo 5, e diga que o `AGENTS.md` ainda tem a

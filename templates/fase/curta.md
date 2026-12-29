@@ -21,7 +21,8 @@ O que passa a existir, em uma frase.
 
 ### Decisões
 
-Cada uma com a alternativa descartada; a do usuário, com as palavras dele e a data.
+Cada uma com a alternativa descartada; a do usuário, com as palavras dele e a data. É aqui que se anota,
+durante a fase, o que ele pedir fora do estilo aprovado.
 
 > Ex.: O campo vem do modelo que já existe, sem coluna nova; descartada a coluna (migração para
 > um dado derivável).
@@ -39,6 +40,10 @@ O plano, numa lista curta, no lugar do `plan.md`. O último passo é a verifica�
 1. `src/agenda/horarios.py`: incluir `encaixe` na resposta.
 2. Teste novo em `tests/agenda/test_horarios.py`.
 3. Rodar o `validation.md`.
+
+**Reaproveita:** o que usa do que já existe, com o caminho | nada parecido | o parecido que não serve, e por quê
+
+> Ex.: `src/agenda/modelos.py` (`tipo`).
 
 ## validation.md
 

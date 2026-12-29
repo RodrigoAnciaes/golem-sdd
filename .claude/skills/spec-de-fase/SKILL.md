@@ -79,6 +79,15 @@ pergunta começa pela linha da etapa. As perguntas estão em `references/entrevi
 resposta exigir algo fora de `specs/tech-stack.md`, pare: isso é proposta de mudança de stack e precisa
 de aprovação humana antes de virar spec.
 
+**Se há `docs/catalogo.md`, leia-o antes:** a entrevista cita o que já existe. Confira se ele está em dia:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/../../regua.py" --conferir     # no Windows, python ou py -3
+```
+
+Aqui só interessam os `AVISO` de `docs/catalogo.md`: não conte com a linha acusada e diga, no texto da
+pergunta do programa, que a skill `catalogo` a corrige. Sem Python, abra os arquivos que for citar.
+
 ### 4. Ler a constituição e os precedentes
 
 `specs/mission.md`, `specs/tech-stack.md` e as specs das fases anteriores, para repetir padrões já
@@ -94,7 +103,9 @@ estabelecidos em vez de inventar novos.
 - **`plan.md`**: grupos numerados de tarefas, cada grupo implementável e revisável sozinho; o
   último grupo é sempre verificação. Com o "parar a cada parte" do bloco "Como o Golem trabalha
   aqui" (`AGENTS.md`), cada grupo tem o tamanho de um arquivo ou de uma função: é o passo que o
-  usuário aprova. Inclua a tabela vazia "Alterações de escopo durante a fase"
+  usuário aprova. Cada grupo que escreve código traz a linha **Reaproveita:**, com o que ele usa do que já
+  existe (o caminho), "nada parecido" ou, se cria um módulo com um parecido no catálogo, o porquê: sem
+  isso, o revisor acusa a repetição. Inclua a tabela vazia "Alterações de escopo durante a fase"
 - **`validation.md`**: conforme `references/validacao.md`
 
 **Fato que sustenta decisão vem com fonte.** Cada afirmação sobre o código ou o ambiente leva

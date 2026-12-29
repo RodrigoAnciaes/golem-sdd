@@ -36,13 +36,14 @@ exemplos do código dele, e o revisor acusa um módulo duplicado de propósito.
 - **Formatação pura** (espaços, aspas, largura da linha) não vira regra. Se o projeto já tem um formatador
   configurado, a skill propõe o ajuste nele. Se não tem, ela não instala nada.
 - **Mudar depois:** "mude uma regra de estilo" e "tire uma regra de estilo" mostram as que existem e trocam
-  só a escolhida. O fecho diz o antes e o depois, onde gravou e como desfazer.
+  só a escolhida; "ponha de volta esta regra de estilo" grava de novo a que saiu. O fecho diz o antes e o depois, onde gravou e como desfazer.
 - **Sem Python**, ela grava do mesmo jeito e diz que a régua não rodou. A `catalogo` também.
 
 ### R2. A regra gravada
 
 - **O lugar e o formato** são os que o gancho já lê: um bloco `## Regra N — Título`, com `areas: codigo`, no
-  `docs/regras-de-area.md` do projeto. O número é o próximo livre.
+  `docs/regras-de-area.md` do projeto. O número é o maior do arquivo mais um: o gancho marca a
+  entrega pelo número, e o de uma regra que saiu não chegaria à sessão que já a recebeu.
 - **A linha nova, `tipo: gosto`**, logo abaixo da `areas:`, separa o estilo do resto. A regra sem ela, como as
   sete de riscos do Roblox, vale como hoje.
 - **O exemplo** é uma linha do código do usuário. De um programa deste projeto, leva o arquivo, sem o número
@@ -94,7 +95,7 @@ No `--gerar` e no `--conferir`:
   logo abaixo da `areas:`, uma linha `tipo:` com outro valor que não `gosto`.
 - **Aviso**, sem mudar o código de saída: mais de 7 regras de gosto, ou uma com mais de 350 bytes; e a
   linha `tipo: gosto` fora do lugar, que faria a regra passar por uma comum.
-- **Aviso no catálogo:** a linha fora do formato, o arquivo que não existe e o trecho da interface que não
+- **Aviso no catálogo:** a linha fora do formato, o arquivo que não existe ou não se lê, e o trecho da interface que não
   está mais no arquivo. O caminho do Studio (`game.` seguido de maiúscula) a régua não confere; um `game.py` na
   raiz, sim.
 
