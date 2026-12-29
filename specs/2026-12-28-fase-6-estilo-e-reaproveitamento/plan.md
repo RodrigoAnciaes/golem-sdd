@@ -39,9 +39,9 @@ reconferidas.
 
 ## G3 — O estilo (R1, R2)
 
-- [ ] `.claude/skills/estilo/SKILL.md`: a skill, com a pergunta por regra, o gosto separado do risco, o
+- [x] `.claude/skills/estilo/SKILL.md`: a skill, com a pergunta por regra, o gosto separado do risco, o
   exemplo sem o nome de outro projeto, as linguagens, o limite de 7, o mudar e o tirar, e o fecho.
-- [ ] `test_credito.py`: a `estilo` na lista `SKILLS`.
+- [x] `test_credito.py`: a `estilo` na lista `SKILLS`.
 
 O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo caminho completo.
 
@@ -73,5 +73,5 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 
 ## Estado para a retomada
 
-A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 e o G2 estão feitos, menos a leitura pelo Studio, que
-espera o autor do kit abrir um jogo de teste. Em andamento: o G3.
+A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1, o G2 e o G3 estão feitos, menos a leitura pelo Studio, que
+espera o autor do kit abrir um jogo de teste. Em andamento: o G4.
