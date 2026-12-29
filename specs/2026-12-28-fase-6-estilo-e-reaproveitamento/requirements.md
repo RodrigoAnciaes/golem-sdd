@@ -202,8 +202,8 @@ o aviso que manda o agente ler o arquivo inteiro (a correção do PR 23).
 (`docs/plano-produto.md:419`). Depois dele, o autor do kit aprovou avisar e deixar, e as notas concluem que
 gosto não pode ser "importante".
 
-**A leitura pelo Studio MCP não foi testada nesta conversa:** o servidor do Studio não conectou em
-2026-12-29. O `script_read` e o `script_search` já são ferramentas do `revisor`
+**A leitura pelo Studio MCP** não tinha sido testada quando esta spec foi escrita; funcionou em 2026-12-29 (a M3
+do `validation.md`). O `script_read` e o `script_search` já são ferramentas do `revisor`
 (`.claude/agents/revisor.md:4`).
 
 ## Padrões a seguir
@@ -220,8 +220,6 @@ de uso do autor do kit, com o token de teste. Se uma correção pedir, a rodada 
 
 ## Perguntas em aberto
 
-- **A leitura do jogo pelo Studio MCP funciona como o R4 supõe?** Testa-se no começo do G2, com o Studio aberto
-  pelo autor do kit. Se não funcionar, a resposta dele sobre o Roblox perde a base, e a pergunta volta a ele
-  pela conversa de estratégia; a fase não troca de opção sozinha.
+- **A leitura do jogo pelo Studio MCP funciona como o R4 supõe?** Respondida em 2026-12-29: funciona (M3).
 - **Quais são os 3 programas do autor do kit para a prova?** Pergunta-se a ele antes da verificação (G5). O
   código não entra no kit.

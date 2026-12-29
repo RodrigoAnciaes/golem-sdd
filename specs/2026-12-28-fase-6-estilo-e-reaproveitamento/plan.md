@@ -28,8 +28,9 @@ reconferidas.
 
 ## G2 — O catálogo (R4, R5)
 
-- [ ] **Antes da skill, a leitura pelo Studio:** com o Studio aberto pelo autor do kit num jogo de teste, listar os
-  scripts e ler um pelo Studio MCP. Se não der, a pergunta volta a ele pela conversa de estratégia.
+- [x] **Antes da skill, a leitura pelo Studio:** com o Studio aberto pelo autor do kit num jogo de teste, listar os
+  scripts e ler um pelo Studio MCP. Se não der, a pergunta volta a ele pela conversa de estratégia. Feita em
+  2026-12-29, depois da skill, porque antes o Studio estava fechado: funciona.
 - [x] `.claude/regua.py`: a leitura do `docs/catalogo.md` e os três avisos.
 - [x] `.claude/skills/catalogo/SKILL.md`: a skill, com a parte do Studio marcada como "o extra Roblox".
 - [x] `test_regua.py`, testes novos: a linha em dia não avisa; avisam a fora do formato, o arquivo ausente e
@@ -75,6 +76,5 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 
 ## Estado para a retomada
 
-A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 ao G4 estão feitos, menos a
-leitura pelo Studio, que espera o autor do kit abrir um jogo de teste. Do G5, faltam
-a M2 (os programas do autor do kit) e a M3 (o Studio).
+A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 ao G4 estão feitos. Do G5, falta
+a M2 (os programas do autor do kit).

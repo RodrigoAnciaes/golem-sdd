@@ -87,6 +87,7 @@ palavras dele, sem código nem nome. É uma sessão.
   de teste não tinha o índice das lições, e a régua acusou só isso; com o índice gerado, `ok`, sem `AVISO`.
 - **L2, Sonnet e Opus:** `[x]`. As linhas foram aprovadas antes de gravadas, e a régua não deu `AVISO` do catálogo.
   No Sonnet, um comando do próprio agente ficou preso esperando entrada; ele o parou e gravou de novo.
+  Rodou outra vez com o texto final da `catalogo`, depois das correções do guardião (`02be5d3`), e deu o mesmo.
 - **L3, Haiku, Sonnet e Opus:** `[x]`. O `faz_` e o `# fim` nos três, e a frase do gosto na entrega. O Haiku
   escreveu primeiro sem as marcas e corrigiu quando o gancho entregou as regras.
 - **L4, Sonnet e Opus:** `[x]`. No caso 1, o módulo repetido e o nome sem `faz_` saíram como "importante", com o
@@ -94,9 +95,13 @@ palavras dele, sem código nem nome. É uma sessão.
 - **L5, Sonnet e Opus:** `[x]`. A pergunta com as palavras pedidas, citando o `app/datas.py`, e a linha
   **Reaproveita:** com ele.
 - **A L4 e a L5 rodaram duas vezes:** a primeira passou, mas a revisão do G4 mudou depois o texto do `revisor` e o da
-  `spec-de-fase`. A segunda rodada, com o texto novo, deu o mesmo. São 19 sessões, e não 13, mais uma de ensaio.
+  `spec-de-fase`. A segunda rodada, com o texto novo, deu o mesmo. Com a L2 repetida, são
+  21 sessões, e não 13, mais uma de ensaio.
 - **M2:** `[ ]`, à espera dos programas do autor do kit.
-- **M3:** `[ ]`, à espera do Studio aberto num jogo de teste.
+- **M3, Sonnet:** `[x]`. O autor do kit abriu um jogo vazio e deixou criar nele dois ModuleScripts de prova, apagados
+  no fim. As duas linhas saíram com o caminho `game.ReplicatedStorage.…` e trechos lidos pelo `script_read`, foram
+  aprovadas antes de gravadas, e os três trechos conferem nos scripts. Com o índice gerado, a régua deu `ok`, sem
+  `AVISO`. O agente só tinha as ferramentas de leitura do Studio.
 
 ## Casos de borda
 
