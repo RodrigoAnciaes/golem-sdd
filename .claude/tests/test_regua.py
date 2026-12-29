@@ -277,6 +277,17 @@ def test_a_linha_velha_do_catalogo_avisa_e_a_regua_sai_0(acervo, linha, trecho):
         r = acervo.rodar_regua(modo)
         assert r.returncode == 0, r.stdout + r.stderr
         assert r.stderr.count("AVISO") == 1 and trecho in r.stderr, r.stderr
+        assert "(e mais" not in r.stderr, r.stderr
+
+
+def test_o_catalogo_de_outra_coisa_da_um_aviso_so(acervo):
+    """Um `docs/catalogo.md` de produtos, que não é do Golem, não enche a saída da régua."""
+    _catalogo(acervo, *[f"- Produto {i}: R$ 10" for i in range(300)],
+              "- `app/sumiu.py` `def x(` — a linha boa ainda se confere.")
+    problemas = acervo.regua().problemas_do_catalogo()
+    assert len(problemas) == 2 and "`app/sumiu.py` não existe" in problemas[0], problemas
+    assert problemas[1].startswith("docs/catalogo.md:5: fora do formato"), problemas
+    assert problemas[1].endswith("(e mais 299 linha(s))"), problemas
 
 
 def test_o_arquivo_que_nao_se_le_avisa_e_nao_derruba_a_regua(acervo, monkeypatch):

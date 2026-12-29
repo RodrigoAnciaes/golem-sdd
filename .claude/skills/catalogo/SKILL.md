@@ -37,9 +37,14 @@ cat docs/catalogo.md 2>/dev/null || echo "sem catálogo ainda"
 python3 "${CLAUDE_SKILL_DIR}/../../regua.py" --conferir     # no Windows, python ou py -3
 ```
 
-Da saída da régua, aqui só interessam os `AVISO` de `docs/catalogo.md`: cada um é uma linha a
-corrigir no passo 3. **Sem Python** (nenhum Python 3.8+ que rode, conferido como na skill
-`diagnostico`), confira à mão se os arquivos citados existem, siga, e diga no fim que a régua não rodou.
+**O arquivo existe e não é uma lista de módulos** (um catálogo de produtos, por exemplo)? Não mexa nele:
+diga isso ao usuário e pergunte se pode dar outro nome àquele arquivo. Com o ok, renomeie-o e siga como sem
+catálogo; sem o ok, pare.
+
+Da saída da régua, aqui só interessam os `AVISO` de `docs/catalogo.md`: cada um é uma linha a corrigir no
+passo 3 (o de "fora do formato" junta todas, com a primeira e a contagem). **Sem Python** (nenhum Python 3.8+
+que rode, conferido como na skill `diagnostico`), confira à mão se os arquivos citados existem, siga, e diga
+no fim que a régua não rodou.
 
 **O pedido é sobre uma linha só?**
 - **Tirar:** se ele não disse qual, pergunte, com as linhas numeradas dentro da pergunta. Apague só essa e
@@ -58,9 +63,10 @@ git -c core.quotepath=off ls-files -co --exclude-standard     # sem git, liste a
 Não proponha de novo a linha que já existe e está em dia.
 
 **A biblioteca do usuário** é a pasta dele, fora do projeto, com código que ele reaproveita. Não a
-procure no computador: a pergunta por ela está no passo 3. Com o caminho, leia só essa pasta e escreva a linha a partir de `~/` (`~/biblioteca/texto.py`): o
-caminho inteiro levaria o nome de usuário da máquina ao git. Se a pasta fica fora da pasta pessoal, diga
-que a linha não valeria noutra máquina e pergunte se entra assim mesmo.
+procure no computador: a pergunta por ela está no passo 3. Com o caminho, leia só essa pasta e escreva a
+linha a partir de `~/` (`~/biblioteca/texto.py`): o caminho inteiro levaria o nome de usuário da máquina ao
+git. Se a pasta fica fora da pasta pessoal, diga que a linha não valeria noutra máquina e pergunte se entra
+assim mesmo.
 
 ### Num jogo do Roblox sem Rojo (o extra Roblox)
 

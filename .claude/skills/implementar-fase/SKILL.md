@@ -153,7 +153,7 @@ oferece ao usuário abrir a EST num cartão, e o turno espera com `Espera: EST �
 - Diga explicitamente o que **não** foi feito e por quê
 - **O catálogo:** a fase criou um módulo ou uma função que outro código pode reaproveitar? Proponha a linha
   dele para o `docs/catalogo.md`, no formato e com a pergunta da skill `catalogo`, e grave só com o ok. Sem o
-  arquivo, crie-o como ela diz
+  arquivo, crie-o como ela diz; se ele não é uma lista de módulos, não mexa nele
 - A CI (ou a prova local, se a CI não roda) não precisa rodar a cada grupo: a revisão lê o diff
   antes, e a prova roda uma vez no head final (ordem em `validar-fase`)
 - Ofereça a skill `validar-fase` como próximo passo. Não faça merge por conta própria

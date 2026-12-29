@@ -137,8 +137,9 @@ decidem **se** a lição existe; o `gatilho:` conta **onde** ela nasceu; os `gat
     ```
 
     O número é o maior do arquivo mais um: de duas regras com o mesmo número, o gancho só entrega uma
-    por sessão (a régua acusa), e o de uma regra que saiu não chega a quem já a recebeu. A linha `tipo: gosto`, logo abaixo da `areas:`, é só das regras de estilo que o
-    usuário aprovou, e quem as grava é a skill `estilo`. A regra que vem de uma lição não a leva.
+    por sessão (a régua acusa), e o de uma regra que saiu não chega a quem já a recebeu. A linha
+    `tipo: gosto`, logo abaixo da `areas:`, é só das regras de estilo que o usuário aprovou, e quem as grava
+    é a skill `estilo`. A regra que vem de uma lição não a leva.
 
     Se o arquivo não existe, crie-o com um título e uma linha que diga, a quem o abre, o que ele é
     ("as regras que só valem para quem mexe numa área; o gancho entrega cada uma a quem a toca").

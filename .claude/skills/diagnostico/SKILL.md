@@ -153,7 +153,7 @@ configuração fica como está (`${CLAUDE_SKILL_DIR}/../../../docs/guia-configur
 a que o `aplicar` gera:
 
 ```markdown
-- **Gancho das lições:** desligado: antes de editar um arquivo ou rodar um comando, procure em `docs/licoes/` as lições que citam o nome dele.
+- **Gancho das lições:** desligado: antes de editar ou rodar algo, procure o nome dele em `docs/licoes/` e leia o `docs/regras-de-area.md`, se existir.
 ```
 
 Com o modo sem Python, **pule o passo 7**: o gancho desligado sai vazio sem procurar o Python, e

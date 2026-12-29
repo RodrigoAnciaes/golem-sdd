@@ -64,7 +64,7 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 - [ ] Os comandos do `validation.md`, com a saída colada, e as rodadas L1 a L5, M1 a M3.
 - [x] **Quem muda, varre:** as contagens e os textos antigos nos documentos, nas skills e nos agentes.
 - [x] As lições que a fase ensinar, pela skill `licao`: `o-numero-da-regra-que-saiu-nao-serve-a-outra`.
-- [ ] O guardião sobre o diff inteiro, e as correções dele.
+- [x] O guardião sobre o diff inteiro, e as correções dele.
 
 ## Alterações de escopo durante a fase
 
@@ -76,4 +76,5 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 ## Estado para a retomada
 
 A spec foi aprovada em 2026-12-29. A branch está em `b7b33f2`. O G1 ao G4 estão feitos, menos a
-leitura pelo Studio, que espera o autor do kit abrir um jogo de teste. Em andamento: o G5.
+leitura pelo Studio, que espera o autor do kit abrir um jogo de teste. Do G5, faltam
+a M2 (os programas do autor do kit) e a M3 (o Studio).

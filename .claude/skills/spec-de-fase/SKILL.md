@@ -85,8 +85,9 @@ de aprovação humana antes de virar spec.
 python3 "${CLAUDE_SKILL_DIR}/../../regua.py" --conferir     # no Windows, python ou py -3
 ```
 
-Aqui só interessam os `AVISO` de `docs/catalogo.md`: não conte com a linha acusada e diga, no texto da
-pergunta do programa, que a skill `catalogo` a corrige. Sem Python, abra os arquivos que for citar.
+Aqui só interessam os `AVISO` de `docs/catalogo.md`: não conte com a linha acusada, nem com outra
+fora do formato, e diga, no texto da pergunta do programa, que a skill `catalogo` as corrige. Sem Python,
+abra os arquivos que for citar.
 
 ### 4. Ler a constituição e os precedentes
 

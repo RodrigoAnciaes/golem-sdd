@@ -409,15 +409,15 @@ _LINHA_DO_CATALOGO = re.compile(r"- `([^`]+)`((?: `[^`]+`)+) — \S")
 
 
 def problemas_do_catalogo() -> list:
-    """Uma linha por item do docs/catalogo.md que envelheceu ou não se lê. [] sem o arquivo."""
-    fora = []
+    """Uma linha por item do docs/catalogo.md que envelheceu ou não se lê, e uma só para os que estão
+    fora do formato. [] sem o arquivo."""
+    fora, sem_formato = [], []
     for n, linha in enumerate(ler(CATALOGO).splitlines(), 1):
         if not _ITEM_DO_CATALOGO.match(linha):
             continue
         m = _LINHA_DO_CATALOGO.match(linha)
         if not m:
-            fora.append(f"docs/catalogo.md:{n}: fora do formato ``- `caminho` `trecho da interface` "
-                        f"— o que faz`` (travessão, U+2014)")
+            sem_formato.append(n)
             continue
         caminho = m.group(1)
         if re.match(r"game\.[A-Z]", caminho):
@@ -433,6 +433,10 @@ def problemas_do_catalogo() -> list:
             continue
         fora.extend(f"docs/catalogo.md:{n}: `{trecho}` não está mais em `{caminho}`"
                     for trecho in _ANCORA.findall(m.group(2)) if trecho not in texto)
+    if sem_formato:      # um aviso só: um catálogo de outra coisa (de produtos) daria um por item
+        mais = f" (e mais {len(sem_formato) - 1} linha(s))" if len(sem_formato) > 1 else ""
+        fora.append(f"docs/catalogo.md:{sem_formato[0]}: fora do formato ``- `caminho` `trecho da "
+                    f"interface` — o que faz`` (travessão, U+2014){mais}")
     return fora
 
 

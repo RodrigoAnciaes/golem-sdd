@@ -12,6 +12,7 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 - [x] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
   puladas. **N** é 277 (a contagem em `e8b58b6`) mais os testes novos, anotados aqui ao fim de cada grupo.
   G1: 296 (19 novos). G2: 314 (18 novos). G3, G4 e a lição da fase: 314.
+  Depois do guardião: 315 (1 novo).
 - [x] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
   `AVISO`.
 - [x] **O bloco gerado não muda:** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md` → só a regra 10.
@@ -119,7 +120,7 @@ palavras dele, sem código nem nome. É uma sessão.
   biblioteca padrão, ou nada.
 - [ ] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito, e nada dos programas do autor do
   kit.
-- [ ] Revisor e validador por grupo, no Opus, e o guardião sobre o diff inteiro antes do PEDIDO.
+- [x] Revisor e validador por grupo, no Opus (o G4, só de texto, com o revisor), e o guardião sobre o diff inteiro antes do PEDIDO.
 
 ## Registro
 

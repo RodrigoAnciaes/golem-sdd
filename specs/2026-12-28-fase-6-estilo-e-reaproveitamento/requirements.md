@@ -68,7 +68,7 @@ exemplos do código dele, e o revisor acusa um módulo duplicado de propósito.
 
 ### R4. O catálogo: `docs/catalogo.md` e a skill `catalogo`
 
-- **Uma linha por módulo reaproveitável:** o caminho, um ou mais trechos da interface copiados do arquivo, e
+- **Uma linha por módulo reaproveitável:** o caminho, de um a três trechos da interface copiados do arquivo, e
   o que ele faz:
 
   ```markdown
@@ -95,9 +95,9 @@ No `--gerar` e no `--conferir`:
   logo abaixo da `areas:`, uma linha `tipo:` com outro valor que não `gosto`.
 - **Aviso**, sem mudar o código de saída: mais de 7 regras de gosto, ou uma com mais de 350 bytes; e a
   linha `tipo: gosto` fora do lugar, que faria a regra passar por uma comum.
-- **Aviso no catálogo:** a linha fora do formato, o arquivo que não existe ou não se lê, e o trecho da interface que não
-  está mais no arquivo. O caminho do Studio (`game.` seguido de maiúscula) a régua não confere; um `game.py` na
-  raiz, sim.
+- **Aviso no catálogo:** as linhas fora do formato, juntas num aviso só; o arquivo que não existe ou não
+  se lê; e o trecho da interface que não está mais no arquivo. O caminho do Studio (`game.` seguido de
+  maiúscula) a régua não confere; um `game.py` na raiz, sim.
 
 ### R6. A conferência no fluxo
 
