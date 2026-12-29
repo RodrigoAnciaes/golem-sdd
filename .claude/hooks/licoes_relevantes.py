@@ -31,7 +31,9 @@ Como escolhe:
 4. **Cada lição entra uma vez por agente, por sessão.** Sem isso, a mesma lista se repete a
    cada ação da mesma área, e o agente para de ler. O teto (`teto_do_gancho`) vale sobre o que
    é NOVO: a ação seguinte na mesma área entrega as próximas, até esgotar.
-5. O sinal sai **inteiro**. Truncar entrega meia verdade, e o agente completa de memória.
+5. O sinal sai **inteiro**. Truncar entrega meia verdade, e o agente completa de memória. Quem corta
+   é o agente: acima de 10.000 bytes, o texto abre com um aviso que manda ler o arquivo em que o
+   agente salvou o texto inteiro (`LIMITE_DO_AGENTE`).
 
 Dois acervos (fase 4b): o do projeto, em `docs/licoes/` da raiz, e, só no modo plugin (o kit tem
 `.claude-plugin/plugin.json` e a raiz é outra pasta), o acervo geral do Golem central, em
@@ -42,8 +44,9 @@ lido do Markdown do geral. Sem a pasta do geral, ou com a sessão aberta no pró
 acervo só.
 
 Regras de área (opcional): se existir `docs/regras-de-area.md`, cada bloco
-`## Regra N — Título` seguido de uma linha `areas: a, b` é entregue, inteiro e sem teto, a quem
-toca uma daquelas áreas, também uma vez por sessão. Sem o arquivo, nada muda.
+`## Regra N — Título` seguido de uma linha `areas: a, b` é entregue, inteiro e sem teto (o
+corte do agente, no item 5, vale também aqui), a quem toca uma daquelas áreas, também uma vez por
+sessão. Sem o arquivo, nada muda.
 
 Degradação, sempre para injetar e nunca para o silêncio, em cada acervo por si (o aviso diz qual):
 - índice ilegível ou cortado → varre o Markdown de `docs/licoes/` (com aviso no texto);
@@ -713,6 +716,14 @@ def _itens(entregar) -> list:
     return linhas
 
 
+# Acima do limite, o agente corta o texto, salva o inteiro num arquivo e não manda lê-lo. No Claude
+# Code são 10.000 caracteres (https://code.claude.com/docs/en/hooks, "JSON output"), contados em
+# unidades UTF-16 (medido: E1 da spec 2026-12-28-correcao-texto-longo-do-gancho); no Codex, uns 2.500
+# tokens (https://learn.chatgpt.com/docs/hooks, "Large hook output"), que o código dele conta como
+# bytes / 4 (E6). Bytes em UTF-8 cobrem os dois: nunca são menos que as unidades UTF-16.
+LIMITE_DO_AGENTE = 10_000
+
+
 def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None) -> None:
     linhas = []
     for aviso in avisos:
@@ -757,10 +768,19 @@ def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None)
             f"tocar, ou leia {onde})"
         )
 
+    texto = "\n".join(linhas)
+    if len(texto.encode("utf-8")) > LIMITE_DO_AGENTE:
+        # No topo, para caber na prévia que o agente mostra. O `saved to:` é como os dois agentes
+        # apresentam o caminho do arquivo.
+        texto = (f"⚠️ Este texto passa do limite do agente e chega cortado. Antes de continuar, leia "
+                 f"inteiro o arquivo salvo, no caminho depois de `saved to:`. Só ele traz tudo: "
+                 f"{len(regras_novas)} regra(s) de área e {len(entregar)} lição(ões), que não voltam "
+                 f"nesta sessão.\n\n{texto}")
+
     sys.stdout.write(json.dumps({
         "hookSpecificOutput": {
             "hookEventName": "PreToolUse",
-            "additionalContext": "\n".join(linhas),
+            "additionalContext": texto,
         },
         "suppressOutput": True,
     }) + "\n")
