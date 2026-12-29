@@ -355,6 +355,57 @@ def test_sem_arquivo_de_regras_nada_muda(acervo, sessao):
     assert acervo.invocar({"file_path": "deploy/x.sh"}, sessao) == ""
 
 
+# --------------------------------------------------------------- o texto acima do limite do agente
+
+AVISO_DE_CORTE = "⚠️ Este texto passa do limite do agente e chega cortado."
+
+
+def _com_regras(acervo, scratch, *corpos) -> str:
+    """O texto de uma ação que recebe uma regra de área por corpo, numa sessão nova."""
+    (acervo.raiz / "docs" / "regras-de-area.md").write_text(
+        "\n".join(f"## Regra {n} — Título {n}\nareas: deploy\n\n{corpo}\n"
+                  for n, corpo in enumerate(corpos, 1)), encoding="utf-8")
+    scratch.mkdir()
+    return acervo.invocar({"file_path": "deploy/x.yaml"}, scratch)
+
+
+def test_o_aviso_de_corte_sai_so_acima_de_10_000_bytes(acervo, tmp_path):
+    acervo.gerar()
+    moldura = len(_com_regras(acervo, tmp_path / "s0", "x").encode("utf-8")) - 1
+    no_limite = _com_regras(acervo, tmp_path / "s1", "x" * (10_000 - moldura))
+    assert len(no_limite.encode("utf-8")) == 10_000 and AVISO_DE_CORTE not in no_limite
+    acima = _com_regras(acervo, tmp_path / "s2", "x" * (10_001 - moldura))
+    assert acima.startswith(AVISO_DE_CORTE)
+
+
+def test_o_limite_se_conta_em_bytes_e_nao_em_caracteres(acervo, tmp_path):
+    """O Codex conta bytes: o texto com acentos passa do limite antes de ter 10.000 caracteres."""
+    acervo.gerar()
+    texto = _com_regras(acervo, tmp_path / "s", "ã" * 6_000)
+    assert texto.startswith(AVISO_DE_CORTE) and len(texto) < 10_000
+
+
+def test_o_aviso_de_corte_conta_o_que_vem_e_o_resto_sai_inteiro(acervo, tmp_path):
+    acervo.licao("do-deploy-a", "deploy")
+    acervo.licao("do-deploy-b", "deploy")
+    acervo.gerar()
+    corpos = [f"Começo {n}. " + "y" * 4_000 + f" Fim {n}." for n in (1, 2, 3)]
+    aviso, resto = _com_regras(acervo, tmp_path / "s", *corpos).split("\n\n", 1)
+    assert aviso.startswith(AVISO_DE_CORTE) and "\n" not in aviso
+    assert "`saved to:`" in aviso and "3 regra(s) de área e 2 lição(ões)" in aviso
+    assert resto.startswith("Regras de área para deploy")
+    partes = [*corpos, "sinal de do-deploy-a.", "sinal de do-deploy-b."]
+    assert all(p in resto for p in partes)
+    assert sorted(partes, key=resto.index) == partes, "a ordem mudou"
+
+
+def test_uma_regra_maior_que_o_limite_sai_inteira_e_com_o_aviso(acervo, tmp_path):
+    acervo.gerar()
+    texto = _com_regras(acervo, tmp_path / "s", "z" * 15_000)
+    assert texto.startswith(AVISO_DE_CORTE) and "1 regra(s) de área e 0 lição(ões)" in texto
+    assert "z" * 15_000 in texto
+
+
 # --------------------------------------------------------------- consistência e leitura
 
 
@@ -1410,6 +1461,15 @@ def test_sem_golem_central_no_ambiente_o_central_e_o_da_casa(plugin, sessao):
     ambiente["HOME"] = str(plugin.central.parent)
     texto = _no_projeto(plugin, sessao, "comando-geral", env=ambiente)
     assert ids_de(texto) == ["so-no-geral"] and GERAL in texto
+
+
+def test_o_aviso_de_corte_conta_tambem_as_licoes_gerais(plugin, sessao):
+    (plugin.projeto / "docs" / "regras-de-area.md").write_text(
+        "## Regra 1 — Longa\nareas: deploy\n\n" + "x" * 10_000 + "\n", encoding="utf-8")
+    _geral(plugin, ("so-no-geral", r"'\bpytest\b'"))
+    texto = _no_projeto(plugin, sessao, "docker ps && pytest -q")
+    assert ids_de(texto) == ["licao-do-projeto", "so-no-geral"]
+    assert texto.startswith(AVISO_DE_CORTE) and "1 regra(s) de área e 2 lição(ões)" in texto
 
 
 def test_no_teto_o_projeto_vem_antes_e_a_geral_na_acao_seguinte(plugin, sessao):

@@ -333,8 +333,10 @@ Code. No Codex, você repassa as mensagens à mão, como no terminal (abaixo).
 - **Codex no Windows:** o gancho roda por `sh`. Fora do Git Bash ou do WSL, o `sh` costuma não estar
   no PATH do Windows: o Codex marca o gancho como falho, avisa e segue sem as lições. Use o Codex no
   WSL ou ponha o `sh.exe` do Git for Windows no PATH.
-- **Tamanho:** o Codex recorta a saída de cada gancho (cerca de 2.500 tokens, o começo e o fim).
-  Lição longa chega cortada: mantenha o "Como perceber" curto, como o modelo pede.
+- **Tamanho:** os dois agentes cortam o texto longo do gancho e guardam o inteiro num arquivo: o Claude
+  Code acima de 10.000 caracteres, o Codex acima de uns 2.500 tokens. Quando as regras e as lições de
+  uma ação passam de 10.000 bytes, o texto abre com um aviso que manda o agente ler esse arquivo. É uma
+  leitura a mais: mantenha a regra de área e o "Como perceber" curtos, como o modelo pede.
 
 ## Começar
 
