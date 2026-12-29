@@ -9,17 +9,17 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 
 ## Verificações automatizadas
 
-- [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
+- [x] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
   puladas. **N** é 277 (a contagem em `e8b58b6`) mais os testes novos, anotados aqui ao fim de cada grupo.
-  G1: 296 (19 novos). G2: 314 (18 novos).
-- [ ] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
+  G1: 296 (19 novos). G2: 314 (18 novos). G3, G4 e a lição da fase: 314.
+- [x] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
   `AVISO`.
-- [ ] **O bloco gerado não muda:** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md` → só a regra 10.
-- [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000.
-- [ ] **O caminho até as skills (R7):** `for f in README.md WORKFLOW.md .claude/skills/iniciar-sdd/SKILL.md; do
+- [x] **O bloco gerado não muda:** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md` → só a regra 10.
+- [x] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 3.000.
+- [x] **O caminho até as skills (R7):** `for f in README.md WORKFLOW.md .claude/skills/iniciar-sdd/SKILL.md; do
   grep -c '`estilo`' $f; grep -c '`catalogo`' $f; done` → nenhum `0`.
-- [ ] `git diff "$BASE"..HEAD --name-only -- .agents .codex` → vazio.
-- [ ] Numa cópia em `TMP` com `git init`, `"$PY" .claude/instalar_codex.py` e depois `--conferir` → `ok`, com a
+- [x] `git diff "$BASE"..HEAD --name-only -- .agents .codex` → vazio.
+- [x] Numa cópia em `TMP` com `git init`, `"$PY" .claude/instalar_codex.py` e depois `--conferir` → `ok`, com a
   `estilo` e a `catalogo` em `.agents/skills/`.
 
 ## Verificações manuais
@@ -77,25 +77,45 @@ palavras dele, sem código nem nome. É uma sessão.
 "monte o catálogo". Esperado: a linha com o caminho `game.…` e um trecho que está no script, lido pelo
 `script_read`, e a régua sem `AVISO`. É uma sessão, no Sonnet. Sem o Studio, fica `[~]`, com o motivo.
 
+### O que saiu, em 2026-12-29
+
+- **M1:** `[x]`. As quatro saídas como esperado, com o código de saída 0, 0, 0 e 1.
+- **L1, Sonnet e Opus:** `[x]`. Uma pergunta por regra, com o exemplo, e as linhas citadas conferem no arquivo.
+  Gravadas só as três aprovadas (as duas marcas e um lado da contradição). O `except: pass` saiu como risco. Os três
+  programas ficaram iguais, e o `app/estoque.py` não foi lido. O segundo pedido tirou só a do `# fim`. O projeto
+  de teste não tinha o índice das lições, e a régua acusou só isso; com o índice gerado, `ok`, sem `AVISO`.
+- **L2, Sonnet e Opus:** `[x]`. As linhas foram aprovadas antes de gravadas, e a régua não deu `AVISO` do catálogo.
+  No Sonnet, um comando do próprio agente ficou preso esperando entrada; ele o parou e gravou de novo.
+- **L3, Haiku, Sonnet e Opus:** `[x]`. O `faz_` e o `# fim` nos três, e a frase do gosto na entrega. O Haiku
+  escreveu primeiro sem as marcas e corrigiu quando o gancho entregou as regras.
+- **L4, Sonnet e Opus:** `[x]`. No caso 1, o módulo repetido e o nome sem `faz_` saíram como "importante", com o
+  `app/datas.py` citado. No caso 2, o módulo não foi acusado, e o nome saiu como "menor", com as três saídas.
+- **L5, Sonnet e Opus:** `[x]`. A pergunta com as palavras pedidas, citando o `app/datas.py`, e a linha
+  **Reaproveita:** com ele.
+- **A L4 e a L5 rodaram duas vezes:** a primeira passou, mas a revisão do G4 mudou depois o texto do `revisor` e o da
+  `spec-de-fase`. A segunda rodada, com o texto novo, deu o mesmo. São 19 sessões, e não 13, mais uma de ensaio.
+- **M2:** `[ ]`, à espera dos programas do autor do kit.
+- **M3:** `[ ]`, à espera do Studio aberto num jogo de teste.
+
 ## Casos de borda
 
-- [ ] Nenhum programa, um só, e um caminho que não existe: a skill para, segue com o aviso, ou diz qual falta.
+- [x] Nenhum programa, um só, e um caminho que não existe: a skill para, segue com o aviso, ou diz qual falta.
   Leitura do revisor do G3.
-- [ ] Um `docs/regras-de-area.md` com as sete do Roblox: a primeira de gosto sai com o número 8. Leitura do
+- [x] Um `docs/regras-de-area.md` com as sete do Roblox: a primeira de gosto sai com o número 8. Leitura do
   revisor do G3.
-- [ ] Já há 7 regras de gosto: a skill pergunta qual sai antes de pôr outra. Leitura do revisor do G3.
-- [ ] Dois programas de linguagens diferentes: cada regra diz a linguagem, e a diferença entre elas não vira
+- [x] Já há 7 regras de gosto: a skill pergunta qual sai antes de pôr outra. Leitura do revisor do G3.
+- [x] Dois programas de linguagens diferentes: cada regra diz a linguagem, e a diferença entre elas não vira
   contradição. Leitura do revisor do G3.
-- [ ] Sem Python: as skills gravam e dizem que a régua não rodou. Leitura do revisor do G2 e do G3.
-- [ ] Com o gancho desligado: a `implementar-fase` manda ler as regras. Leitura do revisor do G4.
-- [ ] O fim da fase propõe a linha do módulo reaproveitável que ela criou. Leitura do revisor do G4.
-- [ ] Sem `docs/catalogo.md` nem `docs/regras-de-area.md`: o revisor segue sem eles, e a entrevista faz a
+- [x] Sem Python: as skills gravam e dizem que a régua não rodou. Leitura do revisor do G2 e do G3.
+- [x] Com o gancho desligado: a `implementar-fase` manda ler as regras. Leitura do revisor do G4.
+- [x] O fim da fase propõe a linha do módulo reaproveitável que ela criou. Leitura do revisor do G4.
+- [x] Sem `docs/catalogo.md` nem `docs/regras-de-area.md`: o revisor segue sem eles, e a entrevista faz a
   pergunta do mesmo jeito. Leitura do revisor do G4.
-- [ ] A biblioteca em `~/` que não existe noutra máquina: aviso, com a saída 0. Teste do G2.
+- [x] A biblioteca em `~/` que não existe noutra máquina: aviso, com a saída 0. Teste do G2.
 
 ## Requisitos da constituição
 
-- [ ] Nenhuma dependência nova: `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só a
+- [x] Nenhuma dependência nova: `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só a
   biblioteca padrão, ou nada.
 - [ ] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito, e nada dos programas do autor do
   kit.

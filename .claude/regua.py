@@ -283,8 +283,8 @@ def validar_regras_de_area() -> list:
             continue
         if int(m.group(1)) in numeros:
             erros.append(f"docs/regras-de-area.md: {cabecalho!r} repete o número {m.group(1)}. O "
-                         f"gancho entrega só uma das duas por sessão; dê a esta o próximo número "
-                         f"livre")
+                         f"gancho entrega só uma das duas por sessão; dê a esta o maior número do "
+                         f"arquivo mais um")
         numeros.add(int(m.group(1)))
         ma = re.search(r"^areas:\s*(.+)$", bloco, re.M)
         if not ma:

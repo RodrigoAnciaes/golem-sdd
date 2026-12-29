@@ -78,6 +78,13 @@ licoes:
     gatilho: "a implementar-fase passou a mandar buscar lições com grep -il, e uma sessão rodou grep -il -e python -e teste"
     gatilhos: ["(?<!git )\\bgrep\\b[^|;&\\n]*\\s-e\\s[^|;&\\n]*\\s-e\\s", "stackdump"]
     arquivo: docs/licoes/o-grep-do-git-for-windows-aborta-com-i-e-varios-e.md
+  o-numero-da-regra-que-saiu-nao-serve-a-outra:
+    area: "processo"
+    tipo: "premissa-falsa"
+    data: "2026-12-29"
+    gatilho: "pôr, tirar ou renumerar uma regra no docs/regras-de-area.md"
+    gatilhos: ["\\bregras-de-area\\.md$"]
+    arquivo: docs/licoes/o-numero-da-regra-que-saiu-nao-serve-a-outra.md
   o-studio-nao-acessa-o-datastore-por-padrao:
     area: "processo"
     tipo: "premissa-falsa"
@@ -134,4 +141,4 @@ licoes:
     gatilho: "um teste manual da skill diagnostico: abrir o Claude Code com o LOCALAPPDATA numa pasta vazia, para ver o caminho de uma máquina sem Python"
     gatilhos: ["\\bLOCALAPPDATA=\\S", "\\$env:LOCALAPPDATA\\s*=", "\\bwinpty\\b"]
     arquivo: docs/licoes/trocar-o-localappdata-nao-esconde-o-python-do-agente.md
-total: 19
+total: 20

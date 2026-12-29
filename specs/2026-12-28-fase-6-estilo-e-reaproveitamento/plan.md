@@ -62,14 +62,16 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 
 - [ ] Os 3 programas do autor do kit, perguntados a ele.
 - [ ] Os comandos do `validation.md`, com a saída colada, e as rodadas L1 a L5, M1 a M3.
-- [ ] **Quem muda, varre:** as contagens e os textos antigos nos documentos, nas skills e nos agentes.
-- [ ] As lições que a fase ensinar, pela skill `licao`.
+- [x] **Quem muda, varre:** as contagens e os textos antigos nos documentos, nas skills e nos agentes.
+- [x] As lições que a fase ensinar, pela skill `licao`: `o-numero-da-regra-que-saiu-nao-serve-a-outra`.
 - [ ] O guardião sobre o diff inteiro, e as correções dele.
 
 ## Alterações de escopo durante a fase
 
 | Data | O que mudou | Por quê | Decidido por |
 |---|---|---|---|
+| 2026-12-29 | o número da regra nova é o maior do arquivo mais um, e não o próximo livre | a validação do G3 mostrou que o gancho não entrega a regra posta no número de uma que saiu | o agente (detalhe de implementação) |
+| 2026-12-29 | a skill `estilo` também põe de volta uma regra que saiu | sem isso, o "como desfazer" do R1 não tinha caminho | o agente (detalhe de implementação) |
 
 ## Estado para a retomada
 
