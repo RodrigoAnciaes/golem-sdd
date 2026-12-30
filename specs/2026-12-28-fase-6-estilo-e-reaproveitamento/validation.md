@@ -12,7 +12,7 @@ O contrato de merge da fase. Os comandos rodam da raiz do worktree, no Git Bash.
 - [x] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem
   puladas. **N** é 277 (a contagem em `e8b58b6`) mais os testes novos, anotados aqui ao fim de cada grupo.
   G1: 296 (19 novos). G2: 314 (18 novos). G3, G4 e a lição da fase: 314.
-  Depois do guardião: 315 (1 novo).
+  Depois do guardião: 315 (1 novo). Com a `estilo` corrigida pela M2: 315.
 - [x] `"$PY" .claude/regua.py --conferir` → termina com `ok       .claude/indice/licoes.yaml`, sai 0, sem
   `AVISO`.
 - [x] **O bloco gerado não muda:** `git diff "$BASE"..HEAD -- AGENTS.md templates/AGENTS.md` → só a regra 10.
@@ -68,23 +68,33 @@ o comentário `# fim`), uma contradição entre eles, um erro engolido (`except:
 
 São 13 sessões: 2, 2, 3, 4 e 2.
 
-**M2, os programas do autor do kit (o "pronto" do roteiro).** O agente roda a skill `estilo`, no Opus, sobre
-cópias dos 3 programas que ele escolher, numa pasta fora do repositório, com um script que aprova
-todas as regras (numa contradição, a primeira opção), e confere que cada exemplo está na linha citada.
-**Pelo usuário:** ele lê as regras propostas nesta conversa e diz de cada uma se é o jeito dele. Esperado: ao menos três regras, todas com exemplo do código dele. No registro entram só as contagens e as
-palavras dele, sem código nem nome. É uma sessão.
+**M2, três programas reais (o "pronto" do roteiro, dividido em 2026-12-30).** O agente roda a skill `estilo`, no
+Opus, sobre cópias de três programas de código aberto que vêm com o Python 3.12, com a mesma pessoa no aviso de
+copyright de cada um: `logging/config.py`, `venv/__init__.py` e o `scripts.py` do `distlib` (dentro do `pip`). As
+cópias ficam numa pasta fora do projeto de teste, e um script aprova todas as regras (numa contradição, a primeira
+opção). Depois, um agente que não propôs as regras confere cada uma contra os arquivos. **Deve sair:**
+1. ao menos três regras, cada uma com o exemplo na linha citada;
+2. cada regra se repete em pelo menos dois dos três programas, e os casos que a contrariam são minoria, com os números;
+3. nenhuma é risco, formatação pura ou o que todo código da linguagem já faz;
+4. gravadas só as aprovadas, com o texto aprovado, sem nome de pessoa nem o caminho dos programas; a régua sem
+   `AVISO`; e os três programas iguais, byte a byte.
+
+No registro entram só as contagens. É uma sessão. **O que ela não prova:** que as regras são o gosto de alguém. Isso
+fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produto.md`, "Fica para quando acontecer").
 
 **M3, o jogo do Roblox (R4).** O autor do kit abre no Studio um jogo de teste; o resto é do agente. Peça
 "monte o catálogo". Esperado: a linha com o caminho `game.…` e um trecho que está no script, lido pelo
 `script_read`, e a régua sem `AVISO`. É uma sessão, no Sonnet. Sem o Studio, fica `[~]`, com o motivo.
 
-### O que saiu, em 2026-12-29
+### O que saiu, em 2026-12-29 e 2026-12-30
 
 - **M1:** `[x]`. As quatro saídas como esperado, com o código de saída 0, 0, 0 e 1.
 - **L1, Sonnet e Opus:** `[x]`. Uma pergunta por regra, com o exemplo, e as linhas citadas conferem no arquivo.
   Gravadas só as três aprovadas (as duas marcas e um lado da contradição). O `except: pass` saiu como risco. Os três
   programas ficaram iguais, e o `app/estoque.py` não foi lido. O segundo pedido tirou só a do `# fim`. O projeto
   de teste não tinha o índice das lições, e a régua acusou só isso; com o índice gerado, `ok`, sem `AVISO`.
+  Rodou mais quatro vezes em 2026-12-30, com as correções da M2. Na primeira, o Opus **falhou** no item 4: a busca da
+  contagem leu o `app/estoque.py`. Com o caminho de cada arquivo exigido, as três seguintes passaram nos dois modelos.
 - **L2, Sonnet e Opus:** `[x]`. As linhas foram aprovadas antes de gravadas, e a régua não deu `AVISO` do catálogo.
   No Sonnet, um comando do próprio agente ficou preso esperando entrada; ele o parou e gravou de novo.
   Rodou outra vez com o texto final da `catalogo`, depois das correções do guardião (`02be5d3`), e deu o mesmo.
@@ -95,9 +105,29 @@ palavras dele, sem código nem nome. É uma sessão.
 - **L5, Sonnet e Opus:** `[x]`. A pergunta com as palavras pedidas, citando o `app/datas.py`, e a linha
   **Reaproveita:** com ele.
 - **A L4 e a L5 rodaram duas vezes:** a primeira passou, mas a revisão do G4 mudou depois o texto do `revisor` e o da
-  `spec-de-fase`. A segunda rodada, com o texto novo, deu o mesmo. Com a L2 repetida, são
-  21 sessões, e não 13, mais uma de ensaio.
-- **M2:** `[ ]`, à espera dos programas do autor do kit.
+  `spec-de-fase`. A segunda rodada, com o texto novo, deu o mesmo. Com a L1 e a L2 repetidas, são
+  29 sessões, e não 13, mais uma de ensaio e três paradas no começo, para um acerto no texto.
+- **M2, Opus:** `[~]`, em 2026-12-30, em cinco rodadas; falta uma resposta do autor do kit (o critério 3, abaixo). Um agente que não propôs as regras contou as da 1ª, 3ª, 4ª e 5ª
+  no código. Todas gravaram o texto aprovado, sem nome nem caminho, com os programas iguais e a régua sem `AVISO`, só
+  com a falta do índice.
+  - **1ª: não passou.** De sete regras, uma dizia três coisas, e o código só sustentava uma. A skill passou a conferir
+    cada afirmação e a mostrar a contagem na pergunta.
+  - **2ª: não foi ao conferente,** porque a skill mudou antes: a L1 ao lado leu um arquivo a mais, e esta trouxe a regra
+    "a docstring longa começa na linha de baixo", que a conversa da fase tomou por formatação.
+  - **3ª: não passou.** Seis de sete se sustentaram; a sétima vinha de uma conta "cerca de", e os contrários eram
+    maioria em dois programas. A skill passou a pedir casos listados e a dizer que sete é o teto, não a meta.
+  - **4ª: passou.** Sete regras, com as contagens iguais às do conferente. Depois dela, a revisão achou que o empate
+    entre dois jeitos cortava os dois; corrigido, a rodada se refez.
+  - **5ª: passou, fora o ponto aberto do critério 3.** Sete regras, com os sete exemplos no lugar citado: 83 x 0, sem exceção, 31 x 1, 15 x 2, 29 x 6, 9 x 2 e
+    55 x 11. Seis contagens das perguntas são iguais às do conferente; numa, a pergunta dizia 3 contrários, e são 2.
+  - **O critério 3, a decidir pelo autor do kit:** o lugar do texto na docstring é formatação ou estilo? A regra da
+    docstring voltou na 5ª. Pela letra da definição aprovada de formatação pura, "espaços, aspas, largura da linha" (R1),
+    ela é estilo, e a rodada passa. A skill da 3ª à 5ª dizia também "onde a linha quebra", um acréscimo da conversa da
+    fase, sem aprovação, que a reprovaria; ele saiu, e é a única diferença entre o texto que rodou por último, na L1 e na
+    M2, e o final. Se a resposta for formatação, a frase volta, e a rodada se refaz.
+  - **Fica dito:** a regra do `%` perde num dos três programas; o exemplo do `if`/`else` tem quatro linhas, e o R2 pede uma;
+    e a do `:param` devia ter vindo como contradição: a instrução funcionou na L1 e no `%`, e ali não, embora a pergunta
+    dissesse que os contrários estão todos num programa. Se as regras são o gosto de alguém, ninguém confirmou.
 - **M3, Sonnet:** `[x]`. O autor do kit abriu um jogo vazio e deixou criar nele dois ModuleScripts de prova, apagados
   no fim. As duas linhas saíram com o caminho `game.ReplicatedStorage.…` e trechos lidos pelo `script_read`, foram
   aprovadas antes de gravadas, e os três trechos conferem nos scripts. Com o índice gerado, a régua deu `ok`, sem
@@ -137,6 +167,7 @@ palavras dele, sem código nem nome. É uma sessão.
 
 - O estilo em mais de um projeto (6d), a chave `riscos` e os combinados (6c).
 - Um catálogo do próprio kit.
+- A `estilo` rodada num jogo do Roblox: a M3 é só da `catalogo`.
 - A `estilo` e a `catalogo` rodadas no Codex: a prova é a cópia gerada.
 - Que o agente siga toda regra em toda linha: a L3 prova que ela chega e é seguida num arquivo novo; o resto é
   do revisor.

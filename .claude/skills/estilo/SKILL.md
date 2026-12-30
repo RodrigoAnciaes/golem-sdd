@@ -66,18 +66,24 @@ As de estilo são as que têm a linha `tipo: gosto`. As outras, como as de risco
   mudança, com o antes e o depois.
 - **O número da nova** é o maior do arquivo inteiro mais um, sem reaproveitar o de uma que saiu.
 - **Cabem 7 regras de estilo por projeto**, cada uma com até **350 bytes**, do título ao fim: acima disso, o
-  texto do gancho pode chegar cortado ao agente. Proponha primeiro as que mais se repetem. Sem vaga, pergunte
-  qual das gravadas sai, ou se a nova fica de fora: as 7 vão numeradas no texto da pergunta, e ele responde
-  com o número.
+  texto do gancho pode chegar cortado ao agente. Sete é o teto, não a meta: proponha primeiro as que mais se
+  repetem, e não complete com uma fraca. Sem vaga, pergunte qual das gravadas sai, ou se a nova fica de fora:
+  as 7 vão numeradas no texto da pergunta, e ele responde com o número.
 
 ## 4. Preparar cada regra e perguntar
 
 Antes da pergunta, escreva a regra no formato do passo 5 e confira:
 
 1. **a linha do exemplo** está no arquivo, no número que você cita;
-2. **nada que não possa ir ao git**, no título, no texto e no exemplo: nome de cliente, de pessoa ou de outro
+2. **cada afirmação da regra**, uma por uma: conte os casos a favor e os que a contrariam, só nos arquivos que
+   ele apontou. A busca leva o caminho de cada um, nunca a pasta: ela leria os vizinhos (no Studio, conte no
+   texto do `script_read`). Fica só a que cumpre o passo 2 e tem os contrários em minoria; a outra sai do
+   texto. **Um programa segue um jeito, e outro, o outro?** É contradição, mesmo no empate: não corte nenhum,
+   e a pergunta mostra os dois. A conta é de casos que você listou, com o exemplo entre os que seguem. Se só
+   dá para dizer "uns" ou "cerca de", não proponha;
+3. **nada que não possa ir ao git**, no título, no texto e no exemplo: nome de cliente, de pessoa ou de outro
    projeto, senha, chave ou token. Se a linha traz um, use outra;
-3. **o tamanho**, porque a letra com acento vale 2 bytes. Passou de 350, encurte agora:
+4. **o tamanho**, porque a letra com acento vale 2 bytes. Passou de 350, encurte agora:
 
 ```bash
 wc -c <<'FIM'
@@ -85,20 +91,21 @@ wc -c <<'FIM'
 FIM
 ```
 
-**Uma pergunta por regra**, com o título, o texto e o exemplo como vão ser gravados, e o `arquivo:linha` só
-para ele conferir:
+**Uma pergunta por regra**, com o título, o texto e o exemplo como vão ser gravados, e o `arquivo:linha` e
+a contagem só para ele conferir:
 
 > **Função começa por verbo.** Em Python, o nome da função começa por um verbo.
-> Exemplo: `def calcular_total(itens):` (está em `app/pedidos.py:12`)
+> Exemplo: `def calcular_total(itens):` (está em `app/pedidos.py:12`; 14 funções seguem, 2 não)
 
 - "É assim": grava;
 - "Não é regra": descarta;
-- ele também pode escrever a correção. Vale o texto dele, com a mesma conferência, e se não for risco
-  (passo 2). Se for preciso mudar uma palavra que seja, para caber ou para tirar um nome, pergunte de novo com
-  o texto final. **O que se grava é sempre o que ele leu e aprovou.**
+- ele também pode escrever a correção. Vale o texto dele, se não for risco (passo 2), com a mesma
+  conferência, mas sem a 2 nem a contagem: o que ele escreveu vale mais. Se for preciso mudar
+  uma palavra que seja, para caber ou para tirar um nome, pergunte de novo com o texto final. **O que se grava
+  é sempre o que ele leu e aprovou.**
 
-**Quando os programas se contradizem**, a pergunta mostra os dois jeitos, cada um com o seu exemplo, e os
-botões são os dois e "Nenhum é regra".
+**Quando os programas se contradizem**, a pergunta mostra os dois jeitos, também o que é minoria, cada um com
+o seu exemplo e a sua contagem, e os botões são os dois e "Nenhum é regra".
 
 ## 5. Gravar
 
@@ -135,10 +142,10 @@ o texto aprovado, pergunte de novo. **Sem Python** (nenhum Python 3.8+ que rode,
 1. **Para mudar ou tirar,** leia as que têm `tipo: gosto`. Não há nenhuma? Diga isso e pare. Se ele não disse
    qual, pergunte, com o texto de cada uma, numerado, dentro da pergunta.
 2. **Tirar:** apague só o bloco dela, do `## Regra N` até o próximo título ou `---`.
-   **Mudar:** proponha o texto novo pelo passo 4, com o antes e o depois na pergunta, e troque-o no lugar, com
-   o mesmo número.
+   **Mudar:** proponha o texto novo pelo passo 4, sem a conferência 2 nem a contagem, com o antes e o
+   depois na pergunta, e troque-o no lugar, com o mesmo número.
    **Pôr de volta:** grave, como regra nova, o texto que ele trouxer, pelos passos 3 a 5, mesmo que não haja
-   outra. Sem o arquivo do exemplo no texto, pule a conferência 1 do passo 4.
+   outra. Também sem a conferência 2 nem a contagem; e, sem o arquivo do exemplo no texto, sem a 1.
 3. Não mexa nas outras, nem no número delas. Rode a régua do passo 5.
 
 ## 7. Fechar

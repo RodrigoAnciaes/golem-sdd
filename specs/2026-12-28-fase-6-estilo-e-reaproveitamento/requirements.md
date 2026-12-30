@@ -12,8 +12,9 @@ estratégia, fora do git.
 O agente passa a escrever do jeito do usuário e a usar o que ele já tem, em vez de inventar um estilo e
 repetir módulos.
 
-**O "pronto" do roteiro** (`docs/plano-produto.md:638`): com 3 programas do usuário, as regras saem com
-exemplos do código dele, e o revisor acusa um módulo duplicado de propósito.
+**O "pronto" do roteiro** (`docs/plano-produto.md:638`, em `b7b33f2`): com 3 programas do usuário, as regras saem com
+exemplos do código dele, e o revisor acusa um módulo duplicado de propósito. Em 2026-12-30, a primeira parte se
+dividiu em duas (ver "Decisões").
 
 ## Escopo
 
@@ -30,7 +31,12 @@ exemplos do código dele, e o revisor acusa um módulo duplicado de propósito.
 - **Mais de uma linguagem:** a comparação é entre programas da mesma linguagem. A regra que só vale numa diz
   qual é ("Em Python, …").
 - **Uma pergunta por regra**, com botões ("É assim", "Não é regra") e o campo livre para corrigir o texto. A
-  regra e o exemplo, com `arquivo:linha`, vão dentro da pergunta. Só a aprovada se grava.
+  regra e o exemplo, com `arquivo:linha` e a contagem dos casos que seguem e que não seguem, vão dentro da
+  pergunta. Só a aprovada se grava.
+- **Cada afirmação da regra se confere no código:** a parte com poucos casos, ou sem os contrários em minoria, sai
+  do texto antes da pergunta. Quando um programa segue um jeito e outro, o outro, é contradição, mesmo no
+  empate. A conta é de casos listados, só nos arquivos apontados, e sete é o teto, não a meta. O texto que o
+  próprio usuário escreve não passa por essa conta.
 - **Gosto separado de risco.** O que quebra ou abre uma brecha (uma senha no código, um erro engolido) nunca
   vira regra de estilo. A skill diz o risco e o porquê, uma linha cada, no fim, sem mexer nos programas.
 - **Formatação pura** (espaços, aspas, largura da linha) não vira regra. Se o projeto já tem um formatador
@@ -152,6 +158,14 @@ As duas entram no `README.md` (o mapa das pastas e "Começar") e na tabela "Em v
 - o catálogo no jogo do Roblox sem Rojo: "Sim, atende os dois (Recomendado)". O agente monta a lista lendo o
   Studio aberto, e o usuário aprova. O custo aceito: no jogo, a lista pode envelhecer sem aviso (R4 e R5).
 
+**Do autor do kit, respondida pela conversa de estratégia em 2026-12-30:**
+- a prova da `estilo`, já que ele não tem três programas próprios: "Dividir a prova em duas (Recomendado)". Agora, a
+  skill roda em três programas reais de código aberto, de um mesmo autor, que já vêm com o Python, e se confere que
+  cada regra se repete no código. Depois, a primeira pessoa com código próprio que usar o kit diz se as regras são o
+  jeito dela. O risco aceito: a fase fecha sem ninguém ter confirmado que as regras acertam o gosto de alguém.
+  Descartados: esperar essa pessoa, que pararia a fase e as que dependem dela; e usar um código que não é só dele.
+  "De um mesmo autor" se conferiu pelo aviso de copyright; outras pessoas também mexeram nesses arquivos.
+
 **Do agente, a aprovar com a spec:**
 - **A extensão do arquivo no gancho.** Descartado: uma lista de pastas por projeto no `golem.toml`, que
   pediria a um iniciante configurar o que a extensão já diz.
@@ -217,9 +231,10 @@ do `validation.md`). O `script_read` e o `script_search` já são ferramentas do
 
 Nenhum dinheiro. A validação usa 15 sessões do Claude (13 das rodadas L1 a L5, uma da M2 e uma da M3), no limite
 de uso do autor do kit, com o token de teste. Se uma correção pedir, a rodada que falhou se refaz.
+Foram 35 (29, cinco da M2 e uma da M3), mais uma de ensaio e três paradas no começo.
 
 ## Perguntas em aberto
 
 - **A leitura do jogo pelo Studio MCP funciona como o R4 supõe?** Respondida em 2026-12-29: funciona (M3).
-- **Quais são os 3 programas do autor do kit para a prova?** Pergunta-se a ele antes da verificação (G5). O
-  código não entra no kit.
+- **Quais são os 3 programas do autor do kit para a prova?** Respondida em 2026-12-30: ele não tem, e a prova se
+  dividiu (ver "Decisões").
