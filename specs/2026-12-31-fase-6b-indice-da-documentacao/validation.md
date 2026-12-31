@@ -77,6 +77,10 @@ O documento 210 é o sem título. A última coluna conta todo documento citado n
 `awk`), inclusive os que só entraram num `grep` do mesmo comando ou de que só veio o começo: é um teto. As linhas soltas de uma
 busca não contam.
 
+Duas das 11 ainda tiveram um comando recusado, e nenhuma recusa escondeu documento: uma sessão do Opus pedia só a seção do
+manual, que leu em seguida por uma busca (com ele, seriam 3); a do plugin pedia dois documentos que abriu depois. A
+armadilha virou a lição `a-permissao-do-teste-esconde-o-que-o-agente-faria`.
+
 **O que falhou antes, com o texto aprovado do R2** ("Abra só os que o título apontar."):
 - as 9 sessões previstas deram a resposta certa e ficaram no limite, mas três delas (a do Opus, a do Sonnet e a do plugin)
   tiveram uma leitura recusada pela permissão do teste. O Opus tinha pedido 15 documentos de uma vez;
