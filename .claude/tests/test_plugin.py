@@ -7,8 +7,10 @@ onde o kit também os usa para se desenvolver. O `.claude/hooks/hooks.json` é o
 """
 import json
 import re
+import subprocess
 
-from conftest import RAIZ
+from conftest import AMBIENTE, RAIZ
+from test_codex import _sh
 from test_credito import NOME, URL
 
 PLUGIN = RAIZ / ".claude-plugin" / "plugin.json"
@@ -152,6 +154,25 @@ def test_cada_skill_de_etapa_rele_a_secao_dela():
         assert "na primeira linha de toda mensagem que termina o turno" in corrido, skill
         for n in numeros[1:]:
             assert f"- **etapa {n}:**" in texto, f"{skill}: falta reler a etapa {n}"
+
+
+def test_o_indice_da_iniciar_conversa_lista_os_documentos_sem_as_licoes(tmp_path):
+    texto = (SKILLS / "iniciar-conversa" / "SKILL.md").read_text(encoding="utf-8")
+    comandos = re.findall(r"^grep -r.* docs(?= +#)", texto, re.M)
+    assert len(comandos) == 2, comandos
+    for caminho, conteudo in {
+        "docs/regras/entrega em atraso.md": "# Devolução por atraso\n\n# Outro título\n",
+        "docs/sem-titulo.md": "Só o texto.\n",
+        "docs/licoes/com-titulo.md": "# Uma lição\n",
+        "docs/licoes/sem-titulo.md": "Outra lição.\n",
+    }.items():
+        arquivo = tmp_path / caminho
+        arquivo.parent.mkdir(parents=True, exist_ok=True)
+        arquivo.write_text(conteudo, encoding="utf-8", newline="\n")
+    saidas = [subprocess.run([_sh(), "-c", c], cwd=tmp_path, env=AMBIENTE, capture_output=True,
+                             encoding="utf-8").stdout.splitlines() for c in comandos]
+    assert saidas == [["docs/regras/entrega em atraso.md:# Devolução por atraso"],
+                      ["docs/sem-titulo.md"]]
 
 
 def test_todo_caminho_pela_pasta_da_skill_existe_no_kit():
