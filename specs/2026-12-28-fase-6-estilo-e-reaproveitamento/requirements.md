@@ -166,6 +166,10 @@ As duas entram no `README.md` (o mapa das pastas e "Começar") e na tabela "Em v
   Descartados: esperar essa pessoa, que pararia a fase e as que dependem dela; e usar um código que não é só dele.
   "De um mesmo autor" se conferiu pelo aviso de copyright; outras pessoas também mexeram nesses arquivos.
 
+**Do autor do kit, nesta conversa, em 2026-12-31:**
+- o lugar do texto na docstring longa é estilo ou formatação pura: "A", a opção "é estilo". A skill pode propor
+  regras assim, e o usuário diz sim ou não a cada uma. Descartado: tratá-las como formatação, fora das propostas.
+
 **Do agente, a aprovar com a spec:**
 - **A extensão do arquivo no gancho.** Descartado: uma lista de pastas por projeto no `golem.toml`, que
   pediria a um iniciante configurar o que a extensão já diz.

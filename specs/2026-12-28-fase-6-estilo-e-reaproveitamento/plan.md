@@ -62,11 +62,11 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 ## G5 — A verificação e o registro
 
 - [x] Os 3 programas do autor do kit, perguntados a ele: não há, e a M2 mudou (ver a tabela abaixo).
-- [x] Os comandos do `validation.md`, com a saída colada, e as rodadas L1 a L5, M1 a M3 (a M2, com um ponto a decidir).
+- [x] Os comandos do `validation.md`, com a saída colada, e as rodadas L1 a L5, M1 a M3.
 - [x] **Quem muda, varre:** as contagens e os textos antigos nos documentos, nas skills e nos agentes.
 - [x] As lições que a fase ensinar, pela skill `licao`: `o-numero-da-regra-que-saiu-nao-serve-a-outra` e
   `a-linha-certa-do-exemplo-nao-prova-a-regra`.
-- [x] O guardião sobre o diff inteiro, e as correções dele.
+- [ ] O guardião sobre o diff inteiro, e as correções dele. Feito até `87856ec`; de novo no head final.
 
 ## Alterações de escopo durante a fase
 
@@ -76,8 +76,9 @@ O G3 é só de texto, mas muda o que se grava no projeto do usuário: vai pelo c
 | 2026-12-29 | a skill `estilo` também põe de volta uma regra que saiu | sem isso, o "como desfazer" do R1 não tinha caminho | o agente (detalhe de implementação) |
 | 2026-12-30 | a M2 roda em três programas de código aberto, e o "é o meu jeito?" fica para a primeira pessoa com código próprio | o autor do kit não tem três programas seus | o autor do kit: "Dividir a prova em duas (Recomendado)" |
 | 2026-12-30 | a `estilo` confere cada afirmação da regra, com casos listados, só nos arquivos apontados, e mostra a contagem na pergunta | a M2 achou uma regra que o código contradizia e outra contada por alto | o agente (detalhe de implementação) |
+| 2026-12-31 | a arrumação da docstring conta como estilo | a definição de formatação pura deixava dúvida | o autor do kit: "A" |
 
 ## Estado para a retomada
 
-A spec foi aprovada em 2026-12-29. A branch parte de `b7b33f2`. O G1 ao G4 estão feitos. Do G5, faltam
-a resposta sobre o critério 3 da M2 e a `validar-fase`.
+A spec foi aprovada em 2026-12-29. A branch parte de `b7b33f2`. O G1 ao G4 estão feitos. Do G5, falta
+o guardião no head final; depois, o merge, pelo PEDIDO à GER.

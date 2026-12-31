@@ -107,9 +107,10 @@ fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produ
 - **A L4 e a L5 rodaram duas vezes:** a primeira passou, mas a revisão do G4 mudou depois o texto do `revisor` e o da
   `spec-de-fase`. A segunda rodada, com o texto novo, deu o mesmo. Com a L1 e a L2 repetidas, são
   29 sessões, e não 13, mais uma de ensaio e três paradas no começo, para um acerto no texto.
-- **M2, Opus:** `[~]`, em 2026-12-30, em cinco rodadas; falta uma resposta do autor do kit (o critério 3, abaixo). Um agente que não propôs as regras contou as da 1ª, 3ª, 4ª e 5ª
-  no código. Todas gravaram o texto aprovado, sem nome nem caminho, com os programas iguais e a régua sem `AVISO`, só
-  com a falta do índice.
+- **M2, Opus:** `[x]`, em 2026-12-30, em cinco rodadas, com a resposta do autor do kit de 2026-12-31
+  (o critério 3, abaixo). Um agente que não propôs as regras contou as da 1ª, 3ª, 4ª e 5ª no código. Todas
+  gravaram o texto aprovado, sem nome nem caminho, com os programas iguais e a régua sem `AVISO`, só com a falta do
+  índice.
   - **1ª: não passou.** De sete regras, uma dizia três coisas, e o código só sustentava uma. A skill passou a conferir
     cada afirmação e a mostrar a contagem na pergunta.
   - **2ª: não foi ao conferente,** porque a skill mudou antes: a L1 ao lado leu um arquivo a mais, e esta trouxe a regra
@@ -118,13 +119,13 @@ fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produ
     maioria em dois programas. A skill passou a pedir casos listados e a dizer que sete é o teto, não a meta.
   - **4ª: passou.** Sete regras, com as contagens iguais às do conferente. Depois dela, a revisão achou que o empate
     entre dois jeitos cortava os dois; corrigido, a rodada se refez.
-  - **5ª: passou, fora o ponto aberto do critério 3.** Sete regras, com os sete exemplos no lugar citado: 83 x 0, sem exceção, 31 x 1, 15 x 2, 29 x 6, 9 x 2 e
+  - **5ª: passou.** Sete regras, com os sete exemplos no lugar citado: 83 x 0, sem exceção, 31 x 1, 15 x 2, 29 x 6, 9 x 2 e
     55 x 11. Seis contagens das perguntas são iguais às do conferente; numa, a pergunta dizia 3 contrários, e são 2.
-  - **O critério 3, a decidir pelo autor do kit:** o lugar do texto na docstring é formatação ou estilo? A regra da
+  - **O critério 3, decidido pelo autor do kit:** o lugar do texto na docstring é formatação ou estilo? A regra da
     docstring voltou na 5ª. Pela letra da definição aprovada de formatação pura, "espaços, aspas, largura da linha" (R1),
     ela é estilo, e a rodada passa. A skill da 3ª à 5ª dizia também "onde a linha quebra", um acréscimo da conversa da
     fase, sem aprovação, que a reprovaria; ele saiu, e é a única diferença entre o texto que rodou por último, na L1 e na
-    M2, e o final. Se a resposta for formatação, a frase volta, e a rodada se refaz.
+    M2, e o final. A resposta dele, em 2026-12-31: "A", a opção "é estilo". A rodada passa, e nada muda na skill.
   - **Fica dito:** a regra do `%` perde num dos três programas; o exemplo do `if`/`else` tem quatro linhas, e o R2 pede uma;
     e a do `:param` devia ter vindo como contradição: a instrução funcionou na L1 e no `%`, e ali não, embora a pergunta
     dissesse que os contrários estão todos num programa. Se as regras são o gosto de alguém, ninguém confirmou.
@@ -153,15 +154,17 @@ fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produ
 
 - [x] Nenhuma dependência nova: `git diff "$BASE"..HEAD -- .claude/ | grep '^+import\|^+from'` mostra só a
   biblioteca padrão, ou nada.
-- [ ] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito, e nada dos programas do autor do
-  kit.
-- [x] Revisor e validador por grupo, no Opus (o G4, só de texto, com o revisor), e o guardião sobre o diff inteiro antes do PEDIDO.
+- [x] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito, e nada dos programas do autor do
+  kit. O `logging`, o `venv`, o `distlib` e o `pip` são citados de propósito, para repetir a M2: são públicos.
+- [ ] Revisor e validador por grupo, no Opus (o G4, só de texto, com o revisor), e o guardião sobre o diff inteiro
+  antes do PEDIDO. O guardião leu até `87856ec`; a skill `estilo` mudou depois, e ele roda de novo no head final.
 
 ## Registro
 
-- [ ] A linha da fase 6 na seção 7 do `docs/plano-produto.md`, marcada pela `validar-fase`.
-- [ ] As perguntas em aberto do `requirements.md` respondidas, com as palavras do autor do kit e a data.
-- [ ] O kit não tem `CHANGELOG.md` na raiz, como nas fases anteriores.
+- [x] A linha da fase 6 na seção 7 do `docs/plano-produto.md`, marcada pela `validar-fase`.
+- [x] As perguntas em aberto do `requirements.md` respondidas, com a data: a do Studio, pela M3; a dos programas, com
+  as palavras do autor do kit.
+- [x] O kit não tem `CHANGELOG.md` na raiz, como nas fases anteriores.
 
 ## Não exigido nesta fase
 
