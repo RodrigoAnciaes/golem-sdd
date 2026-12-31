@@ -15,6 +15,13 @@ licoes:
     gatilho: "uma skill ou um agente que tira uma regra geral de exemplos, ou a prova dela só com código escrito para o teste"
     gatilhos: ["\\.claude/skills/estilo/"]
     arquivo: docs/licoes/a-linha-certa-do-exemplo-nao-prova-a-regra.md
+  a-permissao-do-teste-esconde-o-que-o-agente-faria:
+    area: "processo"
+    tipo: "erro-de-diagnostico"
+    data: "2026-12-31"
+    gatilho: "medir, com o claude -p e uma lista de ferramentas permitidas, quantos documentos o agente abre"
+    gatilhos: ["--allowed-?tools\\b"]
+    arquivo: docs/licoes/a-permissao-do-teste-esconde-o-que-o-agente-faria.md
   a-regra-de-area-chega-sem-a-introducao-do-arquivo:
     area: "processo"
     tipo: "premissa-falsa"
@@ -148,4 +155,4 @@ licoes:
     gatilho: "um teste manual da skill diagnostico: abrir o Claude Code com o LOCALAPPDATA numa pasta vazia, para ver o caminho de uma máquina sem Python"
     gatilhos: ["\\bLOCALAPPDATA=\\S", "\\$env:LOCALAPPDATA\\s*=", "\\bwinpty\\b"]
     arquivo: docs/licoes/trocar-o-localappdata-nao-esconde-o-python-do-agente.md
-total: 21
+total: 22

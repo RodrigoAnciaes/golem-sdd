@@ -7,7 +7,7 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 # Abrir uma conversa
 
 **Lê:** `git status` e `git log`, o registro da conversa gerente (GER) se houver, o roadmap pela
-busca, e **só então** o documento que a tarefa pedir.
+busca, os títulos da `docs/`, e **só então** o documento que a tarefa pedir.
 **Escreve:** nada. Esta skill não altera arquivo nenhum.
 **Decide:** qual é a tarefa de hoje e quais documentos ela exige. Para e pergunta se os registros e
 o estado do git não concordarem.
@@ -40,14 +40,21 @@ uma fase está na `main` e o log não mostra o merge; ou o `git status` traz arq
 não menciona. Arquivo alheio na árvore pode ser **outra conversa trabalhando no mesmo diretório**:
 nesse caso, commit por caminho explícito e nada de `git add -A`.
 
-## 2. A fase de hoje
+## 2. A fase de hoje e o que já está escrito
 
 ```bash
 grep -n "^## Fase\|\[~\]" specs/roadmap.md   # a fila e o que está em andamento
 ls -d specs/*/                               # quais fases já têm spec
+grep -rm1 '^# ' --include='*.md' --exclude-dir=licoes docs      # o índice: o título de cada documento
+grep -rL '^# ' --include='*.md' --exclude-dir=licoes docs       # os sem título: julgue pelo nome
 ```
 
-Não leia o `specs/roadmap.md` inteiro para isso. Ele é para quando você precisa do **porquê** de uma
+**Leia o índice inteiro, sem filtrar por palavra,** antes de escolher o que abrir na `docs/`: a busca por palavra não
+acha o documento que diz a mesma coisa com outras palavras. **Abra um por vez, a começar pelo título mais próximo do
+assunto,** e outro só se o que você leu mandar a ele ou não responder: título parecido não é motivo para abrir. Num
+documento longo, veja antes as seções (`grep -n '^##* ' <arquivo>`) e leia só a que interessa.
+
+Não leia o `specs/roadmap.md` inteiro para saber a fase. Ele é para quando você precisa do **porquê** de uma
 fase estar onde está.
 
 Se a tarefa já tem spec, o que vale é `specs/AAAA-MM-DD-<fase>/`: `requirements.md` primeiro,
@@ -62,7 +69,8 @@ Não leia esta tabela inteira: ache a sua linha.
 | **entender o repositório pela primeira vez** | `README.md`, `specs/mission.md` | o resto |
 | **escrever ou revisar spec** | `specs/mission.md`, a spec da fase | comandos, deploy |
 | **mexer em código** | o `README.md` da pasta, `specs/tech-stack.md` | roadmap |
-| **decidir stack ou dependência** | `specs/tech-stack.md`, `docs/adr/` | o resto |
+| **decidir stack ou dependência** | `specs/tech-stack.md` e, pelo índice, os ADRs do assunto | os outros ADRs |
+| **seguir uma regra ou um guia do projeto** | pelo índice, os documentos do assunto | o resto da `docs/` |
 | **rodar teste** | a seção "Comandos reais" do `AGENTS.md` (o comando literal mora só ali) | specs de fase |
 | **coordenar ou pedir merge** | `docs/operacao-das-conversas.md` | specs de fase |
 
