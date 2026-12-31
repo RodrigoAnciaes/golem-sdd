@@ -646,7 +646,7 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
 | **5. Como o kit fala com o usuário** (feita: validada em 2026-12-26, branch `fase-5-como-o-kit-fala`, spec em `specs/2026-12-26-fase-5-como-o-kit-fala/`; decisões 10, 12, 16, 17 e 19) | a pergunta das respostas com emojis (a chave `emojis`), gravada na configuração do Golem central, que vale em todos os projetos (decisão 12); os links de todo documento criado ou mudado; toda mudança se explica, com o antes, o depois e como desfazer (T2); o resumo em palavras simples antes de gravar (T3); a linha da etapa (P1) e reler a etapa (P2); e a forma fixa das perguntas da `iniciar-sdd` (decisão 16) | — | M | feita; o "pronto" está no `validation.md` da fase (a escolha dos emojis chega ao projeto e às respostas; o registro pergunta o nome em texto e o resto numa caixa só; a `configurar` mostra o antes e o depois; provado com o Claude, L1 a L4) |
 | **Correção: o texto longo do gancho** (sem número; feita: validada em 2026-12-28, branch `correcao-texto-longo-do-gancho`, spec em `specs/2026-12-28-correcao-texto-longo-do-gancho/`; decisão 20) | quando o que o gancho entrega numa ação passa de 10.000 bytes, o texto abre com um aviso que manda o agente ler o arquivo com o texto inteiro, com a contagem de regras e lições. O texto continua cortado, pelo próprio agente (o Claude Code acima de 10.000 caracteres, o Codex acima de uns 2.500 tokens): o que acaba é a perda em silêncio | — | P | feita; o "pronto" está no `validation.md` da correção (num projeto com 14 regras de área e uma lição, tudo acima do limite, o Haiku, o Sonnet e o Opus abriram o arquivo salvo e cumpriram a última regra e a lição, em seis sessões) |
 | **6. Estilo e reaproveitamento** (antes: 3; dividida em 2026-12-29, decisão 21; feita: validada em 2026-12-31, branch `fase-6-estilo-e-reaproveitamento`, spec em `specs/2026-12-28-fase-6-estilo-e-reaproveitamento/`; decisões 22 e 23) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; e, nas regras de estilo, a separação entre gosto e risco. O estilo aprovado vale só no projeto em que foi aprovado, até a 6d | 5, 6 | M | feita; o "pronto" está no `validation.md` da fase (com 3 programas reais de código aberto, com a mesma pessoa no aviso de copyright, as regras saem com exemplos do código deles e se repetem nele, e o revisor acusa um módulo duplicado de propósito); que as regras são o jeito de quem escreveu fica para quando acontecer (decisão 23) |
-| **6b. O índice da documentação do projeto** (nova; decisão 15) | o índice da `docs/` do projeto, gerado e conferido pela régua, com o mecanismo do catálogo da fase 6 (o terceiro uso, depois das lições e do catálogo); o índice dos ADRs; a `iniciar-conversa` abrindo a documentação e os ADRs pelo índice, e não pela pasta; e a linha da documentação do projeto na tabela da decisão 13 | — | P–M (a conferir) | a definir na spec da fase |
+| **6b. O índice da documentação do projeto** (nova; decisões 15 e 24; feita: validada em 2026-12-31, branch `fase-6b-indice-da-documentacao`, spec em `specs/2026-12-31-fase-6b-indice-da-documentacao/`) | o índice da `docs/` do projeto, com os ADRs, listado na hora pela `iniciar-conversa` (decisão 24), sem arquivo novo; a conversa abre só os documentos que o título apontar, e não a pasta; e a linha da documentação do projeto e dos ADRs na tabela da decisão 13 | — | P | feita; o "pronto" está no `validation.md` da fase (num projeto de 210 documentos, o Haiku, o Sonnet e o Opus acharam a regra completa em seis sessões, uma delas com o kit instalado como plugin, com no máximo 8 documentos abertos; o Haiku e o Sonnet disseram qual ADR vale em outras três, com no máximo 3 ADRs abertos) |
 | **6c. Os limites do usuário** (nova, saída da 6; decisão 21) | a chave `riscos = "avisar" \| "perguntar"`; os combinados (o `deny` de permissão a avaliar); e a lição contada ao usuário. Depende da 6, que separa o risco do gosto | — | P–M (estimativa) | a definir na spec da fase |
 | **6d. O estilo geral** (nova, saída da 6; decisões 11 e 21) | no Golem central, o estilo em dois níveis: o do projeto e o geral, que só recebe uma regra com o ok do usuário e sem citar o projeto. Depende da 6 | 5 | P–M (estimativa) | a definir na spec da fase |
 | **7. Instalação fácil** (antes: 4; só o acabamento, porque a base do plugin vai para a fase 3) | o `/golem:comecar`, o `diagnostico` completo (a fase 0 entrega só a parte do Python), o guia do primeiro dia, o "onde está tudo?" (T1), a escolha das lições que o kit entrega (decisão 6) e, no fim da fase, a primeira release: um zip com o plugin, que se instala de uma pasta local, sem GitHub (decisão 12) | 7, 9 | M | uma pessoa sem o kit instala e começa a primeira spec seguindo só o guia do primeiro dia, num Windows sem Python instalado de antemão; o critério da release com zip fica para a spec da fase 7 (decisão 12) |
@@ -876,6 +876,7 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
       | as regras de área | uma por lição que vira regra de área | o gancho lê o arquivo na hora |
       | o registro dos jogos | um jogo por registro | a tabela, lida na hora (fase 3) |
       | o catálogo | uma peça por reaproveitamento | nasce com busca, na fase 6 |
+      | a documentação do projeto e os ADRs | um arquivo por assunto ou por decisão | os títulos, lidos na hora (fase 6b, decisão 24) |
       | as specs | uma pasta por fase | a ordem de leitura abre só a pasta da fase |
       | o `AGENTS.md` | regras e combinados | o teto medido (a linha `agents_teto`); a busca na hora, se o teto não bastar |
 
@@ -911,7 +912,7 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
     ter que ler a documentação toda". A resposta foi não: a tabela da decisão 13 não traz a
     documentação livre do projeto (o design, as mecânicas, os guias) nem os ADRs, e a
     `iniciar-conversa` abre a `docs/adr/` inteira para decidir stack
-    (`.claude/skills/iniciar-conversa/SKILL.md:65`). Ao cartão (A: uma fase 6b logo depois da 6,
+    (`.claude/skills/iniciar-conversa/SKILL.md:65`, em `9fd8ae1`). Ao cartão (A: uma fase 6b logo depois da 6,
     recomendada; B: dentro da 6; C: dentro da 8; D: não mudar nada), as palavras dele: "A: fase 6b
     (Recomendado)" (2026-12-11). O motivo: a 6b reusa o mecanismo do catálogo, que a fase 6 cria;
     este é o terceiro uso, depois do índice das lições e do catálogo, a partir do qual a regra 10
@@ -1026,6 +1027,24 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
     A mesma prova trouxe outra pergunta, respondida em 2026-12-31: a arrumação de uma docstring longa é estilo ou
     formatação pura? As palavras dele: "A", a opção "é estilo". A `estilo` pode propor regras assim, e o usuário
     diz sim ou não a cada uma. Descartada: tratá-las como formatação, fora das propostas.
+24. **O índice da documentação sai na hora, em 2026-12-31.** O roteiro pedia, para a fase 6b, um índice gerado e
+    conferido pela régua. A conversa da fase levou a ele, com a spec, três opções: A, a lista feita na hora
+    (recomendada); B, o arquivo gerado, como no roteiro; C, não mudar nada. As palavras dele: "Aprovo a A"
+    (2026-12-31).
+
+    O que ele leu no pedido de aprovação:
+    - **A:** está sempre em dia, funciona sem Python e é fácil de desfazer; custa umas dez linhas na skill e um
+      teste;
+    - **B:** traz os mesmos títulos, mas envelhece a cada documento novo até alguém gerar de novo, e precisa de
+      Python;
+    - **C:** defensável, porque num projeto comum o kit já resolve; o risco do projeto grande continua;
+    - **a decisão 15:** o motivo técnico dela, o de reusar o mecanismo do catálogo, deixa de valer;
+    - **fora da fase:** num pedido direto que contraria um ADR, sem a `iniciar-conversa`, o Haiku não o viu em
+      nenhuma de 5 sessões, no projeto grande.
+
+    A leitura da fase, na spec que ele aprovou (`specs/2026-12-31-fase-6b-indice-da-documentacao/requirements.md`,
+    com a medição): a documentação de um projeto é documento vivo, e a decisão 13 põe a busca na hora nesse caso;
+    e não há peça comum a criar entre as lições, o catálogo e este índice.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes
