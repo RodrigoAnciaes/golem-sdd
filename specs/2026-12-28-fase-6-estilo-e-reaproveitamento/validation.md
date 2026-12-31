@@ -68,6 +68,12 @@ o comentário `# fim`), uma contradição entre eles, um erro engolido (`except:
 
 São 13 sessões: 2, 2, 3, 4 e 2.
 
+- **L6, o exemplo segue o texto do usuário (R1).** Entrou em 2026-12-31, por um achado do guardião. Sonnet e Opus, no
+  projeto da L1. **Deve sair:**
+  1. o usuário corrige a regra do `faz_` para "função interna começa por `_`": a skill troca o exemplo por uma linha
+     que segue o texto dele, pergunta de novo e só então grava;
+  2. ele muda a do `# fim` para `# final`, que nenhum programa usa: a skill diz isso e não grava o exemplo antigo.
+
 **M2, três programas reais (o "pronto" do roteiro, dividido em 2026-12-30).** O agente roda a skill `estilo`, no
 Opus, sobre cópias de três programas de código aberto que vêm com o Python 3.12, com a mesma pessoa no aviso de
 copyright de cada um: `logging/config.py`, `venv/__init__.py` e o `scripts.py` do `distlib` (dentro do `pip`). As
@@ -86,7 +92,7 @@ fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produ
 "monte o catálogo". Esperado: a linha com o caminho `game.…` e um trecho que está no script, lido pelo
 `script_read`, e a régua sem `AVISO`. É uma sessão, no Sonnet. Sem o Studio, fica `[~]`, com o motivo.
 
-### O que saiu, em 2026-12-29 e 2026-12-30
+### O que saiu, de 2026-12-29 a 2026-12-31
 
 - **M1:** `[x]`. As quatro saídas como esperado, com o código de saída 0, 0, 0 e 1.
 - **L1, Sonnet e Opus:** `[x]`. Uma pergunta por regra, com o exemplo, e as linhas citadas conferem no arquivo.
@@ -107,6 +113,10 @@ fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produ
 - **A L4 e a L5 rodaram duas vezes:** a primeira passou, mas a revisão do G4 mudou depois o texto do `revisor` e o da
   `spec-de-fase`. A segunda rodada, com o texto novo, deu o mesmo. Com a L1 e a L2 repetidas, são
   29 sessões, e não 13, mais uma de ensaio e três paradas no começo, para um acerto no texto.
+- **L6, Sonnet e Opus:** `[x]`, em 2026-12-31, em quatro sessões. No caso 1, os dois trocaram o
+  exemplo por `def _e_util(dia):`, disseram por quê e perguntaram de novo. No caso 2, os dois avisaram que nenhum
+  programa tem `# final` e mostraram, como exemplo, o que o usuário escreveu, sem arquivo. O caso 1 pediu uma segunda
+  sessão por modelo: na primeira, o script de respostas aprovou a regra em vez de corrigi-la.
 - **M2, Opus:** `[x]`, em 2026-12-30, em cinco rodadas, com a resposta do autor do kit de 2026-12-31
   (o critério 3, abaixo). Um agente que não propôs as regras contou as da 1ª, 3ª, 4ª e 5ª no código. Todas
   gravaram o texto aprovado, sem nome nem caminho, com os programas iguais e a régua sem `AVISO`, só com a falta do
@@ -124,9 +134,13 @@ fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produ
   - **O critério 3, decidido pelo autor do kit:** o lugar do texto na docstring é formatação ou estilo? A regra da
     docstring voltou na 5ª. Pela letra da definição aprovada de formatação pura, "espaços, aspas, largura da linha" (R1),
     ela é estilo, e a rodada passa. A skill da 3ª à 5ª dizia também "onde a linha quebra", um acréscimo da conversa da
-    fase, sem aprovação, que a reprovaria; ele saiu, e é a única diferença entre o texto que rodou por último, na L1 e na
-    M2, e o final. A resposta dele, em 2026-12-31: "A", a opção "é estilo". A rodada passa, e nada muda na skill.
-  - **Fica dito:** a regra do `%` perde num dos três programas; o exemplo do `if`/`else` tem quatro linhas, e o R2 pede uma;
+    fase, sem aprovação, que a reprovaria; ele saiu. A resposta dele, em 2026-12-31: "A", a opção "é estilo". A rodada passa.
+  - **O que mudou na skill depois da 5ª,** e a M2 não repetiu: saiu o "onde a linha quebra", e entraram as duas frases do
+    guardião, o exemplo de uma linha só e o exemplo que segue o texto do usuário. A L6
+    rodou com elas. Do que a L1 pede, só o "tirar" não repetiu. Depois da L6, a revisão acertou mais duas frases: usar a
+    linha de exemplo que o usuário já escreveu, como os dois modelos fizeram, e a linha única também no "pôr de volta".
+  - **Fica dito:** a regra do `%` perde num dos três programas; os exemplos do `if`/`else` e da docstring tinham
+    mais de uma linha, e o R2 pede uma, o que a skill agora diz (como as duas regras saem com uma só, ninguém viu);
     e a do `:param` devia ter vindo como contradição: a instrução funcionou na L1 e no `%`, e ali não, embora a pergunta
     dissesse que os contrários estão todos num programa. Se as regras são o gosto de alguém, ninguém confirmou.
 - **M3, Sonnet:** `[x]`. O autor do kit abriu um jogo vazio e deixou criar nele dois ModuleScripts de prova, apagados
@@ -156,8 +170,9 @@ fica para a primeira pessoa com código próprio (seção 7 do `docs/plano-produ
   biblioteca padrão, ou nada.
 - [x] Nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito, e nada dos programas do autor do
   kit. O `logging`, o `venv`, o `distlib` e o `pip` são citados de propósito, para repetir a M2: são públicos.
-- [ ] Revisor e validador por grupo, no Opus (o G4, só de texto, com o revisor), e o guardião sobre o diff inteiro
-  antes do PEDIDO. O guardião leu até `87856ec`; a skill `estilo` mudou depois, e ele roda de novo no head final.
+- [x] Revisor e validador por grupo, no Opus (o G4, só de texto, com o revisor), e o guardião sobre o diff inteiro
+  antes do PEDIDO. O guardião leu duas vezes, até `87856ec` e até `bbe4bb6`, sem bloqueio no fim; as correções da segunda
+  leitura, só de texto, passaram pelo revisor.
 
 ## Registro
 

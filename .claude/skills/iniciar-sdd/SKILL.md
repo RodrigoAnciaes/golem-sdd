@@ -243,7 +243,8 @@ fi
   `---`. Se disser "diferente do modelo" (um projeto vivo, com os comandos já preenchidos), mostre
   a diferença entre o bloco e o do Roblox e pergunte antes de trocar.
 - Se o projeto já tinha um `specs/tech-stack.md` ou um `docs/regras-de-area.md`, o `cp -n` não os
-  troca: mostre a diferença para o do Roblox e proponha juntar à mão.
+  troca: mostre a diferença para o do Roblox e proponha juntar à mão. As regras de área que entram levam os
+  números a partir do maior do arquivo mais um: a régua recusa número repetido.
 - O `git add` do passo 7 leva também o `docs/regras-de-area.md`.
 
 ## 6. Registrar e ligar

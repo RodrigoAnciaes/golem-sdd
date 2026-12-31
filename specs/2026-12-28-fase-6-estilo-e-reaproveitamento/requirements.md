@@ -36,7 +36,8 @@ dividiu em duas (ver "Decisões").
 - **Cada afirmação da regra se confere no código:** a parte com poucos casos, ou sem os contrários em minoria, sai
   do texto antes da pergunta. Quando um programa segue um jeito e outro, o outro, é contradição, mesmo no
   empate. A conta é de casos listados, só nos arquivos apontados, e sete é o teto, não a meta. O texto que o
-  próprio usuário escreve não passa por essa conta.
+  próprio usuário escreve não passa por essa conta, e o exemplo tem de seguir esse texto: a skill troca o que não
+  segue e pergunta de novo.
 - **Gosto separado de risco.** O que quebra ou abre uma brecha (uma senha no código, um erro engolido) nunca
   vira regra de estilo. A skill diz o risco e o porquê, uma linha cada, no fim, sem mexer nos programas.
 - **Formatação pura** (espaços, aspas, largura da linha) não vira regra. Se o projeto já tem um formatador
@@ -235,7 +236,7 @@ do `validation.md`). O `script_read` e o `script_search` já são ferramentas do
 
 Nenhum dinheiro. A validação usa 15 sessões do Claude (13 das rodadas L1 a L5, uma da M2 e uma da M3), no limite
 de uso do autor do kit, com o token de teste. Se uma correção pedir, a rodada que falhou se refaz.
-Foram 35 (29, cinco da M2 e uma da M3), mais uma de ensaio e três paradas no começo.
+Foram 39 (29 da L1 à L5, quatro da L6, cinco da M2 e uma da M3), mais uma de ensaio e três paradas no começo.
 
 ## Perguntas em aberto
 

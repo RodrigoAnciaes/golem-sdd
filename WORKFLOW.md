@@ -188,7 +188,7 @@ fica em "Depois (não planejado)".
 | Skill | Quando |
 |---|---|
 | `licao` | um dos quatro motivos aconteceu: hipótese refutada por evidência, premissa do projeto falsa, defeito que custou mais de uma rodada, correção do usuário (regra 7). Formato em `docs/licoes/README.md` |
-| `estilo` | para o agente escrever do seu jeito: ela lê de 3 a 5 programas que você escolhe e propõe regras, e você aprova uma por uma. Também muda ou tira uma regra |
+| `estilo` | para o agente escrever do seu jeito: ela lê de 3 a 5 programas que você escolhe e propõe regras, e você aprova uma por uma. Também muda, tira ou põe de volta uma regra |
 | `catalogo` | para o agente usar o que você já tem: monta e põe em dia o `docs/catalogo.md`, uma linha por módulo que dá para reaproveitar |
 | `adr` | uma decisão técnica com alternativa real e consequência duradoura |
 | `changelog` | antes de fechar a fase |

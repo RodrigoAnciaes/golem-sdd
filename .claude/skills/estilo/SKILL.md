@@ -74,7 +74,7 @@ As de estilo são as que têm a linha `tipo: gosto`. As outras, como as de risco
 
 Antes da pergunta, escreva a regra no formato do passo 5 e confira:
 
-1. **a linha do exemplo** está no arquivo, no número que você cita;
+1. **o exemplo** é uma linha só, e está no arquivo, no número que você cita;
 2. **cada afirmação da regra**, uma por uma: conte os casos a favor e os que a contrariam, só nos arquivos que
    ele apontou. A busca leva o caminho de cada um, nunca a pasta: ela leria os vizinhos (no Studio, conte no
    texto do `script_read`). Fica só a que cumpre o passo 2 e tem os contrários em minoria; a outra sai do
@@ -100,9 +100,11 @@ a contagem só para ele conferir:
 - "É assim": grava;
 - "Não é regra": descarta;
 - ele também pode escrever a correção. Vale o texto dele, se não for risco (passo 2), com a mesma
-  conferência, mas sem a 2 nem a contagem: o que ele escreveu vale mais. Se for preciso mudar
-  uma palavra que seja, para caber ou para tirar um nome, pergunte de novo com o texto final. **O que se grava
-  é sempre o que ele leu e aprovou.**
+  conferência, mas sem a 2 nem a contagem: o que ele escreveu vale mais. **O exemplo tem de seguir o texto
+  dele:** se o de antes não segue, troque-o por uma linha dos programas que siga. Não há nenhuma? Diga isso e
+  use a que ele escreveu, ou peça uma a ele; ela se grava sem arquivo. Se mudar o exemplo ou uma palavra que seja, para
+  caber ou para tirar um nome, pergunte de novo com o texto final. **O que se grava é sempre o que ele leu e
+  aprovou.**
 
 **Quando os programas se contradizem**, a pergunta mostra os dois jeitos, também o que é minoria, cada um com
 o seu exemplo e a sua contagem, e os botões são os dois e "Nenhum é regra".
@@ -142,10 +144,11 @@ o texto aprovado, pergunte de novo. **Sem Python** (nenhum Python 3.8+ que rode,
 1. **Para mudar ou tirar,** leia as que têm `tipo: gosto`. Não há nenhuma? Diga isso e pare. Se ele não disse
    qual, pergunte, com o texto de cada uma, numerado, dentro da pergunta.
 2. **Tirar:** apague só o bloco dela, do `## Regra N` até o próximo título ou `---`.
-   **Mudar:** proponha o texto novo pelo passo 4, sem a conferência 2 nem a contagem, com o antes e o
-   depois na pergunta, e troque-o no lugar, com o mesmo número.
+   **Mudar:** proponha o texto novo pelo passo 4, sem a conferência 2 nem a contagem, com um exemplo que siga
+   o texto novo, como na correção, e com o antes e o depois na pergunta. Troque-o no lugar, com o mesmo número.
    **Pôr de volta:** grave, como regra nova, o texto que ele trouxer, pelos passos 3 a 5, mesmo que não haja
-   outra. Também sem a conferência 2 nem a contagem; e, sem o arquivo do exemplo no texto, sem a 1.
+   outra. Também sem a conferência 2 nem a contagem; e, sem o arquivo do exemplo no texto, não procure a
+   linha: basta que seja uma só.
 3. Não mexa nas outras, nem no número delas. Rode a régua do passo 5.
 
 ## 7. Fechar
