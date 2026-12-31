@@ -284,8 +284,8 @@ def bloco(c: dict, plugin: bool = False) -> str:
             if c["conversas"] == "uma" else "os papéis de `docs/operacao-das-conversas.md`."),
         "- **Gancho das lições:** " + (
             f"ligado, até {c['gancho_teto']} lições novas por ação." if c["gancho"] == "ligado"
-            else "desligado: antes de editar um arquivo ou rodar um comando, procure em "
-                 "`docs/licoes/` as lições que citam o nome dele."),
+            else "desligado: antes de editar ou rodar algo, procure o nome dele em `docs/licoes/` "
+                 "e leia o `docs/regras-de-area.md`, se existir."),
     ]
     if c.get("emojis") == "sim":
         linhas.append(

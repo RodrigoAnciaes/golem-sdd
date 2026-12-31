@@ -410,18 +410,24 @@ isso numa linha, e a escolha é dele.
 2. A skill lê só esses arquivos e propõe regras curtas. Cada regra traz um exemplo `arquivo:linha`
    do código dele, por exemplo: como nomeia, como organiza um ModuleScript, como trata erro, se
    usa `--!strict` e anotação de tipo, a língua dos comentários e o tamanho das funções.
-3. Ele aprova, corrige ou recusa **uma regra por vez**. O que for formatação pura vai para o
-   `stylua.toml` (o StyLua aplica sem gastar token); o que for lint, para o `selene.toml`.
+3. Ele aprova, corrige ou recusa **uma regra por vez**. Formatação pura não vira regra: se o projeto já
+   tem um formatador configurado, a skill propõe o ajuste nele. O StyLua e o Selene ficam para a fase
+   10, porque no jogo sem Rojo o código não está em arquivo para eles lerem.
 4. As regras aprovadas vão para o `docs/regras-de-area.md`, no formato que o gancho já entende:
-   um bloco `## Regra N — Título` com a linha `areas: codigo`. O gancho entrega cada bloco inteiro,
-   uma vez por agente, a quem toca a área (`licoes_relevantes.py`, `regras_para`). Não há peça
-   nova.
-5. O revisor passa a tratar como achado "importante" o código fora do estilo aprovado.
+   um bloco `## Regra N — Título` com a linha `areas: codigo` e, logo abaixo, `tipo: gosto`, que separa
+   o estilo do risco. O gancho entrega cada bloco inteiro, uma vez por agente, a quem edita um arquivo de
+   código, em qualquer pasta (`licoes_relevantes.py`, `regras_para`), com uma frase que diz o que fazer com
+   o gosto. Na receita padrão, cabem até 7 dessas regras, de até 350 bytes cada, antes do corte do
+   gancho; acima dele, o texto abre com o aviso que manda ler o arquivo inteiro.
+5. O revisor trata como achado "importante" o código fora do estilo que o agente escreveu por conta
+   própria, e como "menor" o que o usuário pediu diferente (decisão 22).
 
 **Preferir o que já existe** (melhoria 6):
 - Um `docs/catalogo.md`: uma linha por módulo reaproveitável, com o caminho no projeto ou na
   pasta de biblioteca pessoal dele, o que faz e a interface.
-- Ele se monta com uma skill que lê o cabeçalho dos módulos e propõe as linhas, e ele aprova.
+- Ele se monta com uma skill que lê o cabeçalho dos módulos e propõe as linhas, e ele aprova. A régua
+  avisa, sem reprovar, da linha que envelheceu. No jogo sem Rojo, a skill lê o Studio aberto, e a régua não
+  tem como avisar (decisão 22).
 - A entrevista ganha a pergunta "qual programa seu já resolve parte disso?", e cada grupo do
   `plan.md` diz o que reaproveita.
 - Criar um módulo novo quando o catálogo tem um parecido exige uma linha de justificativa na spec.
@@ -526,7 +532,7 @@ reconferidos em 2026-11-15.
   Studio MCP, com os serviços do place (`game.ServerScriptService` e os outros) no `POR_CAMINHO`;
   as ferramentas de leitura do Studio MCP no `tools:` do revisor e do validador; e o guia
   `docs/guia-roblox.md`;
-- **na migração:** `.luau` e `default.project.json` no `POR_CAMINHO`; `rojo`, `argon`, `selene`,
+- **na migração:** `default.project.json` no `POR_CAMINHO` (o `.luau` já acende desde a fase 6); `rojo`, `argon`, `selene`,
   `stylua` e `wally` no `POR_COMANDO`; o framework de teste no lugar do executor.
 
 **O kit fora de um repositório JS ou Python.** O método não depende da linguagem. Só o ferramental
@@ -623,6 +629,10 @@ de modo que só os projetos com `sim` na coluna `Roblox` do registro recebam as 
 Entra no roteiro quando uma lição do Roblox aparecer de fato num projeto sem Roblox. Até lá, vale o
 aviso da fase 4c na `licao`.
 
+**Fica para quando acontecer** (decisão 23): na primeira vez que uma pessoa com código próprio usar a
+`estilo`, perguntar a ela, de cada regra proposta, se é mesmo o jeito dela, e anotar aqui a contagem.
+Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
+
 | Fase | Entrega | Melhorias | Tamanho | Pronto quando |
 |---|---|---|---|---|
 | **0. O gancho acha o Python** (feita: validada em 2026-11-13, branch `fase-0-python`, spec em `specs/2026-11-12-fase-0-python/`) | a pergunta do Python com botões ("Você tem Python? Onde?"), numa versão mínima da skill de diagnóstico (em texto onde não houver botões); o `golem.local.toml` com a linha `python` (que entra no `.gitignore`), procurado também na pasta principal; o `gancho.sh` com a ordem nova (a linha `python`, o `.venv`, o PATH, os lugares do instalador oficial); o aviso de falha que sai uma vez, diz onde procurou, cita a lição e manda rodar o diagnóstico; e, quando nada é achado, o comando de instalação | 2 (o Python e o aviso) | P–M | numa máquina com o Python fora do PATH (só os atalhos da loja no PATH), o gancho o acha e entrega a lição; respondendo "Não" à pergunta do Python nessa máquina, a skill o acha e pergunta se usa; respondendo "Sim, e sei onde" com um caminho fora dos lugares de costume, a skill o grava e o gancho entrega a lição; com um `.venv` presente e a linha `python` apontando para outro Python, o gancho usa o da linha (a ordem); num worktree, o gancho acha o `golem.local.toml` da pasta principal; `git check-ignore golem.local.toml` confirma que ele fica fora do git; com a linha `python` apontando para um caminho que não roda e nenhum outro Python achado, o aviso diz que a linha `python` não roda; e o aviso de falha aparece uma vez por sessão, não a cada ação, citando a lição pelo id |
@@ -635,14 +645,14 @@ aviso da fase 4c na `licao`.
 | **4c. O núcleo fala "projeto"; o Roblox é um extra** (feita: validada em 2026-12-11, branch `fase-4c-nucleo-projeto`, spec em `specs/2026-12-11-fase-4c-nucleo-projeto/`; decisões 17 e 18) | o vocabulário do núcleo troca "jogo" por "projeto", também no disco: o `jogos.md` vira `projetos.md`, a pasta `jogos/` vira `projetos/`, a linha `jogos_para_terceiros` vira `projetos_para_terceiros` e "registrar um jogo" vira "registrar um projeto", no `golem.py`, na régua, no gancho, nas skills, no README e nos guias; "jogo", "place" e "Studio" ficam no extra Roblox (os modelos de `templates/roblox/`, o `docs/guia-roblox.md` e as lições do Roblox); a `iniciar-sdd` pergunta com botões, ao registrar, se o projeto é um jogo do Roblox, e o "sim" liga o extra e grava a marca no registro; sem migração (ninguém usa um central de verdade). A spec fez o inventário e deixou o Studio MCP do gancho e dos agentes nos arquivos do núcleo, em partes marcadas como "o extra Roblox", leitura que o autor do kit aceitou (decisão 18) | — | M | feita; o "pronto" está no `validation.md` da fase (o `central` cria o `projetos.md` e a `projetos/`; o `registrar --roblox` marca a coluna `Roblox`; a `iniciar-sdd` pergunta pelo Roblox e, com o "sim", faz o extra; provado com login na L1) |
 | **5. Como o kit fala com o usuário** (feita: validada em 2026-12-26, branch `fase-5-como-o-kit-fala`, spec em `specs/2026-12-26-fase-5-como-o-kit-fala/`; decisões 10, 12, 16, 17 e 19) | a pergunta das respostas com emojis (a chave `emojis`), gravada na configuração do Golem central, que vale em todos os projetos (decisão 12); os links de todo documento criado ou mudado; toda mudança se explica, com o antes, o depois e como desfazer (T2); o resumo em palavras simples antes de gravar (T3); a linha da etapa (P1) e reler a etapa (P2); e a forma fixa das perguntas da `iniciar-sdd` (decisão 16) | — | M | feita; o "pronto" está no `validation.md` da fase (a escolha dos emojis chega ao projeto e às respostas; o registro pergunta o nome em texto e o resto numa caixa só; a `configurar` mostra o antes e o depois; provado com o Claude, L1 a L4) |
 | **Correção: o texto longo do gancho** (sem número; feita: validada em 2026-12-28, branch `correcao-texto-longo-do-gancho`, spec em `specs/2026-12-28-correcao-texto-longo-do-gancho/`; decisão 20) | quando o que o gancho entrega numa ação passa de 10.000 bytes, o texto abre com um aviso que manda o agente ler o arquivo com o texto inteiro, com a contagem de regras e lições. O texto continua cortado, pelo próprio agente (o Claude Code acima de 10.000 caracteres, o Codex acima de uns 2.500 tokens): o que acaba é a perda em silêncio | — | P | feita; o "pronto" está no `validation.md` da correção (num projeto com 14 regras de área e uma lição, tudo acima do limite, o Haiku, o Sonnet e o Opus abriram o arquivo salvo e cumpriram a última regra e a lição, em seis sessões) |
-| **6. Estilo e reaproveitamento** (antes: 3; dividida em 2026-12-29, decisão 21) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; e, nas regras de estilo, a separação entre gosto e risco. O estilo aprovado vale só no projeto em que foi aprovado, até a 6d | 5, 6 | M | com 3 programas do usuário, as regras saem com exemplos do código dele, e o revisor acusa um módulo duplicado de propósito |
+| **6. Estilo e reaproveitamento** (antes: 3; dividida em 2026-12-29, decisão 21; feita: validada em 2026-12-31, branch `fase-6-estilo-e-reaproveitamento`, spec em `specs/2026-12-28-fase-6-estilo-e-reaproveitamento/`; decisões 22 e 23) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; e, nas regras de estilo, a separação entre gosto e risco. O estilo aprovado vale só no projeto em que foi aprovado, até a 6d | 5, 6 | M | feita; o "pronto" está no `validation.md` da fase (com 3 programas reais de código aberto, com a mesma pessoa no aviso de copyright, as regras saem com exemplos do código deles e se repetem nele, e o revisor acusa um módulo duplicado de propósito); que as regras são o jeito de quem escreveu fica para quando acontecer (decisão 23) |
 | **6b. O índice da documentação do projeto** (nova; decisão 15) | o índice da `docs/` do projeto, gerado e conferido pela régua, com o mecanismo do catálogo da fase 6 (o terceiro uso, depois das lições e do catálogo); o índice dos ADRs; a `iniciar-conversa` abrindo a documentação e os ADRs pelo índice, e não pela pasta; e a linha da documentação do projeto na tabela da decisão 13 | — | P–M (a conferir) | a definir na spec da fase |
 | **6c. Os limites do usuário** (nova, saída da 6; decisão 21) | a chave `riscos = "avisar" \| "perguntar"`; os combinados (o `deny` de permissão a avaliar); e a lição contada ao usuário. Depende da 6, que separa o risco do gosto | — | P–M (estimativa) | a definir na spec da fase |
 | **6d. O estilo geral** (nova, saída da 6; decisões 11 e 21) | no Golem central, o estilo em dois níveis: o do projeto e o geral, que só recebe uma regra com o ok do usuário e sem citar o projeto. Depende da 6 | 5 | P–M (estimativa) | a definir na spec da fase |
 | **7. Instalação fácil** (antes: 4; só o acabamento, porque a base do plugin vai para a fase 3) | o `/golem:comecar`, o `diagnostico` completo (a fase 0 entrega só a parte do Python), o guia do primeiro dia, o "onde está tudo?" (T1), a escolha das lições que o kit entrega (decisão 6) e, no fim da fase, a primeira release: um zip com o plugin, que se instala de uma pasta local, sem GitHub (decisão 12) | 7, 9 | M | uma pessoa sem o kit instala e começa a primeira spec seguindo só o guia do primeiro dia, num Windows sem Python instalado de antemão; o critério da release com zip fica para a spec da fase 7 (decisão 12) |
 | **8. Configuração completa e medidor** (antes: 5) | o esforço por papel, o `golem aplicar --conferir`, a página HTML de configuração (se a fase 1 mostrar que a conversa com botões não basta), o medidor e a busca uniforme no índice; a retrospectiva de três perguntas no fim da fase (decidida para esta fase em 2026-11-13: "Fase 5", o número antigo); e, candidatos, os cartões da conversa gerente para abrir as conversas de estratégia e de método | 8, 10, 12 | M | trocar a `receita` e rodar o `aplicar` muda o que a fase 1 gera, o `--conferir` acusa a divergência, e o medidor mostra o gasto por papel antes e depois |
 | **9. Produto** (antes: 6) | o formato das versões, as notas de versão (a primeira release, com o zip, sai no fim da fase 7; decisão 12), como atualizar, a página do kit, a paridade do Codex e a fonte dele depois do plugin | 11, 13 | M–G | um usuário atualiza de uma versão para a outra sem perder as lições nem a configuração |
-| **10. Migração para o Rojo** (antes: 7; depois da instalação, na posição que o retorno do primeiro usuário indicar; decisões 8 e 10) | a skill que guia a migração pelo `rojo syncback`; o `default.project.json`; o código no git; as áreas `.luau`, `default.project.json`, `rojo`, `argon`, `selene`, `stylua` e `wally` no gancho; e a troca do executor mínimo por um framework de teste | 4 | a conferir | a definir na spec da fase |
+| **10. Migração para o Rojo** (antes: 7; depois da instalação, na posição que o retorno do primeiro usuário indicar; decisões 8 e 10) | a skill que guia a migração pelo `rojo syncback`; o `default.project.json`; o código no git; as áreas `default.project.json`, `rojo`, `argon`, `selene`, `stylua` e `wally` no gancho; e a troca do executor mínimo por um framework de teste | 4 | a conferir | a definir na spec da fase |
 
 **Perguntas ao primeiro usuário.**
 - **Antes da fase 0:** se ele já tem Python instalado, e onde (o trabalho do Python é da fase 0).
@@ -989,6 +999,33 @@ aviso da fase 4c na `licao`.
     na pergunta: mais duas specs e dois merges, e, até a 6d, o estilo vale só no projeto em que foi
     aprovado. A consequência, que estava na proposta e não na pergunta: a parte da decisão 11 que põe
     o estilo em dois níveis fica adiada. Os tamanhos da 6c e da 6d são estimativa da conversa da fase.
+22. **O estilo e o catálogo da fase 6, em 2026-12-29.** Duas perguntas levadas pela conversa de estratégia,
+    com as palavras dele, as duas na opção recomendada:
+    - o que fazer com o código fora do estilo aprovado: "Depende de quem saiu (Recomendado)". O agente
+      corrige o próprio descuido; o que o usuário pediu diferente fica, com uma linha de aviso e três
+      saídas (corrigir, deixar assim, me explica). Descartadas: sempre avisar e deixar, com mais avisos; e
+      sempre corrigir, que desfaria um pedido dele;
+    - se o catálogo serve também ao jogo do Roblox sem Rojo: "Sim, atende os dois (Recomendado)". O agente
+      monta a lista lendo o Studio aberto, e o usuário aprova. O custo aceito: no jogo, a lista pode
+      envelhecer sem aviso. Descartada: só os projetos com o código em arquivos, com o jogo esperando a
+      migração para o Rojo.
+23. **A prova do estilo dividida em duas, em 2026-12-30.** O "pronto" da fase 6 pedia três programas do usuário, e
+    o autor do kit não tem três seus. À pergunta "Fase 6: como fechar a prova do estilo, já que você não tem 3
+    programas seus?", levada pela conversa de estratégia, as palavras dele: "Dividir a prova em duas
+    (Recomendado)". Como fica:
+    - agora, a skill roda em três programas reais de código aberto, de um mesmo autor, que já vêm com o Python, e
+      se confere que cada regra se repete no código. O autor se conferiu pelo aviso de copyright; outras
+      pessoas também mexeram nesses arquivos;
+    - depois, a primeira pessoa com código próprio que usar o kit diz se as regras são o jeito dela (seção 7,
+      "Fica para quando acontecer").
+
+    O risco, dito a ele na pergunta: a fase fecha sem ninguém ter confirmado que as regras acertam o gosto de
+    alguém. Descartadas: esperar essa pessoa, com a fase e as que dependem dela paradas; e usar um
+    código que não é só dele.
+
+    A mesma prova trouxe outra pergunta, respondida em 2026-12-31: a arrumação de uma docstring longa é estilo ou
+    formatação pura? As palavras dele: "A", a opção "é estilo". A `estilo` pode propor regras assim, e o usuário
+    diz sim ou não a cada uma. Descartada: tratá-las como formatação, fora das propostas.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes

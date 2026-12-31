@@ -62,8 +62,8 @@ uma vez e, abandonada no meio, a `main` continua funcionando. Falhou em um? Divi
 
 - **`requirements.md`**: o escopo, o fora de escopo, as decisões com a alternativa descartada, o
   contexto e o padrão a seguir no código.
-- **`plan.md`**: grupos numerados, cada um implementável e revisável sozinho; o último grupo é
-  sempre verificação.
+- **`plan.md`**: grupos numerados, cada um implementável e revisável sozinho, com o que ele
+  reaproveita do que já existe; o último grupo é sempre verificação.
 - **`validation.md`**: o contrato de merge. Cada critério é um comando com o resultado esperado ou
   um passo a passo (regra 4). Escrito **antes** de implementar: critério escrito depois só descreve
   o que o código já faz.
@@ -188,6 +188,8 @@ fica em "Depois (não planejado)".
 | Skill | Quando |
 |---|---|
 | `licao` | um dos quatro motivos aconteceu: hipótese refutada por evidência, premissa do projeto falsa, defeito que custou mais de uma rodada, correção do usuário (regra 7). Formato em `docs/licoes/README.md` |
+| `estilo` | para o agente escrever do seu jeito: ela lê de 3 a 5 programas que você escolhe e propõe regras, e você aprova uma por uma. Também muda, tira ou põe de volta uma regra |
+| `catalogo` | para o agente usar o que você já tem: monta e põe em dia o `docs/catalogo.md`, uma linha por módulo que dá para reaproveitar |
 | `adr` | uma decisão técnica com alternativa real e consequência duradoura |
 | `changelog` | antes de fechar a fase |
 | `auditar-specs` | de tempos em tempos: a distância entre o que as specs dizem e o que o código faz. Só relata; corrigir é decisão do usuário |

@@ -39,6 +39,31 @@ pelo `git diff` e pelo `plan.md`; se não der, diga o que faltou no começo do r
    documento ou num agente.
 6. **Testes:** o comportamento novo tem teste? Num defeito corrigido, há um teste que falharia sem
    a correção? O teste prova o que diz provar, ou passaria com o código errado?
+7. **O estilo e o reaproveitamento:** a seção abaixo.
+
+## O estilo e o reaproveitamento
+
+Vale para o código da entrega. O gancho não lhe entrega estas regras: abra você os arquivos, quando
+existem.
+
+- **`docs/regras-de-area.md`:** compare o código novo com as regras de `tipo: gosto`, o estilo que o
+  usuário aprovou.
+- **`docs/catalogo.md`:** para cada módulo ou função nova que outro código poderia chamar, procure um
+  parecido, pela palavra do que faz (`grep -i`). Sem catálogo, ou sem achar nele, procure no código do
+  projeto (num jogo do Roblox sem Rojo, pelo `script_grep`). Abra o que achou e compare o que os dois
+  fazem: nome diferente não prova que é novo, nem nome igual que é repetido.
+
+Antes de dar a gravidade, procure o pedido do usuário e o porquê na spec e no `plan.md` (a linha
+**Reaproveita:** do grupo e a tabela "Alterações de escopo"; no formato curto, a **Reaproveita:** do
+"Como fazer" e as Decisões, no `requirements.md`). Você não vê a conversa: o que não está escrito ali não
+foi pedido. Nestes casos, vale a gravidade desta tabela, e não a da seção "Gravidade".
+
+| O que você acha | Gravidade |
+|---|---|
+| código fora do estilo, que o agente escreveu por conta própria | importante |
+| código fora do estilo, com o pedido do usuário escrito | menor, com as três saídas para ele: corrigir, deixar assim, me explica |
+| módulo ou função nova que repete o que existe, sem o porquê escrito | importante, com o caminho do que já existe |
+| módulo ou função nova que repete o que existe, com o porquê escrito | não é achado |
 
 ## Código num place do Roblox Studio
 

@@ -9,7 +9,7 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 **Lê:** `specs/AAAA-MM-DD-<fase>/plan.md` e `requirements.md` primeiro; o código depois, só o que o
 grupo em execução toca.
 **Escreve:** o código da fase, e a **própria spec** quando a realidade a contradiz. Spec e código
-saem sincronizados ou a fase não fechou.
+saem sincronizados ou a fase não fechou. No fim, com o ok, as linhas novas do `docs/catalogo.md`.
 **Decide:** o detalhe de implementação, sozinha. Para e pergunta quando o plano não cobre um caso
 que o usuário final vê, quando aparece dependência nova ou quando a mudança toca uma fronteira com
 outro sistema ou outra equipe.
@@ -61,7 +61,9 @@ Na etapa 3, a linha leva a parte, com o nome dela, e o "Depois" muda:
    desligado e o índice envelhece. Armadilha registrada não se paga duas vezes. No Golem central
    (o modo plugin: o kit tem `.claude-plugin/plugin.json` e a raiz do projeto é outra pasta), busque
    também no acervo geral, `${GOLEM_CENTRAL:-$HOME/Golem}/docs/licoes/`, que vale para todo
-   projeto.
+   projeto. **Com o gancho desligado, ou sem Python,** leia também o `docs/regras-de-area.md`, se
+   existir: sem o gancho, ninguém entrega aquelas regras, nem o estilo que o usuário aprovou (as de
+   `tipo: gosto`: siga-as no que você escrever).
 5. Leia o bloco "Como o Golem trabalha aqui" do `AGENTS.md`: ele diz que revisão roda, quando, e
    se a implementação para a cada grupo. Sem o bloco (um `AGENTS.md` sem as marcas), rode
    `python3 "${CLAUDE_SKILL_DIR}/../../golem.py" aplicar`; sem Python, siga a receita `economico`
@@ -104,6 +106,11 @@ Na etapa 3, a linha leva a parte, com o nome dela, e o "Depois" muda:
   uma frente em andamento, à GER; o resto, uma linha em "Depois (não planejado)" do
   `specs/roadmap.md`, ou no lugar que `docs/operacao-das-conversas.md` indicar. Registre, siga a
   fase e cite o registro na mensagem final.
+- **O usuário pediu algo fora do estilo aprovado** (as regras de `tipo: gosto`)? Faça como ele pediu e
+  anote na hora, na tabela "Alterações de escopo durante a fase" do `plan.md`, com as palavras dele; no
+  formato curto, sem `plan.md`, nas Decisões do `requirements.md`. O revisor não vê a conversa: sem a
+  anotação, ele toma o pedido por descuido seu. Avise numa linha, na mensagem que termina o turno (com o
+  parar a cada parte, a do fim da parte), com as três saídas: corrigir, deixar assim, me explica.
 - **Ao retomar depois de uma compactação de contexto**, releia do disco o `plan.md` e a spec, e
   reconfira na fonte os fatos-chave (heads, citações `arquivo:linha`). Resumo automático carrega a
   conclusão e perde a ressalva.
@@ -144,6 +151,9 @@ oferece ao usuário abrir a EST num cartão, e o turno espera com `Espera: EST �
 - As suítes das pastas tocadas passando, com o total e as puladas conferidos
 - A revisão por fase, se o bloco a pede, feita sobre o diff da fase inteira
 - Diga explicitamente o que **não** foi feito e por quê
+- **O catálogo:** a fase criou um módulo ou uma função que outro código pode reaproveitar? Proponha a linha
+  dele para o `docs/catalogo.md`, no formato e com a pergunta da skill `catalogo`, e grave só com o ok. Sem o
+  arquivo, crie-o como ela diz; se ele não é uma lista de módulos, não mexa nele
 - A CI (ou a prova local, se a CI não roda) não precisa rodar a cada grupo: a revisão lê o diff
   antes, e a prova roda uma vez no head final (ordem em `validar-fase`)
 - Ofereça a skill `validar-fase` como próximo passo. Não faça merge por conta própria

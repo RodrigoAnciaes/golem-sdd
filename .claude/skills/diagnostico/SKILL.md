@@ -144,22 +144,22 @@ winget install -e --id Python.Python.3.14 --scope user
 Depois da instalação, volte ao passo 4.
 
 Se o usuário não quiser instalar agora, ofereça o **modo sem Python**: a linha
-`gancho = "desligado"` no `golem.toml` da raiz desliga o gancho e o aviso, e as lições passam a
-ser buscadas à mão em `docs/licoes/`. A mudança (a linha e o arquivo em que ela entra) vai no
-texto da própria oferta. Com o sim, ponha a linha `gancho = "desligado"` no `golem.toml` da raiz
-(crie o arquivo se não existir); o resto da
+`gancho = "desligado"` no `golem.toml` da raiz desliga o gancho e o aviso, e as lições e
+as regras de área passam a ser buscadas à mão (`docs/licoes/` e `docs/regras-de-area.md`).
+A mudança (a linha e o arquivo em que ela entra) vai no texto da própria oferta. Com o
+sim, ponha a linha `gancho = "desligado"` no `golem.toml` da raiz (crie o arquivo se não existir); o resto da
 configuração fica como está (`${CLAUDE_SKILL_DIR}/../../../docs/guia-configuracao.md`). Sem Python, o `aplicar` não roda: troque
 à mão, no bloco "Como o Golem trabalha aqui" do `AGENTS.md`, só a linha do gancho por esta, que é
 a que o `aplicar` gera:
 
 ```markdown
-- **Gancho das lições:** desligado: antes de editar um arquivo ou rodar um comando, procure em `docs/licoes/` as lições que citam o nome dele.
+- **Gancho das lições:** desligado: antes de editar ou rodar algo, procure o nome dele em `docs/licoes/` e leia o `docs/regras-de-area.md`, se existir.
 ```
 
 Com o modo sem Python, **pule o passo 7**: o gancho desligado sai vazio sem procurar o Python, e
-a saída vazia não diz nada sobre ele. Diga ao usuário que as lições ficam para buscar à mão em
-`docs/licoes/`. Quando esta pergunta vem pela skill `configurar`, é ela quem oferece o modo sem
-Python.
+a saída vazia não diz nada sobre ele. Diga ao usuário que as lições e as regras de área ficam
+para buscar à mão (`docs/licoes/` e `docs/regras-de-area.md`). Quando esta pergunta
+vem pela skill `configurar`, é ela quem oferece o modo sem Python.
 
 ## 7. Testar o gancho
 

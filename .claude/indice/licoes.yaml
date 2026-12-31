@@ -8,6 +8,13 @@ licoes:
     gatilho: "decidir que lições do kit vão a um projeto do Golem central, ou contar com a entrega de uma lição pela área dela"
     gatilhos: ["\\biniciar-sdd[/\\\\]SKILL\\.md$", "templates[/\\\\]roblox[/\\\\]licoes[/\\\\]"]
     arquivo: docs/licoes/a-licao-com-gatilho-so-chega-onde-o-gatilho-casa.md
+  a-linha-certa-do-exemplo-nao-prova-a-regra:
+    area: "processo"
+    tipo: "premissa-falsa"
+    data: "2026-12-30"
+    gatilho: "uma skill ou um agente que tira uma regra geral de exemplos, ou a prova dela só com código escrito para o teste"
+    gatilhos: ["\\.claude/skills/estilo/"]
+    arquivo: docs/licoes/a-linha-certa-do-exemplo-nao-prova-a-regra.md
   a-regra-de-area-chega-sem-a-introducao-do-arquivo:
     area: "processo"
     tipo: "premissa-falsa"
@@ -78,6 +85,13 @@ licoes:
     gatilho: "a implementar-fase passou a mandar buscar lições com grep -il, e uma sessão rodou grep -il -e python -e teste"
     gatilhos: ["(?<!git )\\bgrep\\b[^|;&\\n]*\\s-e\\s[^|;&\\n]*\\s-e\\s", "stackdump"]
     arquivo: docs/licoes/o-grep-do-git-for-windows-aborta-com-i-e-varios-e.md
+  o-numero-da-regra-que-saiu-nao-serve-a-outra:
+    area: "processo"
+    tipo: "premissa-falsa"
+    data: "2026-12-29"
+    gatilho: "pôr, tirar ou renumerar uma regra no docs/regras-de-area.md"
+    gatilhos: ["\\bregras-de-area\\.md$"]
+    arquivo: docs/licoes/o-numero-da-regra-que-saiu-nao-serve-a-outra.md
   o-studio-nao-acessa-o-datastore-por-padrao:
     area: "processo"
     tipo: "premissa-falsa"
@@ -134,4 +148,4 @@ licoes:
     gatilho: "um teste manual da skill diagnostico: abrir o Claude Code com o LOCALAPPDATA numa pasta vazia, para ver o caminho de uma máquina sem Python"
     gatilhos: ["\\bLOCALAPPDATA=\\S", "\\$env:LOCALAPPDATA\\s*=", "\\bwinpty\\b"]
     arquivo: docs/licoes/trocar-o-localappdata-nao-esconde-o-python-do-agente.md
-total: 19
+total: 21

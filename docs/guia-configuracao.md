@@ -53,7 +53,8 @@ As receitas são os recomendados do kit. Cada linha escrita no `golem.toml` vale
   `docs/operacao-das-conversas.md` (gerente e frentes), que valem quando há várias entregas ao mesmo
   tempo. Cada conversa a mais é uma sessão inteira, com o próprio histórico.
 - **`gancho`** (`ligado`, `desligado`): o gancho entrega as lições antes de cada ação. Desligado, as
-  lições se buscam à mão em `docs/licoes/` (o modo sem Python, abaixo).
+  lições se buscam à mão em `docs/licoes/`, e as regras de área e o seu estilo, no
+  `docs/regras-de-area.md` (o modo sem Python, abaixo).
 - **`gancho_teto`** (de 1 a 10): quantas lições novas o gancho entrega por ação. Cada lição custa
   uns 550 bytes, cerca de 150 tokens. As regras de área vêm no mesmo texto e não contam no teto; se
   tudo junto passa de 10.000 bytes, o agente pode cortar o texto, e o gancho põe no topo um aviso que o

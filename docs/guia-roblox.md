@@ -75,6 +75,10 @@ ela não faz:
   vivo. Fonte: [data stores](https://create.roblox.com/docs/cloud-services/data-stores).
   Os testes do kit não usam `DataStore`. Num place que usa `DataStore`, o validador não chama as
   funções do código nem quebra nada de propósito com o jogo ligado.
+- **O seu estilo e o que você já tem.** Com o jogo aberto no Studio, peça "aprenda o meu estilo", com o
+  caminho de 3 a 5 scripts (`game.ServerScriptService.Loja`), e "monte o catálogo", a lista dos
+  ModuleScripts que dá para reaproveitar. O Golem não consegue avisar quando essa lista envelhece, porque o
+  código não está em arquivo: de vez em quando, peça "atualize o catálogo".
 - **Antes de cada fase**, o agente salva uma versão do place no Roblox e anota qual foi.
 
 ## 4. Voltar atrás

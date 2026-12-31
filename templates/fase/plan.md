@@ -10,6 +10,10 @@
 
 > Ex.: - [ ] `src/agenda/horarios.py`: função que calcula os horários livres de um médico numa data.
 
+**Reaproveita:** o que o grupo usa do que já existe, com o caminho | nada parecido | o parecido que não serve, e por quê
+
+> Ex.: `src/agenda/datas.py` (`dias_uteis_entre`).
+
 **Revisão:** a do bloco (revisor e validador por grupo, ou nada aqui com a revisão por fase) | caminho rápido (só docs ou testes: só o revisor)
 
 ## G2 — <nome do grupo> (R3)
@@ -18,6 +22,8 @@
 
 > Ex.: - [ ] `src/agenda/rotas.py`: rota `GET /horarios`, com erro 400 para data inválida.
 
+**Reaproveita:** …
+
 ## G3 — Verificação
 
 - [ ] rodar o `validation.md` inteiro, com a saída colada
@@ -25,11 +31,13 @@
 
 ## Alterações de escopo durante a fase
 
-Quando a realidade contradiz a spec: o que mudou, por quê, quem decidiu e quando.
+Quando a realidade contradiz a spec, ou quando o usuário pede algo fora do estilo aprovado: o que mudou,
+por quê, quem decidiu e quando.
 
 | Data | O que mudou | Por quê | Decidido por |
 |---|---|---|---|
 | Ex.: AAAA-MM-DD | intervalo de 30 para 20 minutos | as clínicas usam 20 | o usuário: "pode ser 20" |
+| Ex.: AAAA-MM-DD | `calcTotal` em vez de `calcular_total` (fora do estilo) | o nome que a planilha usa | o usuário: "deixa calcTotal" |
 
 ## Estado para a retomada
 

@@ -193,8 +193,8 @@ Receita `economico`; o guia é `docs/guia-configuracao.md`.
       que você entrega (o relato de um usuário, um teste com jogadores, o projeto de quem usa um
       kit), escrita com a fonte, sem precisar aparecer antes no repositório (lição
       `num-produto-a-falha-vista-vem-do-uso`).
-    - Reuse o que existe antes de criar. Arquivo, módulo, flag, config ou tabela nova pedem um caso
-      real, com exemplo concreto na spec ou no PR.
+    - Reuse o que existe antes de criar: procure no `docs/catalogo.md`, se o projeto tem um. Arquivo,
+      módulo, flag, config ou tabela nova pedem um caso real, com exemplo concreto na spec ou no PR.
     - Nada de abstração antes do terceiro uso real: duas cópias parecidas são melhores que uma
       abstração errada.
     - Prefira a mudança que se desfaz sem migração. Teste proporcional ao que mudou.

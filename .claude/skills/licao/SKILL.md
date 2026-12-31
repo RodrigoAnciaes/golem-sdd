@@ -136,10 +136,14 @@ decidem **se** a lição existe; o `gatilho:` conta **onde** ela nasceu; os `gat
     O que fazer e por quê, citando a lição (`docs/licoes/<id>.md`).
     ```
 
+    O número é o maior do arquivo mais um: de duas regras com o mesmo número, o gancho só entrega uma
+    por sessão (a régua acusa), e o de uma regra que saiu não chega a quem já a recebeu. A linha
+    `tipo: gosto`, logo abaixo da `areas:`, é só das regras de estilo que o usuário aprovou, e quem as grava
+    é a skill `estilo`. A regra que vem de uma lição não a leva.
+
     Se o arquivo não existe, crie-o com um título e uma linha que diga, a quem o abre, o que ele é
     ("as regras que só valem para quem mexe numa área; o gancho entrega cada uma a quem a toca").
-    Essa linha não chega a quem age. O número é o próximo livre. A régua confere o formato no
-    `--gerar` e no `--conferir`.
+    Essa linha não chega a quem age. A régua confere o formato no `--gerar` e no `--conferir`.
 
   O `AGENTS.md` tem teto de palavras (`agents_teto`, no `golem.toml`), e a régua avisa quando ele
   passa.

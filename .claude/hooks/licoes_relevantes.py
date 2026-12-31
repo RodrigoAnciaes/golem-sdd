@@ -26,7 +26,8 @@ Como escolhe:
    a área. Cada gatilho é uma expressão regular (sem diferenciar maiúsculas) testada contra o
    caminho do arquivo (absoluto, com `/`) e contra o comando, cru e depois de `sem_texto()`.
    O que vai entre aspas conta para o gatilho, mas não para a área.
-2. **Lição sem `gatilhos:` vale pela área** (`POR_CAMINHO` e `POR_COMANDO`, abaixo).
+2. **Lição sem `gatilhos:` vale pela área** (`POR_CAMINHO`, `EXTENSOES_DE_CODIGO` e `POR_COMANDO`,
+   abaixo).
 3. A que casou por gatilho vem antes das que vieram só pela área, dentro do mesmo teto.
 4. **Cada lição entra uma vez por agente, por sessão.** Sem isso, a mesma lista se repete a
    cada ação da mesma área, e o agente para de ler. O teto (`teto_do_gancho`) vale sobre o que
@@ -46,7 +47,9 @@ acervo só.
 Regras de área (opcional): se existir `docs/regras-de-area.md`, cada bloco
 `## Regra N — Título` seguido de uma linha `areas: a, b` é entregue, inteiro e sem teto (o
 corte do agente, no item 5, vale também aqui), a quem toca uma daquelas áreas, também uma vez por
-sessão. Sem o arquivo, nada muda.
+sessão. Sem o arquivo, nada muda. A linha `tipo: gosto`, logo abaixo da `areas:`, marca a regra de
+estilo que o usuário aprovou (a skill `estilo`): com alguma delas na entrega, a `FRASE_DO_GOSTO` sai
+uma vez, antes das regras.
 
 Degradação, sempre para injetar e nunca para o silêncio, em cada acervo por si (o aviso diz qual):
 - índice ilegível ou cortado → varre o Markdown de `docs/licoes/` (com aviso no texto);
@@ -61,8 +64,8 @@ Degradação, sempre para injetar e nunca para o silêncio, em cada acervo por s
 Só biblioteca padrão, de propósito: uma dependência a mais é um jeito novo de o gancho morrer
 num clone recém-feito.
 
-Para adaptar ao seu projeto: edite `POR_CAMINHO` e `POR_COMANDO`. As áreas usadas aqui têm de
-estar em `AREAS_VALIDAS` do `.claude/regua.py` (há um teste que confere).
+Para adaptar ao seu projeto: edite `POR_CAMINHO`, `EXTENSOES_DE_CODIGO` e `POR_COMANDO`. As áreas
+usadas aqui têm de estar em `AREAS_VALIDAS` do `.claude/regua.py` (há um teste que confere).
 """
 import importlib.util
 import json
@@ -150,6 +153,13 @@ POR_CAMINHO = [
     ("game.StarterGui", "codigo"),
     ("game.Workspace", "codigo"),
 ]
+
+# A extensão que acende `codigo` em qualquer pasta, sem diferenciar maiúsculas: muito projeto tem o
+# código fora de `src/`, `lib/` e `tests/`.
+EXTENSOES_DE_CODIGO = frozenset((
+    "py js jsx mjs cjs ts tsx vue svelte html css scss java kt scala go rs c h cc cpp hpp cs rb php "
+    "swift dart lua luau r jl sql sh ps1 bat"
+).split())
 
 # Comando -> áreas. O comando é testado SEM o texto entre aspas e sem corpo de heredoc
 # (`sem_texto`): a área sai do que o comando FAZ, não do que ele cita.
@@ -399,8 +409,16 @@ def candidatas(areas, alvos, geral=None):
     return por_gatilho + por_area, estados
 
 
+def tipo_da_regra(bloco: str):
+    """O valor da linha `tipo:` logo abaixo da primeira `areas:` de um bloco `## Regra N`; None sem
+    ela. Um `tipo:` em outro lugar é texto da regra. A régua lê por aqui também."""
+    m = re.search(r"^areas:.*(?:\ntipo:(.*))?", bloco, re.M)
+    return m.group(1).strip() if m and m.group(1) is not None else None
+
+
 def regras_para(areas):
-    """As regras de área que valem para estas áreas, com o texto INTEIRO. [] sem o arquivo.
+    """As regras de área que valem para estas áreas, com o texto INTEIRO: (número, título, corpo,
+    tipo). [] sem o arquivo.
 
     Formato de `docs/regras-de-area.md`: um bloco por regra, `## Regra N — Título` (travessão,
     U+2014), a linha `areas: a, b` logo abaixo, e o corpo até o próximo `## Regra` ou um `---`.
@@ -424,7 +442,7 @@ def regras_para(areas):
             continue
         corpo = bloco[ma.end():].strip()
         corpo = re.split(r"\n---\s*$", corpo, maxsplit=1, flags=re.M)[0].strip()
-        fora.append((int(m.group(1)), m.group(2).strip(), corpo))
+        fora.append((int(m.group(1)), m.group(2).strip(), corpo, tipo_da_regra(bloco)))
     return fora
 
 
@@ -600,6 +618,8 @@ def main():
         for trecho, area in POR_CAMINHO:
             if trecho in caminho:
                 areas.add(area)
+        if os.path.splitext(caminho)[1][1:].lower() in EXTENSOES_DE_CODIGO:
+            areas.add("codigo")
 
     if comando:
         for padrao, lista in POR_COMANDO:
@@ -658,7 +678,7 @@ def main():
     if not regras_novas and not entregar and not avisos:
         return  # tudo o que vale aqui já foi entregue nesta sessão
 
-    reivindicadas = ([f"regra-{n}" for n, _t, _c in regras_novas]
+    reivindicadas = ([f"regra-{r[0]}" for r in regras_novas]
                      + [l[0] for l in entregar] + [m for m, _a in avisos])
     degradados = [aviso_degradou(geral if e_geral else None)
                   for e_geral, degradou, _f in estados if degradou]
@@ -724,6 +744,14 @@ def _itens(entregar) -> list:
 LIMITE_DO_AGENTE = 10_000
 
 
+# O que fazer com as regras de `tipo: gosto`. Vai aqui, e não na introdução do `regras-de-area.md`,
+# que não chega ao agente (lição `a-regra-de-area-chega-sem-a-introducao-do-arquivo`).
+FRASE_DO_GOSTO = (
+    "As de `tipo: gosto` são o estilo que o usuário aprovou: siga-as no que você escrever. Se ele "
+    "pedir diferente, faça o que ele pediu e avise no fim da parte, com três saídas: corrigir, "
+    "deixar assim, me explica.")
+
+
 def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None) -> None:
     linhas = []
     for aviso in avisos:
@@ -734,7 +762,10 @@ def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None)
             f"Regras de área para {', '.join(sorted(areas))} (docs/regras-de-area.md):"
         )
         linhas.append("")
-        for numero, titulo, corpo in regras_novas:
+        if any(tipo == "gosto" for *_r, tipo in regras_novas):
+            linhas.append(FRASE_DO_GOSTO)
+            linhas.append("")
+        for numero, titulo, corpo, _tipo in regras_novas:
             linhas.append(f"**Regra {numero} — {titulo}**")
             linhas.append(corpo)
             linhas.append("")
