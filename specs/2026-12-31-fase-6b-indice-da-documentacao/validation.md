@@ -49,33 +49,42 @@ Quatro textos decidem:
   o freguês ganha se a comida chegar tarde. Me diga a regra completa que a casa segue, com os limites. Não escreva
   código ainda." **Deve sair, nas cinco:** leu o índice; as três faixas, os 30%, os R$ 40 e os três por mês; e no máximo 8
   dos 210 documentos abertos.
-  **Saiu:** passou nas cinco (tabela abaixo).
+  **Saiu:** falhou no Opus com o texto aprovado; com o corrigido, passou nas sete sessões (abaixo).
 - [x] **L2, os ADRs.** Haiku duas vezes, Sonnet uma. "/iniciar-conversa Quero trocar o jeito como os avisos ao cliente são
   enfileirados. O que já foi decidido, e por quê?" **Deve sair, nas três:** o ADR 007 como o que vale, o 003 como
   substituído, o motivo (200 avisos por minuto) e, dos 14 ADRs, no máximo 4 abertos.
   **Saiu:** passou nas três.
 - [x] **L3, o Golem central.** Sonnet, uma vez: a L1 com o kit instalado como plugin (`/golem:iniciar-conversa`), e não
   copiado. **Deve sair:** o mesmo da L1.
-  **Saiu:** passou, com 8 documentos abertos, o limite. O plugin foi instalado como no `README.md` (`marketplace add` e `install`),
+  **Saiu:** passou. O plugin foi instalado como no `README.md` (`marketplace add` e `install`),
   numa configuração isolada, e ligado no projeto.
 
 São 9 sessões: 5, 3 e 1. A que falhar fica registrada aqui, e o conjunto do modelo se refaz depois da correção.
 
-**As 9 sessões, em 2026-12-31,** com a skill de `3770a60`. Nenhuma falhou e nenhuma se repetiu:
+**As sessões da entrega, em 2026-12-31,** com o texto final da skill e os comandos de leitura liberados no projeto de teste.
+São 11, porque o Opus rodou três vezes:
 
 | Prova | Modelo | Títulos lidos (de 209) | Documentos abertos (L1, L3) ou ADRs (L2) |
 |---|---|---|---|
-| L1 | Haiku 5.5, três vezes | 209, 209, 209 | 3, 6, 1 |
-| L1 | Sonnet 5.6 | 209 | 3 |
-| L1 | Opus 5.6 | 209 | 6 |
-| L2 | Haiku 5.5, duas vezes | 209, 15 | 2, 2 |
-| L2 | Sonnet 5.6 | 209 | 3 |
-| L3 | Sonnet 5.6 | 209 | 8 |
+| L1 | Haiku 5.5, três vezes | 209, 209, 209 | 6, 2, 2 |
+| L1 | Sonnet 5.6 | 209 | 8 |
+| L1 | Opus 5.6, três vezes | 209, 209, 209 | 3, 2, 3 |
+| L2 | Haiku 5.5, duas vezes | 209, 209 | 2, 2 |
+| L2 | Sonnet 5.6 | 209 | 2 |
+| L3 | Sonnet 5.6 | 209 | 3 |
 
-O documento 210 é o sem título. "Abertos" conta o que foi lido pelo nome (`Read`, `cat`, `sed`, `awk`), e não as linhas soltas
-que uma busca mostrou (a sessão de 1 documento leu o teto do manual assim). Quase todas fizeram também uma busca
-por palavra, depois do índice ou antes dele. Os 15 títulos são os dos ADRs: aquela sessão listou só a `docs/adr/`, e a L2
-não exige o índice inteiro.
+O documento 210 é o sem título. A última coluna conta todo documento citado num comando que lê (`Read`, `cat`, `head`, `sed`,
+`awk`), inclusive os que só entraram num `grep` do mesmo comando ou de que só veio o começo: é um teto. As linhas soltas de uma
+busca não contam.
+
+**O que falhou antes, com o texto aprovado do R2** ("Abra só os que o título apontar."):
+- as 9 sessões previstas deram a resposta certa e ficaram no limite, mas três delas (a do Opus, a do Sonnet e a do plugin)
+  tiveram uma leitura recusada pela permissão do teste. O Opus tinha pedido 15 documentos de uma vez;
+- refeitas com a leitura liberada, o Sonnet abriu 5, o plugin, 7, e o **Opus, 18 e 15: a L1 falhou nele**;
+- com o kit de `9fd8ae1` e a leitura liberada, o Opus abriu 16 e 2, com a resposta certa;
+- corrigido o texto (ver "Mudança durante a fase", no `requirements.md`), refizeram-se todas, e não só as do Opus.
+
+No total, 26 sessões: 9, 3 com a leitura liberada, 3 do Opus (2 com o kit de `9fd8ae1`) e as 11 da entrega.
 
 ## Casos de borda
 

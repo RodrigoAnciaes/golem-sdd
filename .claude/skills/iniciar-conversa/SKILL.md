@@ -50,8 +50,9 @@ grep -rL '^# ' --include='*.md' --exclude-dir=licoes docs       # os sem título
 ```
 
 **Leia o índice inteiro, sem filtrar por palavra,** antes de escolher o que abrir na `docs/`: a busca por palavra não
-acha o documento que diz a mesma coisa com outras palavras. Abra só os que o título apontar. Num documento longo, veja
-antes as seções (`grep -n '^##* ' <arquivo>`) e leia só a que interessa.
+acha o documento que diz a mesma coisa com outras palavras. **Abra um por vez, a começar pelo título mais próximo do
+assunto,** e outro só se o que você leu mandar a ele ou não responder: título parecido não é motivo para abrir. Num
+documento longo, veja antes as seções (`grep -n '^##* ' <arquivo>`) e leia só a que interessa.
 
 Não leia o `specs/roadmap.md` inteiro para isso. Ele é para quando você precisa do **porquê** de uma
 fase estar onde está.

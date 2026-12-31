@@ -27,11 +27,13 @@ grep -rm1 '^# ' --include='*.md' --exclude-dir=licoes docs      # o índice: o t
 grep -rL '^# ' --include='*.md' --exclude-dir=licoes docs       # os sem título: julgue pelo nome
 ```
 
-**R2. A regra de uso, logo depois do bloco,** com este texto:
+**R2. A regra de uso, logo depois do bloco,** com este texto (a segunda frase mudou na validação; ver "Mudança durante a
+fase"):
 
 > **Leia o índice inteiro, sem filtrar por palavra,** antes de escolher o que abrir na `docs/`: a busca por palavra
-> não acha o documento que diz a mesma coisa com outras palavras. Abra só os que o título apontar. Num documento
-> longo, veja antes as seções (`grep -n '^##* ' <arquivo>`) e leia só a que interessa.
+> não acha o documento que diz a mesma coisa com outras palavras. **Abra um por vez, a começar pelo título mais
+> próximo do assunto,** e outro só se o que você leu mandar a ele ou não responder: título parecido não é motivo para
+> abrir. Num documento longo, veja antes as seções (`grep -n '^##* ' <arquivo>`) e leia só a que interessa.
 
 **R3. A tabela do passo 3.** A linha de decidir stack hoje manda abrir a `docs/adr/` inteira
 (`.claude/skills/iniciar-conversa/SKILL.md:65`). Ela muda, e entra outra:
@@ -84,6 +86,12 @@ proposta não segue nenhum dos dois. Com isso, cai o motivo técnico da decisão
   substituído diz no topo qual o substituiu, no modelo do kit (`templates/adr.md`).
 - **A `docs/` inteira, e não só o que o git rastreia:** o documento recém-escrito também conta.
 
+**Mudança durante a fase** (2026-12-31, da conversa, na validação): o texto aprovado do R2 dizia "Abra só os que o título
+apontar." Com ele, o Opus abria a vizinhança do assunto: 18 e 15 documentos, em duas sessões com a leitura liberada, e o
+limite da L1 é 8. Na primeira sessão ele abriu 6 só porque a permissão do teste recusou o comando que pedia 15; quem
+achou isso foi o guardião. Com o kit de `9fd8ae1`, nas mesmas condições, ele abriu 16 e 2. O texto novo diz por onde
+começar e quando parar, e o Opus abriu 2 ou 3 em três sessões, com a resposta certa. Os critérios não mudaram.
+
 ## Contexto
 
 **A base:** 315 testes, 0 falhas, 0 pulados, e a régua `ok`, rodados em 2026-12-31.
@@ -105,7 +113,7 @@ Quantas respostas saíram certas:
 | difícil: o ADR contrariado, Sonnet | 1 de 1 | 1 de 1 | — | — |
 
 As duas formas do meio traziam também uma linha no `AGENTS.md`, que a forma final não tem. A forma final é a do R1 ao
-R3, mais o comando do status dos ADRs, que nenhuma sessão rodou e que saiu.
+R3, com a segunda frase do R2 como foi aprovada, mais o comando do status dos ADRs, que nenhuma sessão rodou e que saiu.
 
 - **Ler a documentação toda não aconteceu:** o que entrou da `docs/` numa sessão ficou perto de 60 mil bytes, no máximo, nos
   dois projetos.
@@ -140,4 +148,4 @@ Um commit para a spec e um por passo, na branch da fase.
 ## Gasto
 
 Nenhum dinheiro. No limite de uso do autor do kit, a medição desta spec usou 38 sessões, e a validação prevê 9. Se uma
-falhar, o conjunto daquele modelo se refaz depois da correção, e o total sai no `validation.md`.
+falhar, o conjunto daquele modelo se refaz depois da correção, e o total sai no `validation.md`: foram 26.
