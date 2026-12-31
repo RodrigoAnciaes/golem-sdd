@@ -54,7 +54,7 @@ acha o documento que diz a mesma coisa com outras palavras. **Abra um por vez, a
 assunto,** e outro só se o que você leu mandar a ele ou não responder: título parecido não é motivo para abrir. Num
 documento longo, veja antes as seções (`grep -n '^##* ' <arquivo>`) e leia só a que interessa.
 
-Não leia o `specs/roadmap.md` inteiro para isso. Ele é para quando você precisa do **porquê** de uma
+Não leia o `specs/roadmap.md` inteiro para saber a fase. Ele é para quando você precisa do **porquê** de uma
 fase estar onde está.
 
 Se a tarefa já tem spec, o que vale é `specs/AAAA-MM-DD-<fase>/`: `requirements.md` primeiro,

@@ -89,7 +89,8 @@ proposta não segue nenhum dos dois. Com isso, cai o motivo técnico da decisão
 **Mudança durante a fase** (2026-12-31, da conversa, na validação): o texto aprovado do R2 dizia "Abra só os que o título
 apontar." Com ele, o Opus abria a vizinhança do assunto: 18 e 15 documentos, em duas sessões com a leitura liberada, e o
 limite da L1 é 8. Na primeira sessão ele abriu 6 só porque a permissão do teste recusou o comando que pedia 15; quem
-achou isso foi o guardião. Com o kit de `9fd8ae1`, nas mesmas condições, ele abriu 16 e 2. O texto novo diz por onde
+achou isso foi o guardião. Com o kit de `9fd8ae1`, ele abriu 16 numa sessão; a
+outra, com 2, teve uma busca recusada e não serve de medida. O texto novo diz por onde
 começar e quando parar, e o Opus abriu 2 ou 3 em três sessões, com a resposta certa. Os critérios não mudaram.
 
 ## Contexto

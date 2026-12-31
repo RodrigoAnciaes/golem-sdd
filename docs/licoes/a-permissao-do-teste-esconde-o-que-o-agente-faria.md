@@ -24,7 +24,8 @@ um `cd docs`, nem o título que veio pela ferramenta de busca.
 
 **Como perceber da próxima vez:**
 1. Antes de marcar o critério, conte as recusas na transcrição: os `tool_result` com `is_error` curtos, com
-   "can't be checked" ou "requires approval". Havendo uma no que o critério mede, a sessão não prova.
+   "can't be checked", "cannot be statically analyzed" ou "requires approval". Havendo uma no que o critério
+   mede, a sessão não prova.
 2. Libere no teste tudo o que só lê, por um gancho `PreToolUse` que aprova só comandos de leitura, e refaça.
 3. Contagem zero, ou bem menor que a das outras sessões, pede a leitura da transcrição antes da conclusão: o
    medidor pode não conhecer a forma que aquele agente usou.

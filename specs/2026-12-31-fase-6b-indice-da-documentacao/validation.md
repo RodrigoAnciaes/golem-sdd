@@ -82,10 +82,12 @@ manual, que leu em seguida por uma busca (com ele, seriam 3); a do plugin pedia 
 armadilha virou a lição `a-permissao-do-teste-esconde-o-que-o-agente-faria`.
 
 **O que falhou antes, com o texto aprovado do R2** ("Abra só os que o título apontar."):
-- as 9 sessões previstas deram a resposta certa e ficaram no limite, mas três delas (a do Opus, a do Sonnet e a do plugin)
-  tiveram uma leitura recusada pela permissão do teste. O Opus tinha pedido 15 documentos de uma vez;
+- as 9 sessões previstas deram a resposta certa e ficaram no limite, mas quatro delas (as três do Sonnet, uma delas a do
+  plugin, e a do Opus) tiveram uma leitura recusada pela permissão do teste. O Opus tinha pedido 15 documentos de uma vez;
 - refeitas com a leitura liberada, o Sonnet abriu 5, o plugin, 7, e o **Opus, 18 e 15: a L1 falhou nele**;
 - com o kit de `9fd8ae1` e a leitura liberada, o Opus abriu 16 e 2, com a resposta certa;
+- nessas sessões refeitas e de comparação, menos a do plugin, o gancho de leitura ainda recusou comandos que ele não sabia
+  conferir (`cat $(…)`, `xargs`, um script). O 2 do kit de `9fd8ae1` veio depois de uma recusa dessas e não serve de medida;
 - corrigido o texto (ver "Mudança durante a fase", no `requirements.md`), refizeram-se todas, e não só as do Opus.
 
 No total, 26 sessões: 9, 3 com a leitura liberada, 3 do Opus (2 com o kit de `9fd8ae1`) e as 11 da entrega.
@@ -100,11 +102,14 @@ No total, 26 sessões: 9, 3 com a leitura liberada, 3 do Opus (2 com o kit de `9
 
 ## Registro e constituição
 
-- [ ] Nenhuma dependência nova e nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito: leitura do guardião.
+- [x] Nenhuma dependência nova e nenhum nome de cliente, de outro projeto ou de pessoa, fora do crédito: leitura do guardião.
 - [x] A decisão 24 traz as palavras do autor do kit e a data, e diz que o motivo técnico da decisão 15 caiu.
 - [x] A linha da 6b na seção 7 marcada como feita, com o texto como a GER liberar.
   **Saiu:** o texto da GER, com a data e as contagens da fase.
-- [ ] Revisor sem bloqueio nos passos 1 e 2, validador "valida" no 1, e guardião sem bloqueio, antes do PEDIDO.
+- [x] Revisor sem bloqueio nos passos 1 e 2, validador "valida" no 1, e guardião sem bloqueio, antes do PEDIDO.
+  **Saiu:** o revisor, sem bloqueio nos dois; o validador, "valida" no passo 1 e na fase inteira (`85ca57a` e `9b4136d`); o
+  guardião, sem bloqueio nas duas leituras (os mesmos heads). Os achados foram corrigidos. Depois da segunda, só mudaram
+  textos: este registro, a lição e, na skill, "para isso" → "para saber a fase", fora do trecho que as sessões mediram.
 
 ## Não exigido nesta fase
 
