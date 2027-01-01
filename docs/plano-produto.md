@@ -421,6 +421,7 @@ isso numa linha, e a escolha é dele.
    gancho; acima dele, o texto abre com o aviso que manda ler o arquivo inteiro.
 5. O revisor trata como achado "importante" o código fora do estilo que o agente escreveu por conta
    própria, e como "menor" o que o usuário pediu diferente (decisão 22).
+6. Na 6d, também a regra que o usuário diz em palavras, sem programa (decisão 26).
 
 **Preferir o que já existe** (melhoria 6):
 - Um `docs/catalogo.md`: uma linha por módulo reaproveitável, com o caminho no projeto ou na
@@ -648,7 +649,7 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
 | **6. Estilo e reaproveitamento** (antes: 3; dividida em 2026-12-29, decisão 21; feita: validada em 2026-12-31, branch `fase-6-estilo-e-reaproveitamento`, spec em `specs/2026-12-28-fase-6-estilo-e-reaproveitamento/`; decisões 22 e 23) | a skill de estilo, o catálogo (gerado e conferido, como a régua faz com as lições), a pergunta na entrevista e o revisor checando o estilo e o reaproveitamento; e, nas regras de estilo, a separação entre gosto e risco. O estilo aprovado vale só no projeto em que foi aprovado, até a 6d | 5, 6 | M | feita; o "pronto" está no `validation.md` da fase (com 3 programas reais de código aberto, com a mesma pessoa no aviso de copyright, as regras saem com exemplos do código deles e se repetem nele, e o revisor acusa um módulo duplicado de propósito); que as regras são o jeito de quem escreveu fica para quando acontecer (decisão 23) |
 | **6b. O índice da documentação do projeto** (nova; decisões 15 e 24; feita: validada em 2026-12-31, branch `fase-6b-indice-da-documentacao`, spec em `specs/2026-12-31-fase-6b-indice-da-documentacao/`) | o índice da `docs/` do projeto, com os ADRs, listado na hora pela `iniciar-conversa` (decisão 24), sem arquivo novo; a conversa abre só os documentos que o título apontar, e não a pasta; e a linha da documentação do projeto e dos ADRs na tabela da decisão 13 | — | P | feita; o "pronto" está no `validation.md` da fase (num projeto de 210 documentos, o Haiku, o Sonnet e o Opus acharam a regra completa em oito sessões, uma delas com o kit instalado como plugin, com no máximo 8 documentos abertos; o Haiku e o Sonnet disseram qual ADR vale em outras três, com 2 ADRs abertos) |
 | **6c. Os limites do usuário** (nova, saída da 6; decisão 21) | a chave `riscos = "avisar" \| "perguntar"`; os combinados (o `deny` de permissão a avaliar); e a lição contada ao usuário. Depende da 6, que separa o risco do gosto | — | P–M (estimativa) | a definir na spec da fase |
-| **6d. O estilo geral** (nova, saída da 6; decisões 11 e 21) | no Golem central, o estilo em dois níveis: o do projeto e o geral, que só recebe uma regra com o ok do usuário e sem citar o projeto. Depende da 6 | 5 | P–M (estimativa) | a definir na spec da fase |
+| **6d. O estilo e os combinados gerais** (saída da 6, com o nome "O estilo geral"; decisões 11, 21 e 26) | (1) o estilo em dois níveis, no Golem central: o do projeto e o geral, que só recebe uma regra com o ok do usuário e sem citar o projeto; (2) o combinado em dois níveis: ao guardar, o Golem pergunta se ele vale só naquele projeto ou em todos; (3) a regra de estilo dita em conversa, sem programa de exemplo. Depende da 6 e da 6c | 5 | a reestimar na spec (P–M antes das peças 2 e 3) | a definir na spec da fase |
 | **7. Instalação fácil** (antes: 4; só o acabamento, porque a base do plugin vai para a fase 3) | o `/golem:comecar`, o `diagnostico` completo (a fase 0 entrega só a parte do Python), o guia do primeiro dia, o "onde está tudo?" (T1), a escolha das lições que o kit entrega (decisão 6) e, no fim da fase, a primeira release: um zip com o plugin, que se instala de uma pasta local, sem GitHub (decisão 12) | 7, 9 | M | uma pessoa sem o kit instala e começa a primeira spec seguindo só o guia do primeiro dia, num Windows sem Python instalado de antemão; o critério da release com zip fica para a spec da fase 7 (decisão 12) |
 | **8. Configuração completa e medidor** (antes: 5) | o esforço por papel, o `golem aplicar --conferir`, a página HTML de configuração (se a fase 1 mostrar que a conversa com botões não basta), o medidor e a busca uniforme no índice; a retrospectiva de três perguntas no fim da fase (decidida para esta fase em 2026-11-13: "Fase 5", o número antigo); e, candidatos, os cartões da conversa gerente para abrir as conversas de estratégia e de método | 8, 10, 12 | M | trocar a `receita` e rodar o `aplicar` muda o que a fase 1 gera, o `--conferir` acusa a divergência, e o medidor mostra o gasto por papel antes e depois |
 | **9. Produto** (antes: 6) | o formato das versões, as notas de versão (a primeira release, com o zip, sai no fim da fase 7; decisão 12), como atualizar, a página do kit, a paridade do Codex e a fonte dele depois do plugin | 11, 13 | M–G | um usuário atualiza de uma versão para a outra sem perder as lições nem a configuração |
@@ -817,7 +818,7 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
       jogos (o kit escreve o "ligado" ao registrar o jogo);
     - configurar e atualizar se fazem uma vez;
     - lições e estilo ficam em dois níveis, e o geral só sobe com o ok dele e sem citar o projeto
-      (o do estilo, na fase 6d: decisão 21);
+      (o do estilo, na fase 6d: decisão 21; e os combinados, também na 6d: decisão 26);
     - há um registro dos jogos;
     - o jogo sem Rojo fica numa subpasta do central ou na pasta que ele já tiver.
 
@@ -993,8 +994,8 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
       (a pergunta na entrevista e o revisor). O "pronto" do roteiro, que só tocava nessas peças, fica
       inteiro nela;
     - a **6c** leva a chave `riscos`, os combinados e a lição contada ao usuário;
-    - a **6d** leva o estilo em dois níveis. O precedente é a fase 4b, que fez os dois níveis das
-      lições e foi uma fase inteira.
+    - a **6d** leva o estilo em dois níveis (e, depois, mais duas peças: decisão 26). O precedente é a
+      fase 4b, que fez os dois níveis das lições e foi uma fase inteira.
 
     A 6b continua logo depois da 6 (decisão 15), e a 6c e a 6d vêm depois dela. O custo, dito a ele
     na pergunta: mais duas specs e dois merges, e, até a 6d, o estilo vale só no projeto em que foi
@@ -1073,8 +1074,24 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
     regra de permissão do Claude Code?". As palavras dele: "Não, deixar assim" (2027-01-01). Descartada: fazê-la noutra
     fase, com spec e testes próprios.
 
-    Ficaram para a 6d, nas palavras dele: a escolha entre "só neste projeto" e "em todos" ("Sim, na 6d") e as regras de
-    estilo ditas em conversa ("Sim, na fase 6d (Recomendado)").
+    O que ficou para a 6d está na decisão 26.
+26. **A fase 6d ganha duas peças, em 2027-01-01.** Duas perguntas levadas pela conversa de estratégia, com as
+    palavras dele:
+    - **onde vale um combinado.** As opções eram só naquele projeto (a recomendada) ou também um nível geral. Ele
+      respondeu em texto livre: "Eu acho que talvez a gente deva se perguntar, né? Se é uma coisa só desse projeto
+      ou se é uma regra geral. Concorda?". À pergunta "A escolha 'só neste projeto ou em todos' entra na fase 6d?":
+      "Sim, na 6d". A escolha entra na mesma pergunta que oferece guardar: só neste projeto, em todos, ou não
+      guardar. Até a 6d, o combinado vale só no projeto. O custo, dito a ele: hoje não há onde guardar o geral, e a
+      6d cresce. Descartada: fazer já na 6c, que refaria parte da spec dela;
+    - **a regra de estilo dita em palavras,** como "nomes sempre em português", sem programa de exemplo: "Sim, na
+      fase 6d (Recomendado)". Ele diz a regra, o Golem mostra como a entendeu, com um exemplo curto, e a guarda com o
+      ok dele. Descartada: deixar como está, e quem ainda não tem programas prontos esperaria até ter alguns.
+
+    A conferir na spec da 6d:
+    - onde mora o combinado geral e como ele chega a cada projeto, já que o `AGENTS.md` é de cada um. Se for um
+      arquivo novo, ele nasce com busca (decisão 13);
+    - quanto a skill `estilo` já resolve da regra dita em conversa: o passo 6 grava o texto que o usuário traz para
+      pôr de volta uma regra, mas, sem programas, o passo 1 para.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes
