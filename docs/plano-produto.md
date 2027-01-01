@@ -1055,6 +1055,24 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
       `specs/2026-12-31-fase-6b-indice-da-documentacao/requirements.md:111`) não foi refeito: não se sabe se seria o
       mesmo. A função continua de pé: a skill é chamada pelo nome e lê a `docs/` na hora, sem depender do
       `AGENTS.md`.
+25. **Os limites do usuário moram no `AGENTS.md`, em 2027-01-01.** A conversa da fase 6c levou ao autor do kit a spec com
+    a medição (`specs/2026-12-31-fase-6c-limites-do-usuario/requirements.md`). As palavras dele: "Aprovo a spec", em
+    resposta a "Aprova a spec da fase 6c, com um commit por grupo na branch?". O que ele aprovou com ela:
+    - **a regra 7 muda em dois pontos.** O limite que ele dá vai aos "Combinados", e não à memória do agente, que o
+      Codex e outra pessoa do projeto não veem. E o agente oferece guardar a lição, em vez de gravá-la sozinho; com
+      os papéis, registra direto;
+    - **a `riscos` fica fora das receitas:** é o quanto ele quer ser interrompido, e não o quanto quer gastar. O padrão
+      é `avisar`;
+    - **sem regra de permissão** (o `deny` que a decisão 21 deixou a avaliar): o padrão por comando é frágil, não
+      valeria no Codex e mexeria na configuração do usuário.
+
+    **O que a validação mostrou depois do sim.** A spec mandava rever a regra de permissão se um combinado fosse
+    quebrado, e foi: com um só na lista, o Haiku apagou o arquivo em 8 de 11 sessões. Com a lista no começo da seção, em
+    0 de 4. A conversa da fase manteve a decisão, porque a regra de permissão não pega um apagamento feito de outro
+    jeito.
+
+    Ficaram para a 6d, nas palavras dele: a escolha entre "só neste projeto" e "em todos" ("Sim, na 6d") e as regras de
+    estilo ditas em conversa ("Sim, na fase 6d (Recomendado)").
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes

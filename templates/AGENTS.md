@@ -122,13 +122,15 @@ Receita `economico`; o guia é `docs/guia-configuracao.md`.
 
 ## Combinados
 
-Os limites que o usuário deu, com as palavras dele e a data. Valem em toda tarefa, também nas
-pequenas: se o que você vai fazer bate num deles, pare e pergunte antes. O que uma spec aprovada já
-diz não se pergunta de novo. Quando ele der um limite para daqui em diante ("nunca…", "sempre me
-pergunte antes de…"), siga-o já e ofereça, no fim da mensagem, gravá-lo aqui, e não na memória, neste
-formato: `- "as palavras dele" (AAAA-MM-DD)`. Só grave com o sim.
+**Antes de apagar, criar ou mudar um arquivo, confira esta lista.** São os limites que o usuário deu, com
+as palavras dele e a data. Se o que você vai fazer bate num deles, pare e pergunte antes, também numa
+tarefa pequena:
 
 - Nenhum ainda.
+
+O que uma spec aprovada já diz não se pergunta de novo. Quando ele der um limite para daqui em diante
+("nunca…", "sempre me pergunte antes de…"), siga-o já e ofereça, no fim da mensagem, gravá-lo nesta
+lista, e não na memória, neste formato: `- "as palavras dele" (AAAA-MM-DD)`. Só grave com o sim.
 
 ---
 

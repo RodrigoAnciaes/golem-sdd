@@ -776,7 +776,8 @@ def test_as_regras_do_roblox_apontam_para_a_linha_dos_riscos():
 def _secao_dos_combinados(texto: str) -> str:
     texto = texto.replace("\r\n", "\n")
     inicio = texto.index("## Combinados\n")
-    return texto[inicio:texto.index("- Nenhum ainda.\n", inicio) + len("- Nenhum ainda.\n")]
+    fim = "Só grave com o sim.\n"
+    return texto[inicio:texto.index(fim, inicio) + len(fim)]
 
 
 def test_o_aplicar_nao_toca_os_combinados(copia_do_kit):
@@ -798,7 +799,10 @@ def test_a_configurar_cria_a_secao_dos_combinados_igual_a_do_modelo():
     """Num `AGENTS.md` de antes da fase 6c, a skill cria a seção: o texto dela é o do modelo."""
     modelo = (RAIZ / "templates" / "AGENTS.md").read_text(encoding="utf-8")
     skill = (RAIZ / ".claude" / "skills" / "configurar" / "SKILL.md").read_text(encoding="utf-8")
-    assert _secao_dos_combinados(skill) == _secao_dos_combinados(modelo)
+    secao = _secao_dos_combinados(modelo)
+    assert _secao_dos_combinados(skill) == secao
+    # A lista vem antes do resto: no fim do parágrafo, o Haiku passou por cima de um combinado sozinho.
+    assert secao.index("confira esta lista") < secao.index("- Nenhum ainda.\n") < secao.index("spec aprovada")
 
 
 @pytest.fixture
