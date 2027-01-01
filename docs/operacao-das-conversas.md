@@ -15,6 +15,7 @@ leia ali "o usuário leva à GER" (ou "à EST").
 
 A memória do agente guarda o que é sobre o usuário e o estado do dia. **A regra de fluxo mora
 aqui.** Quando as duas divergirem, este documento manda, e quem notar corrige a memória.
+Os limites que o usuário dá também não vão à memória: ficam nos "Combinados" do `AGENTS.md`.
 
 ---
 

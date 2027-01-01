@@ -770,6 +770,37 @@ def test_as_regras_do_roblox_apontam_para_a_linha_dos_riscos():
     assert "avisar e deixar" not in " ".join(texto.lower().split())
 
 
+# ------------------------------------------- os combinados (fase 6c)
+
+
+def _secao_dos_combinados(texto: str) -> str:
+    texto = texto.replace("\r\n", "\n")
+    inicio = texto.index("## Combinados\n")
+    return texto[inicio:texto.index("- Nenhum ainda.\n", inicio) + len("- Nenhum ainda.\n")]
+
+
+def test_o_aplicar_nao_toca_os_combinados(copia_do_kit):
+    agents = copia_do_kit / "AGENTS.md"
+    combinado = '- "nunca apague arquivo sem me perguntar" (2027-01-01)'
+    antes = agents.read_bytes().replace(b"- Nenhum ainda.", combinado.encode())
+    assert combinado.encode() in antes
+    agents.write_bytes(antes)
+    escrever(copia_do_kit, 'receita = "completo"\nriscos = "perguntar"\n')
+    r = rodar_aplicar(copia_do_kit)
+    assert r.returncode == 0, r.stdout + r.stderr
+    depois = agents.read_bytes()
+    assert depois != antes and _linhas_de_riscos(copia_do_kit) == [PERGUNTAR]
+    fim = golem.FIM.encode()
+    assert depois[depois.index(fim):] == antes[antes.index(fim):]
+
+
+def test_a_configurar_cria_a_secao_dos_combinados_igual_a_do_modelo():
+    """Num `AGENTS.md` de antes da fase 6c, a skill cria a seção: o texto dela é o do modelo."""
+    modelo = (RAIZ / "templates" / "AGENTS.md").read_text(encoding="utf-8")
+    skill = (RAIZ / ".claude" / "skills" / "configurar" / "SKILL.md").read_text(encoding="utf-8")
+    assert _secao_dos_combinados(skill) == _secao_dos_combinados(modelo)
+
+
 @pytest.fixture
 def registrado(plugin):
     """O projeto do `Plugin`, registrado com o nome `Moedas Turbo`, que não é para terceiros, com a

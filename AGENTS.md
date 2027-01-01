@@ -130,6 +130,18 @@ Receita `completo`; o guia é `docs/guia-configuracao.md`.
 
 ---
 
+## Combinados
+
+Os limites que o usuário deu, com as palavras dele e a data. Valem em toda tarefa, também nas
+pequenas: se o que você vai fazer bate num deles, pare e pergunte antes. O que uma spec aprovada já
+diz não se pergunta de novo. Quando ele der um limite para daqui em diante ("nunca…", "sempre me
+pergunte antes de…"), siga-o já e ofereça, no fim da mensagem, gravá-lo aqui, e não na memória, neste
+formato: `- "as palavras dele" (AAAA-MM-DD)`. Só grave com o sim.
+
+- Nenhum ainda.
+
+---
+
 ## Regras
 
 > **Onde uma regra mora.** Regra que vale para toda tarefa fica aqui, curta e imperativa. A
@@ -175,7 +187,8 @@ Receita `completo`; o guia é `docs/guia-configuracao.md`.
    não dá para escrever "o que se achava", não é lição. Quando a lição implicar ação obrigatória,
    acrescente aqui uma regra curta que a cite, se ela vale para toda tarefa; a que só muda a decisão
    de quem mexe numa área vai ao `docs/regras-de-area.md` (a skill `licao` traz o formato).
-   Preferência do usuário e estado do projeto não são lição: vão para a memória.
+   O limite que o usuário dá vai aos "Combinados", com o sim dele, e o gosto de código, à skill
+   `estilo`. Outra preferência e o estado do projeto vão para a memória.
    *Por quê:* a conversa seguinte não sabe o que esta aprendeu, e o gancho só entrega o que está
    escrito.
 

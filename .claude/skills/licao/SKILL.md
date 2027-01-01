@@ -148,7 +148,9 @@ decidem **se** a lição existe; o `gatilho:` conta **onde** ela nasceu; os `gat
   O `AGENTS.md` tem teto de palavras (`agents_teto`, no `golem.toml`), e a régua avisa quando ele
   passa.
 - **Contradiz uma spec ou um ADR?** Diga ao usuário. Não corrija spec fechada por conta própria.
-- **É preferência do usuário ou estado do projeto?** Não é lição: vai para a memória do agente.
+- **É um limite que o usuário deu** ("nunca apague sem me perguntar")? Não é lição: ofereça gravá-lo nos
+  "Combinados" do `AGENTS.md`. O gosto de código vai à skill `estilo`; outra preferência e o estado do
+  projeto, à memória do agente.
 
 ## 4. Regerar o índice: sem isto o gancho avisa em toda sessão
 

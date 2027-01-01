@@ -1,16 +1,17 @@
 ---
 name: configurar
-description: Configura como o Golem trabalha neste projeto e quanto ele gasta. Pergunta com botões a receita (so-eu, economico ou completo), o revisor, se a implementação para a cada parte, se as respostas trazem emojis e o que fazer diante de um risco, escreve o golem.toml e roda o golem aplicar. Use quando o usuário disser "configurar o Golem", "mudar a receita", "quero gastar menos", "não quero o revisor", "parar a cada parte", "quero respostas com emojis", "tire a minha escolha dos emojis", "quero que o Golem pergunte antes quando houver risco" ou invocar /configurar.
+description: Configura como o Golem trabalha neste projeto e quanto ele gasta. Pergunta com botões a receita (so-eu, economico ou completo), o revisor, se a implementação para a cada parte, se as respostas trazem emojis e o que fazer diante de um risco, escreve o golem.toml e roda o golem aplicar. Também grava os combinados, os limites que o usuário dá, no AGENTS.md do projeto. Use quando o usuário disser "configurar o Golem", "mudar a receita", "quero gastar menos", "não quero o revisor", "parar a cada parte", "quero respostas com emojis", "tire a minha escolha dos emojis", "quero que o Golem pergunte antes quando houver risco", "quero deixar um combinado", "mude um combinado" ou invocar /configurar.
 license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/RodrigoAnciaes/golem-sdd (texto em .claude/LICENSE)"
 ---
 
 # Configurar o Golem
 
 **Lê:** o `golem.toml` da raiz (no Golem central, também o do central), se existir, e a linha
-`python` do `golem.local.toml`.
+`python` do `golem.local.toml`. Num projeto, também a seção "Combinados" do `AGENTS.md` dele.
 **Escreve:** o `golem.toml` da raiz (no Golem central, o do central, que vale em todos os projetos). Pelo `aplicar`, escreve também o bloco "Como o Golem trabalha
 aqui" do `AGENTS.md` e o `model:` dos agentes `revisor` e `validador`. Sem Python, troca à mão
-nesse bloco só a linha "Riscos" e, com o modo sem Python aceito, a do gancho.
+nesse bloco só a linha "Riscos" e, com o modo sem Python aceito, a do gancho. Fora do bloco, escreve só
+na seção "Combinados" do `AGENTS.md` do projeto aberto.
 **Decide:** nada sozinha. Pergunta, mostra o arquivo e só grava depois do ok. O commit é do
 usuário.
 
@@ -41,6 +42,8 @@ Se a primeira linha disser `ERRO`, pare: sem o kit, o modo sai errado.
 cat golem.toml 2>/dev/null || echo "sem golem.toml neste projeto"
 cat "${GOLEM_CENTRAL:-$HOME/Golem}/golem.toml" 2>/dev/null   # só no modo plugin, como o de baixo
 cat "${GOLEM_CENTRAL:-$HOME/Golem}/projetos.md" 2>/dev/null  # os projetos registrados
+[ -f AGENTS.md ] || echo "sem AGENTS.md nesta pasta: aqui não há combinados"
+awk '/^## Combinados/{d=1; print; next} /^(## |---)/{d=0} d' AGENTS.md 2>/dev/null   # os combinados daqui
 ```
 
 No modo plugin, grave no `golem.toml` do central, salvo se o usuário pedir "só neste projeto"; diga no
@@ -64,8 +67,8 @@ sempre. A resposta nova, do passo 2, já vale na mensagem final.
 
 ## 2. Perguntar
 
-Pergunte com botões (no Claude Code, a ferramenta de pergunta), em duas chamadas: primeiro a
-receita, sozinha; depois as outras quatro, já sabendo a receita. Onde não houver botões, faça em texto
+Pergunte com botões (no Claude Code, a ferramenta de pergunta), em até três chamadas: primeiro a
+receita, sozinha; depois as outras quatro, já sabendo a receita; e, por último, os combinados. Onde não houver botões, faça em texto
 numerado. Cada opção tem um rótulo curto ("Sempre") e o resto na descrição. A recomendada vem
 primeiro.
 
@@ -107,13 +110,62 @@ Diga o valor por extenso e de qual receita ele vem, pela tabela do guia.
      assim ou pedir a explicação;
    - "Para e pergunta antes": não escreve nada até você responder.
 
-Se já há uma linha `revisor`, `parar_a_cada_parte`, `emojis` ou `riscos`, ponha "(o atual)" no fim do rótulo do valor que
-vale agora (a linha do projeto ganha da do central). Não há opção "manter": o valor atual já é uma das
-opções.
+Se já há uma linha `revisor`, `parar_a_cada_parte`, `emojis` ou `riscos`, ponha "(o atual)" no fim do
+rótulo do valor que vale agora (a linha do projeto ganha da do central). Não há opção "manter": o valor
+atual já é uma das opções.
 
 Com o pedido "tire a minha escolha dos emojis", pule as perguntas: a mudança é apagar a linha `emojis`
 do arquivo em que ela está (com as duas, a do projeto, salvo se ele pedir em todos). Siga ao ok do passo
 3 e ao `aplicar`.
+
+### Os combinados
+
+Os limites que o usuário dá ao agente ficam na seção "Combinados" do `AGENTS.md` **do projeto aberto**, e
+valem só nele, também quando o resto vai ao central. Pergunte só dentro de um projeto com `AGENTS.md`, e só
+se a seção não existe, está em "Nenhum ainda" ou ele pediu os combinados. Se ele os pediu na pasta do central
+ou numa sem `AGENTS.md`, não pergunte nem crie o arquivo: diga que um combinado vale por projeto, e que o
+peça numa conversa aberta na pasta do projeto (sem `AGENTS.md`, depois de preparar o projeto com a skill
+`iniciar-sdd`).
+
+A pergunta 6 é de marcar mais de uma:
+
+6. **"Quer deixar algum limite combinado? Vale só neste projeto, e você pode escrever o seu."**
+   - "Não apagar nem renomear arquivo sem me perguntar";
+   - "Não criar arquivo novo sem me mostrar antes";
+   - "Não mexer no que eu não pedi";
+   - "Nenhum por ora".
+
+Cada um vira uma linha com as palavras dele (a opção marcada, ou o que ele escreveu, sem resumir) e a data
+de hoje: `- "Não mexer no que eu não pedi" (AAAA-MM-DD)`. A primeira toma o lugar do "Nenhum ainda".
+
+- **Se já há combinados,** ponha-os no texto da pergunta 6, tire das opções a que já está gravada e
+  acrescente o novo depois deles.
+- **Com o pedido só dos combinados,** o `golem.toml` não entra em nenhuma pergunta: pule as perguntas 1 a 5 e
+  os passos 4 e 5. O caminho depende do pedido:
+  - "quero deixar um combinado", sem dizer qual: a pergunta 6. Com o "Nenhum por ora", termine ali;
+  - "nunca apague arquivo sem me perguntar", "combina que…": ele já disse o limite, e a 6 também se pula;
+  - "mude um combinado", "tire um combinado": edite a linha dele. Se ele não disse qual, pergunte, com o texto
+    de cada um, numerado, dentro da pergunta; se não há nenhum, diga isso e faça a 6. Sem mais nenhum, volta
+    o "- Nenhum ainda.".
+
+  Depois, só a pergunta de gravar, com as linhas de antes e de depois, o caminho do `AGENTS.md` e os botões
+  "Gravar" e "Não gravar".
+- **Na mensagem final,** diga as linhas que entraram, mudaram ou saíram, o caminho do `AGENTS.md` (o commit é do
+  usuário), que a mudança já vale nesta conversa, e como mudar: "peça 'mude um combinado' ou edite a linha".
+- **Sem a seção** (um `AGENTS.md` de antes dela), crie-a, com a primeira linha no lugar do "Nenhum ainda",
+  antes de `## Regras` ou, sem esse título, no fim do arquivo:
+
+```markdown
+## Combinados
+
+Os limites que o usuário deu, com as palavras dele e a data. Valem em toda tarefa, também nas
+pequenas: se o que você vai fazer bate num deles, pare e pergunte antes. O que uma spec aprovada já
+diz não se pergunta de novo. Quando ele der um limite para daqui em diante ("nunca…", "sempre me
+pergunte antes de…"), siga-o já e ofereça, no fim da mensagem, gravá-lo aqui, e não na memória, neste
+formato: `- "as palavras dele" (AAAA-MM-DD)`. Só grave com o sim.
+
+- Nenhum ainda.
+```
 
 A escolha é do usuário.
 
@@ -128,8 +180,7 @@ texto). A `riscos` também não vem da receita, mas tem um padrão, `"avisar"`: 
 A exceção é o "só neste projeto": com `"perguntar"` no central, "Faz e avisa" grava `riscos = "avisar"`.
 Com o "só neste projeto", compare cada uma das cinco, também a `receita`, com o que valeria sem ela,
 que é a linha do central, se há, e só depois a receita (sem nenhuma, a `economico`) ou o padrão da
-`riscos`: escreva a que for
-diferente, e tire a que for igual.
+`riscos`: escreva a que for diferente, e tire a que for igual.
 Mantenha as linhas das outras chaves e os comentários que já existiam. A tabela das receitas está no
 guia.
 
@@ -139,9 +190,9 @@ guia.
 receita = "economico"            # so-eu | economico | completo
 ```
 
-Se as respostas não mudam nada no arquivo, não grave nem peça o ok: siga aos passos 4 e 5, porque o
-`aplicar` pode estar pendente, e diga na mensagem final que a configuração já era essa (e, com o
-"em todos", que linhas deste projeto continuam valendo aqui).
+Se as respostas não mudam nada no `golem.toml` e não há combinado a gravar, não grave nem
+peça o ok: siga aos passos 4 e 5, porque o `aplicar` pode estar pendente, e diga na mensagem final que a
+configuração já era essa (e, com o "em todos", que linhas deste projeto continuam valendo aqui).
 
 Senão, peça o ok com botões ("Gravar e aplicar" ou "Não gravar"). Tudo o que ele precisa ler vai
 dentro do texto da própria pergunta, porque um texto à parte, antes dela, se perde. Nesta ordem:
@@ -155,7 +206,9 @@ dentro do texto da própria pergunta, porque um texto à parte, antes dela, se p
    linhas do `projetos.md` do central; sem nenhuma, "nos projetos que você registrar") ou "só neste
    projeto";
 3. **o arquivo inteiro**, com os comentários, depois da frase "Gravo este `golem.toml` e rodo o `golem
-   aplicar`?". O resumo do item 1 não o substitui.
+   aplicar`?". O resumo do item 1 não o substitui. Se ele não muda, diga só isso;
+4. **os combinados, se há:** as linhas que entram, mudam ou saem, inteiras, e o caminho do `AGENTS.md` em
+   que gravam.
 
 Grave só depois do ok.
 
@@ -187,8 +240,10 @@ do modo sem Python do passo 6 (ela vem aqui, uma vez só). Se ainda não houver 
 - o `golem.toml` fica escrito;
 - a escolha dos riscos não espera o `aplicar`: no bloco do `AGENTS.md` do projeto aberto, troque à mão a
   linha "Riscos" pela do valor que vale ali (a do projeto ganha da do central), uma destas duas, que são as
-  que o `aplicar` gera. Se o bloco é de antes dela, acrescente-a depois da linha do gancho. Na pasta do
-  central não há `AGENTS.md`: não crie um, e diga que a escolha só chega aos projetos com o `aplicar`.
+  que o `aplicar` gera. Se o bloco é de antes dela, acrescente-a depois da linha do gancho. Sem bloco
+  nenhum, ponha-a no fim do arquivo, entre uma linha `<!-- golem:inicio -->` e uma `<!-- golem:fim -->`: é
+  ali que o `aplicar` escreve o bloco depois. Na pasta do central não há `AGENTS.md`: não crie um, e diga
+  que a escolha só chega aos projetos com o `aplicar`.
 
   ```markdown
   - **Riscos:** avisar: o pedido perde dado, quebra o que funciona ou abre uma brecha? Faça-o e avise no fim da mensagem, com três saídas: corrigir, deixar assim, me explica (você explica o risco).

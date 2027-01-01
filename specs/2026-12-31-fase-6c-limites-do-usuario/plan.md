@@ -31,12 +31,12 @@ fase, aprovado com a spec. Em cada grupo, as `refs:` das lições que a régua a
 **Reaproveita:** o passo 3 da `configurar` (o ok com o antes e o depois) e o conciliador, que já exige a seção igual nos
 dois `AGENTS.md`.
 
-- [ ] `templates/AGENTS.md` e `AGENTS.md`: a seção "Combinados" e a frase da regra 7 sobre o limite.
-- [ ] `configurar/SKILL.md`: a terceira chamada, a gravação no `AGENTS.md`, a seção criada quando falta, e a descrição
+- [x] `templates/AGENTS.md` e `AGENTS.md`: a seção "Combinados" e a frase da regra 7 sobre o limite.
+- [x] `configurar/SKILL.md`: a terceira chamada, a gravação no `AGENTS.md`, a seção criada quando falta, e a descrição
   da skill com os pedidos novos ("quero deixar um combinado").
-- [ ] `docs/licoes/README.md`, `licao/SKILL.md` e `docs/operacao-das-conversas.md`: para onde vai o limite.
-- [ ] `test_golem.py`: o `aplicar` não toca a seção, e o combinado escrito nela fica byte a byte.
-- [ ] `README.md`, `WORKFLOW.md` e `iniciar-sdd/SKILL.md`: o que a `configurar` pergunta.
+- [x] `docs/licoes/README.md`, `licao/SKILL.md` e `docs/operacao-das-conversas.md`: para onde vai o limite.
+- [x] `test_golem.py`: o `aplicar` não toca a seção, e o combinado escrito nela fica byte a byte.
+- [x] `README.md`, `WORKFLOW.md` e `iniciar-sdd/SKILL.md`: o que a `configurar` pergunta.
 
 ## G3 — A lição contada (R6, R7, R8, R9)
 

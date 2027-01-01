@@ -297,8 +297,9 @@ Se o `--gerar` recusar porque nenhuma lição está no git, faltou o `git add`.
 - grave no `golem.toml` do central as respostas das perguntas 4 e 7, como no passo 6.
 
 Pule o índice e o `aplicar`, e diga ao usuário que pulou: o bloco do `AGENTS.md` fica com a receita
-`economico` do modelo até o `aplicar` rodar, e a escolha dos emojis, gravada no central, só chega aos
-projetos com ele.
+`economico` do modelo até o `aplicar` rodar, e as escolhas do central (os emojis, os riscos) só chegam
+aos projetos com ele. A dos riscos tem um atalho sem Python: pedir "configurar o Golem" numa conversa aberta
+no projeto, que troca a linha dela à mão.
 
 ## 8. Fechar
 
@@ -321,6 +322,8 @@ Depois:
 - **Abra uma sessão nova do Claude Code na pasta do projeto** (`<pasta>`). Na primeira vez, ele
   pergunta se você confia na pasta: aceite, e só então o Golem liga ali.
 - Lá, o próximo passo é a skill `constituicao`.
+- Uma linha: "Lá, 'configurar o Golem' também define se ele avisa ou pergunta antes de um pedido com risco,
+  e grava os seus limites, como 'não apagar arquivo sem me perguntar'."
 - **Se o projeto já tem código**, uma linha: "Lá, você também pode pedir 'aprenda o meu estilo' (a skill
   `estilo`) e 'monte o catálogo' do que já dá para reaproveitar (a skill `catalogo`)."
 - **Num jogo do Roblox**, antes da primeira fase: a seção 1 do `$KIT/docs/guia-roblox.md`
@@ -349,8 +352,9 @@ Com o kit copiado na `.claude/` do projeto (o caminho do Codex), o projeto é a 
 4. Se o projeto usa o Codex, rode também `python3 "$KIT/.claude/instalar_codex.py"`: ele gera
    `.agents/skills/`, `.codex/agents/` e `.codex/hooks.json` (detalhe no `README.md` do kit, "Usando
    com o Codex").
-5. Avise que skill nova só aparece numa sessão nova, e que "configurar o Golem" pergunta a receita e se
-   as respostas trazem emojis (a cópia não pergunta aqui). Feche como no passo 8, sem a parte do central.
+5. Avise que skill nova só aparece numa sessão nova, e que "configurar o Golem" pergunta a receita, se
+   as respostas trazem emojis, o que fazer diante de um risco e que limites deixar combinados (a cópia
+   não pergunta aqui). Feche como no passo 8, sem a parte do central.
 
 O `AGENTS.md` precisa conter a ordem de leitura das specs, os comandos reais do projeto, as
 convenções e as regras. Preencha os comandos lendo `package.json`, `Makefile`, `pyproject.toml` ou

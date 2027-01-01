@@ -34,7 +34,9 @@ em que ação a lição chega):
 4. **o usuário corrigiu** um entendimento seu.
 
 Se você não consegue escrever a seção "O que se achava", não é lição: é documentação, e o lugar
-dela é outro. Preferência do usuário e estado do projeto vão para a memória do agente.
+dela é outro. O limite que o usuário dá ("nunca apague sem me perguntar") vai aos "Combinados" do
+`AGENTS.md`, com o sim dele; o gosto de código, à skill `estilo`; outra preferência e o estado do
+projeto, à memória do agente.
 
 ## Atualizar em vez de criar
 

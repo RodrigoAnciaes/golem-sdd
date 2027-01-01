@@ -16,8 +16,10 @@ escrito; e o Sonnet e o Opus contam ao usuário o caso da lição que mudou o qu
 - [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem puladas. **N** é
   316 (a contagem em `bc6b33d`) mais os testes novos, anotados aqui ao fim de cada grupo.
   - G1 (2027-01-01): 324 passed, 0 falhas, 0 pulados (8 novos).
+  - G2 (2027-01-01): 326 passed, 0 falhas, 0 pulados (2 novos).
 - [ ] `"$PY" .claude/regua.py --conferir` → `ok       .claude/indice/licoes.yaml`, sai 0, sem `AVISO`.
-- [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 2.850, para sobrar espaço aos combinados.
+- [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 2.850, para sobrar espaço aos combinados. Conta-se no
+  locale padrão do Git Bash: com `LC_ALL=C.UTF-8`, o mesmo arquivo dá uns 30 a mais.
 - [ ] `tr -d '\r' < templates/roblox/regras-de-area.md | tr '\n' ' ' | grep -oi "avisar e deixar" | wc -l` → `0`; com
   `'siga a linha "Riscos"'` no lugar → `7`.
 - [ ] `grep -rnE "Preferência do usuário|É preferência do usuário|O gancho não o usa" AGENTS.md templates/AGENTS.md
