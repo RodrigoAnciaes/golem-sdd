@@ -114,5 +114,7 @@ caso, mas disse que a do kit era "do projeto". Nas sessões da spec em que usou 
 ## Definição de pronto
 
 - [ ] Tudo acima marcado, com a evidência.
-- [ ] Revisor e validador sem bloqueio em cada grupo, e o guardião sobre o diff inteiro.
+- [x] Revisor e validador sem bloqueio em cada grupo, e o guardião sobre o diff inteiro.
+- [ ] A resposta do autor do kit, com a data, às duas perguntas da validação: o L3.1 no Opus (corrigir ou deixar como
+  limite) e a decisão A, revista (reforçar os combinados com uma regra de permissão ou não).
 - [ ] A decisão 25 registrada, e a linha da 6c no roteiro com o "pronto" combinado com a conversa gerente.
