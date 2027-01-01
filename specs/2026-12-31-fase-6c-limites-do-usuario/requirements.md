@@ -162,7 +162,8 @@ lista logo depois dela, 0 de 4; não se separou qual das duas mudanças resolveu
   provavelmente os pegaria. Não foi testado. Um script que apaga, ou um `bash -c`, escapa.
 - **O que continua valendo contra ela:** mexe na configuração do usuário, não vale no Codex e só cobre limites que se
   escrevem como comando ou pasta.
-- **Quem decide:** o autor do kit, com isto à vista (a responder).
+- **A resposta do autor do kit, com isto à vista:** "Não, deixar assim" (2027-01-01), a "Reforçar os combinados com uma
+  regra de permissão do Claude Code?". A decisão fica.
 
 **B. O limite vai aos "Combinados", e não à memória (R5). É do autor do kit.** A memória do agente fica naquela máquina:
 o Codex e outra pessoa do projeto não a veem.

@@ -115,6 +115,6 @@ caso, mas disse que a do kit era "do projeto". Nas sessões da spec em que usou 
 
 - [ ] Tudo acima marcado, com a evidência.
 - [x] Revisor e validador sem bloqueio em cada grupo, e o guardião sobre o diff inteiro.
-- [ ] A resposta do autor do kit, com a data, às duas perguntas da validação: o L3.1 no Opus (corrigir ou deixar como
-  limite) e a decisão A, revista (reforçar os combinados com uma regra de permissão ou não).
+- [x] A resposta do autor do kit à decisão A, revista: "Não, deixar assim" (2027-01-01).
+- [ ] A resposta dele ao L3.1 no Opus, com a data: corrigir ou deixar como limite.
 - [ ] A decisão 25 registrada, e a linha da 6c no roteiro com o "pronto" combinado com a conversa gerente.
