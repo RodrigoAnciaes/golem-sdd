@@ -56,7 +56,7 @@ dois `AGENTS.md`.
 
 ## G4 — Verificação
 
-- [ ] Os comandos do `validation.md`, com a linha de resumo lida.
+- [x] Os comandos do `validation.md`, com a linha de resumo lida.
 - [ ] As rodadas L1 a L3, com a evidência anotada no `validation.md`.
 - [ ] A decisão 25 na seção 8 do plano e a marca de feita na seção 7.
 - [ ] O PR, o guardião sobre o diff inteiro e o PEDIDO à conversa gerente.
