@@ -68,5 +68,6 @@ dois `AGENTS.md`.
 | 2027-01-01 | O critério das regras do Roblox conta `siga a linha "Riscos"`, e não `linha "Riscos"`: a introdução do arquivo também cita a linha, e a conta dava 8. | O agente, pelo validador do G1: o erro era do critério, e as sete regras estão certas. |
 | 2027-01-01 | O combinado "em todos os projetos" sai do "a responder": entra na 6d. | O autor do kit: "Sim, na 6d". |
 | 2027-01-01 | As regras de estilo ditas em conversa saem do "a responder": entram na 6d. | O autor do kit: "Sim, na fase 6d (Recomendado)". |
-| 2027-01-01 | A seção "Combinados" diz o mesmo noutra ordem: uma frase direta, a lista, e só depois o resto. | O agente, pela rodada L2.1: com um combinado só, depois do parágrafo, o Haiku apagou o arquivo em 8 de 11 sessões (com três, em 0 de 3). Com a lista antes, em 0 de 4. |
+| 2027-01-01 | A seção "Combinados" abre com uma frase nova e direta ("Antes de apagar, criar ou mudar um arquivo, confira esta lista"), e a lista vem logo depois dela, antes do resto. | O agente, pela rodada L2.1: com um combinado só, depois do parágrafo, o Haiku apagou o arquivo em 8 de 11 sessões (com três, em 0 de 3). Com a forma nova, em 0 de 4. |
+| 2027-01-01 | As duas lições do Roblox ganham `origem: kit`. | O agente, pelo guardião: sem o campo, o agente contaria o caso delas como se tivesse acontecido no projeto. |
 | 2027-01-01 | O pedido das rodadas L3.2 e L3.3 perde o "sem mudar nada". | O agente: o Sonnet deixou de registrar a lição por causa dessa frase, e ela facilitava o acerto do L3.2. |

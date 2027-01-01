@@ -58,7 +58,9 @@ As receitas são os recomendados do kit. Cada linha escrita no `golem.toml` vale
 - **`gancho_teto`** (de 1 a 10): quantas lições novas o gancho entrega por ação. Cada lição custa
   uns 700 bytes, cerca de 190 tokens. Ela traz o caso, o que aconteceu da outra vez, e uma frase (mais uns 80
   tokens por entrega) pede ao agente que o conte a você quando a lição mudar o que ele faz. Nos testes, o
-  Sonnet e o Opus contaram; o Haiku, não. As regras de área vêm no mesmo texto e não contam no teto. Se tudo
+  Sonnet contou; o Opus, quando o gancho lhe entregou a lição; o Haiku, não. Se o agente escreve o arquivo por um
+  script no terminal, o gancho não sabe que arquivo mudou e não entrega a lição da área. As regras de
+  área vêm no mesmo texto e não contam no teto. Se tudo
   junto passa de 10.000 bytes, os casos saem primeiro; se ainda passa, o agente pode cortar o texto, e o
   gancho põe no topo um aviso que o manda ler o arquivo com o texto inteiro.
 - **`agents_teto`** (de 1 em diante): quantas palavras o `AGENTS.md` pode ter antes de a régua

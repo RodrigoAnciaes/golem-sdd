@@ -3,6 +3,7 @@ id: os-testes-do-place-so-valem-com-o-jogo-ligado
 data: 2026-11-21
 area: codigo
 tipo: premissa-falsa
+origem: kit
 custo: "na fase 2 do Golem, três rodadas de teste no Studio até achar um jeito de testar o código novo"
 gatilho: "rodar módulos do place pelo execute_luau do Studio MCP, em modo de edição, logo depois de editá-los pelo multi_edit"
 refs:

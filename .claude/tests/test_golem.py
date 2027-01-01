@@ -801,7 +801,7 @@ def test_a_configurar_cria_a_secao_dos_combinados_igual_a_do_modelo():
     skill = (RAIZ / ".claude" / "skills" / "configurar" / "SKILL.md").read_text(encoding="utf-8")
     secao = _secao_dos_combinados(modelo)
     assert _secao_dos_combinados(skill) == secao
-    # A lista vem antes do resto: no fim do parágrafo, o Haiku passou por cima de um combinado sozinho.
+    # Uma frase direta e a lista logo depois: no fim do parágrafo, o Haiku passou por cima de um combinado sozinho.
     assert secao.index("confira esta lista") < secao.index("- Nenhum ainda.\n") < secao.index("spec aprovada")
 
 

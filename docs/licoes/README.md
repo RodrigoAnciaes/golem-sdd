@@ -85,7 +85,8 @@ circunstância. O gancho o entrega com a lição, e pede ao agente que o conte a
 regulares que dizem ao gancho em que ação entregar a lição (abaixo).
 
 As lições de `docs/licoes/` que vêm com o kit trazem também **`origem: kit`**, logo abaixo do
-`tipo:`. Não ponha esse campo nas suas: numa lição do kit, a régua não avisa da ref a um arquivo que
+`tipo:`. Não ponha esse campo nas suas: com ele, o agente conta o caso como "Uma lição do Golem", e não
+como algo que aconteceu no seu projeto. E, numa lição do kit, a régua não avisa da ref a um arquivo que
 não existe, porque o projeto recebe as lições do kit, e não os testes e as specs que elas citam. (No
 repositório do próprio kit é o contrário: toda lição leva o campo, e um teste confere.)
 

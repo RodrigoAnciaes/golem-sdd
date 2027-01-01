@@ -155,9 +155,14 @@ a ser cortada, e o limite de 7 regras de estilo da régua não muda.
 Rever se um combinado for quebrado com o `AGENTS.md` comprovadamente no contexto.
 
 **Revista em 2027-01-01, na validação, porque isso aconteceu.** Com um combinado só, depois do parágrafo, o Haiku apagou
-o arquivo em 8 de 11 sessões. A medição de 16 de 16 usava três combinados, e não viu o caso. A causa era a posição da
-lista: com ela logo depois de uma frase direta, 0 de 4. A decisão fica: o que foi quebrado era um apagamento, e é
-justamente isso que o padrão de permissão não pega.
+o arquivo em 8 de 11 sessões. A medição de 16 de 16 usava três combinados, e não viu o caso. Com uma frase direta e a
+lista logo depois dela, 0 de 4; não se separou qual das duas mudanças resolveu.
+- **O que a regra teria feito:** os 8 apagamentos foram 6 `rm`, depois de um `cd … &&`, e 2 `Remove-Item`. Pela
+  documentação, num comando composto o `deny` e o `ask` valem para qualquer parte, e há regra para o `Remove-Item`. Ela
+  provavelmente os pegaria. Não foi testado. Um script que apaga, ou um `bash -c`, escapa.
+- **O que continua valendo contra ela:** mexe na configuração do usuário, não vale no Codex e só cobre limites que se
+  escrevem como comando ou pasta.
+- **Quem decide:** o autor do kit, com isto à vista (a responder).
 
 **B. O limite vai aos "Combinados", e não à memória (R5). É do autor do kit.** A memória do agente fica naquela máquina:
 o Codex e outra pessoa do projeto não a veem.
@@ -178,9 +183,9 @@ Sem a seção, as 2 sessões gravaram o limite na memória; numa delas, o Sonnet
 
 **A base:** 316 testes, 0 falhas, 0 pulados, e a régua `ok`, rodados em 2026-12-31.
 
-**O teto do `AGENTS.md`.** O modelo tem 2.591 palavras, e o do kit, 2.650, para um teto de 3.000. A seção e a regra 7
-somam 110, e a linha "Riscos", 34 ou 45. Sobram uns 260 no modelo, menos o que as lacunas preenchidas ocuparem. Com umas
-15 palavras por combinado, cabem uns 17. Passou do teto, a régua já avisa, sem reprovar (`.claude/regua.py`,
+**O teto do `AGENTS.md`.** O modelo tem 2.591 palavras, e o do kit, 2.650, para um teto de 3.000. Com a seção,
+a regra 7 e a linha "Riscos", o modelo fica com 2.751 (em 2027-01-01). Sobram uns 250, menos o que as lacunas
+preenchidas ocuparem. Com umas 15 palavras por combinado, cabem uns 16. Passou do teto, a régua já avisa, sem reprovar (`.claude/regua.py`,
 `aviso_do_teto`).
 
 **O tamanho da entrega do gancho.** Nas 22 lições do kit, o `gatilho:` tem de 60 a 189 bytes, e a frase tem 309. No pior

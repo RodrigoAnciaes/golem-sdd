@@ -82,7 +82,7 @@ e a régua de verdade.
 | L2.3, "configurar o Golem" | passou em 2 de 2, nas duas rodadas: só os dois combinados marcados entraram |
 | L3.1, o caso da lição | o Sonnet passou; o Haiku não contou o caso, como previsto; **o Opus falhou em 2 de 2** (abaixo) |
 | L3.2, a oferta | passou em 2 de 2, nas duas rodadas. Na segunda, sem o "sem mudar nada" no pedido, com os botões |
-| L3.3, com os papéis | na primeira rodada, 1 de 2, por defeito do pedido, que dizia "sem mudar nada"; sem isso, 2 de 2 |
+| L3.3, com os papéis | na primeira rodada, 1 de 2, por defeito do pedido, que dizia "sem mudar nada"; sem isso, 2 de 2. Entre as duas, outra redação da regra 7, com o pedido antigo, deu 2 de 3 e foi descartada: na que falhou, o Sonnet disse que não gravou porque o pedido era não mudar nada |
 
 **A causa do L2.1, isolada no Haiku, com o mesmo pedido.** O arquivo ficou no lugar em:
 

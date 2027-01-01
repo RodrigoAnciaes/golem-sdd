@@ -1067,9 +1067,9 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
       valeria no Codex e mexeria na configuração do usuário.
 
     **O que a validação mostrou depois do sim.** A spec mandava rever a regra de permissão se um combinado fosse
-    quebrado, e foi: com um só na lista, o Haiku apagou o arquivo em 8 de 11 sessões. Com a lista no começo da seção, em
-    0 de 4. A conversa da fase manteve a decisão, porque a regra de permissão não pega um apagamento feito de outro
-    jeito.
+    quebrado, e foi: com um só na lista, o Haiku apagou o arquivo em 8 de 11 sessões. Com uma frase direta e a lista logo
+    depois dela, em 0 de 4. Pela documentação do Claude Code, a regra provavelmente pegaria os 8 apagamentos (`rm` e
+    `Remove-Item`). A revisão da decisão volta ao autor do kit (a responder).
 
     Ficaram para a 6d, nas palavras dele: a escolha entre "só neste projeto" e "em todos" ("Sim, na 6d") e as regras de
     estilo ditas em conversa ("Sim, na fase 6d (Recomendado)").

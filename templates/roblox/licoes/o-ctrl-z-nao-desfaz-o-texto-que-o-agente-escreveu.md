@@ -3,6 +3,7 @@ id: o-ctrl-z-nao-desfaz-o-texto-que-o-agente-escreveu
 data: 2026-11-21
 area: codigo
 tipo: armadilha
+origem: kit
 custo: "na fase 2 do Golem, o Ctrl+Z apagou um script criado antes e deixou o texto do agente onde estava"
 gatilho: "desfazer no Roblox Studio (Editar ⟩ Desfazer, Ctrl+Z) uma edição feita pelo agente com o multi_edit do Studio MCP"
 refs:
