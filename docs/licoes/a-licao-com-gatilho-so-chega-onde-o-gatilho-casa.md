@@ -8,7 +8,7 @@ custo: "uma rodada de revisão da spec da fase 4c: a segunda leitura do revisor 
 gatilho: "decidir que lições do kit vão a um projeto do Golem central, ou contar com a entrega de uma lição pela área dela"
 refs:
   - '.claude/hooks/licoes_relevantes.py:25 `só é candidata quando um deles casa com a ação`'
-  - '.claude/hooks/licoes_relevantes.py:402 `if expressoes:`'
+  - '.claude/hooks/licoes_relevantes.py:403 `if expressoes:`'
   - '.claude/tests/test_gancho.py:48 `test_licao_com_gatilho_nao_entra_so_pela_area`'
   - 'o relatório do revisor do G3 da fase 4c (2026-12-11): um `sed -n 30,60p docs/guia-roblox.md` trouxe duas lições do Roblox do kit'
 gatilhos:

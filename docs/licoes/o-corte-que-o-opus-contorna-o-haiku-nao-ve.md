@@ -10,7 +10,7 @@ gatilhos:
   - '(claude(\.exe)?|\$cc)"?\s+-p\b'
   - '--model\s+"?(claude-)?(opus|sonnet|haiku)'
 refs:
-  - '.claude/hooks/licoes_relevantes.py:744 `LIMITE_DO_AGENTE = 10_000`'
+  - '.claude/hooks/licoes_relevantes.py:759 `LIMITE_DO_AGENTE = 10_000`'
   - 'specs/2026-12-28-correcao-texto-longo-do-gancho/requirements.md, Contexto, E3 e E4'
 ---
 

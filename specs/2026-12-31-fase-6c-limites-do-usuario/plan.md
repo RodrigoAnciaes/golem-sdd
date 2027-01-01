@@ -42,17 +42,17 @@ dois `AGENTS.md`.
 
 **Reaproveita:** o `campo()` e o `sinal_de()` do gancho, que já abre o Markdown da lição, e o lugar da `FRASE_DO_GOSTO`.
 
-- [ ] `.claude/hooks/licoes_relevantes.py`: o caso e o `do kit` em cada item, a frase depois das lições, a montagem sem o
+- [x] `.claude/hooks/licoes_relevantes.py`: o caso e o `do kit` em cada item, a frase depois das lições, a montagem sem o
   caso acima do limite, e o topo do arquivo.
-- [ ] `test_gancho.py`:
+- [x] `test_gancho.py`:
   - a lição traz o caso; a do kit, a marca; sem `gatilho:`, a linha sai como hoje;
   - a frase sai uma vez, e não sai quando só chegam regras; a parte do acervo geral, só com lição dele;
   - acima de 10.000 bytes com o caso, e abaixo sem ele, a entrega sai sem o caso, sem a frase e sem o aviso de corte;
   - `test_sete_regras_de_gosto_cabem_com_o_roblox` passa a usar o `gatilho:` e a `origem:` reais das lições do kit.
-- [ ] `licao/SKILL.md`: a oferta, as duas exceções, o `gatilho:` como o caso que se conta e a linha 103; a regra 7 nos
+- [x] `licao/SKILL.md`: a oferta, as duas exceções, o `gatilho:` como o caso que se conta e a linha 103; a regra 7 nos
   dois `AGENTS.md`; e o `docs/licoes/README.md`, linhas 80 e 119.
-- [ ] `implementar-fase/SKILL.md`, linha 105: quando a oferta da lição sai.
-- [ ] A lição da pasta de rascunho, a frase na `validar-fase` e a nota na decisão 24.
+- [x] `implementar-fase/SKILL.md`, linha 105: quando a oferta da lição sai.
+- [x] A lição da pasta de rascunho, a frase na `validar-fase` e a nota na decisão 24.
 
 ## G4 — Verificação
 

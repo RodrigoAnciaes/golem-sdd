@@ -17,6 +17,7 @@ escrito; e o Sonnet e o Opus contam ao usuário o caso da lição que mudou o qu
   316 (a contagem em `bc6b33d`) mais os testes novos, anotados aqui ao fim de cada grupo.
   - G1 (2027-01-01): 324 passed, 0 falhas, 0 pulados (8 novos).
   - G2 (2027-01-01): 326 passed, 0 falhas, 0 pulados (2 novos).
+  - G3 (2027-01-01): 333 passed, 0 falhas, 0 pulados (7 novos).
 - [ ] `"$PY" .claude/regua.py --conferir` → `ok       .claude/indice/licoes.yaml`, sai 0, sem `AVISO`.
 - [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 2.850, para sobrar espaço aos combinados. Conta-se no
   locale padrão do Git Bash: com `LC_ALL=C.UTF-8`, o mesmo arquivo dá uns 30 a mais.

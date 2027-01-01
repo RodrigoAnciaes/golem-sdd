@@ -56,9 +56,11 @@ As receitas são os recomendados do kit. Cada linha escrita no `golem.toml` vale
   lições se buscam à mão em `docs/licoes/`, e as regras de área e o seu estilo, no
   `docs/regras-de-area.md` (o modo sem Python, abaixo).
 - **`gancho_teto`** (de 1 a 10): quantas lições novas o gancho entrega por ação. Cada lição custa
-  uns 550 bytes, cerca de 150 tokens. As regras de área vêm no mesmo texto e não contam no teto; se
-  tudo junto passa de 10.000 bytes, o agente pode cortar o texto, e o gancho põe no topo um aviso que o
-  manda ler o arquivo com o texto inteiro.
+  uns 700 bytes, cerca de 190 tokens. Ela traz o caso, o que aconteceu da outra vez, e uma frase (mais uns 80
+  tokens por entrega) pede ao agente que o conte a você quando a lição mudar o que ele faz. Nos testes, o
+  Sonnet e o Opus contaram; o Haiku, não. As regras de área vêm no mesmo texto e não contam no teto. Se tudo
+  junto passa de 10.000 bytes, os casos saem primeiro; se ainda passa, o agente pode cortar o texto, e o
+  gancho põe no topo um aviso que o manda ler o arquivo com o texto inteiro.
 - **`agents_teto`** (de 1 em diante): quantas palavras o `AGENTS.md` pode ter antes de a régua
   (`regua.py --gerar` e `--conferir`) avisar. O arquivo entra inteiro em toda conversa. Acima do
   teto, a regra que só vale para quem mexe numa área sai para o `docs/regras-de-area.md` (a skill

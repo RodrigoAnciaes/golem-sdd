@@ -115,7 +115,7 @@ não direto ao usuário (`docs/operacao-das-conversas.md`, "O fluxo das decisõe
 ela vai à GER, que oferece ao usuário abrir a EST.
 
 Achado fora do escopo não se corrige no meio da fase: vira lição (se cumprir um dos quatro
-motivos da regra 7), aviso à gerente ou um item na caixa de achados
+motivos da regra 7; a skill `licao` oferece antes de guardar), aviso à gerente ou um item na caixa de achados
 (`docs/operacao-das-conversas.md`).
 
 ---

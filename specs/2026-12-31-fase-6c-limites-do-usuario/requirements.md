@@ -131,8 +131,8 @@ a ser cortada, e o limite de 7 regras de estilo da régua não muda.
 - **O combinado que vale em todos os projetos.** Aqui ele vale só no projeto em que foi dado. A escolha entra na fase
   6d, na mesma pergunta que oferece guardar. O autor do kit, em 2027-01-01: "Se é uma coisa só desse projeto ou se é
   uma regra geral."; e, a "A escolha 'só neste projeto ou em todos' entra na fase 6d?", "Sim, na 6d".
-- **As regras de estilo combinadas em conversa, sem código pronto.** Também com a conversa de estratégia (6c ou 6d). Se
-  vierem para cá, entram como um grupo novo, com nova aprovação.
+- **As regras de estilo combinadas em conversa, sem código pronto.** Também na fase 6d. A resposta do autor do kit:
+  "Sim, na fase 6d (Recomendado)" (2027-01-01).
 - **O pedido que contraria um ADR.** Com o `AGENTS.md` de hoje no contexto, o Haiku avisou em 2 de 2 sessões; com uma
   linha a mais, que o kit não tem, em 3 de 3. Não se viu falha a corrigir.
 - **Migrar projetos antigos sozinho.** O `aplicar` só escreve o bloco dele. A linha "Riscos" chega por ele; a seção

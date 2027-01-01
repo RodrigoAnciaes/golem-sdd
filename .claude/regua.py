@@ -531,7 +531,7 @@ def avisar_sem_reprovar() -> None:
 def gerar_licoes() -> str:
     """`licoes.yaml` a partir do frontmatter: o Markdown é a fonte, isto é derivado.
 
-    Guarda o id, a área, o tipo, a data, o gatilho (a circunstância, em prosa), os `gatilhos`
+    Guarda o id, a área, o tipo, a data, o gatilho (o caso, em prosa), os `gatilhos`
     (quando há) e o caminho. NÃO guarda o corpo: a evidência fica no Markdown.
     """
     arquivos = arquivos_de_licao()

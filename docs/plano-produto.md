@@ -60,7 +60,7 @@ foi **medido**, não estimado (seção 1.2).
 | `implementar-fase` | 5.119 bytes | ~1,3 mil |
 | `docs/operacao-das-conversas.md` (o fecho e o cartão moram nele, e seis skills mandam abri-lo) | 17.765 bytes | ~4,7 mil |
 | `sessao-gerente` + referência | 13.704 bytes | ~3,6 mil, mais a leitura do git e do GitHub a cada rodada |
-| gancho, por ação | até 4 lições × ~550 bytes | até ~600, só com lição nova |
+| gancho, por ação | até 4 lições × ~700 bytes, e a frase do caso | até ~850, só com lição nova |
 | gancho **quebrado**, por ação | aviso de 340 bytes | ~90 **em toda ação** |
 | suporte ao Codex | nada em tempo de uso | custa manutenção (o instalador e 12 mil caracteres de teste) |
 
@@ -1045,6 +1045,16 @@ Até lá, ninguém confirmou que as regras acertam o gosto de alguém.
     A leitura da fase, na spec que ele aprovou (`specs/2026-12-31-fase-6b-indice-da-documentacao/requirements.md`,
     com a medição): a documentação de um projeto é documento vivo, e a decisão 13 põe a busca na hora nesse caso;
     e não há peça comum a criar entre as lições, o catálogo e este índice.
+
+    **Nota de 2027-01-01, da fase 6c, sem mudar a decisão.** A medição da 6b rodou com os projetos de teste na
+    pasta de rascunho da sessão, de onde o Claude Code não carrega o `CLAUDE.md`: o agente trabalhou sem o
+    `AGENTS.md` (lição `o-claude-md-nao-carrega-na-pasta-de-rascunho`).
+    - **O Haiku e o ADR:** refeito com o `AGENTS.md` no contexto, ele avisou em 2 de 2 sessões. A frase "não o viu
+      em nenhuma de 5 sessões" não se confirmou.
+    - **O ganho do índice** ("4 de 5" com o kit de então,
+      `specs/2026-12-31-fase-6b-indice-da-documentacao/requirements.md:111`) não foi refeito: não se sabe se seria o
+      mesmo. A função continua de pé: a skill é chamada pelo nome e lê a `docs/` na hora, sem depender do
+      `AGENTS.md`.
 
 **Em aberto, uma de cada vez:**
 1. **O nome como marca:** há outros projetos de software chamados Golem. Vale buscar no INPI antes

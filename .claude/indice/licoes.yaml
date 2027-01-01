@@ -71,6 +71,13 @@ licoes:
     gatilho: "a spec da fase 3 leu na documentação que o CLAUDE.md sobe a toda pasta acima e tirou disso que o do Golem central chegaria a cada projeto de ~/Golem/jogos/ (a pasta que hoje é projetos/)"
     gatilhos: ["(^|/)CLAUDE\\.md$", "\\.claude-plugin/"]
     arquivo: docs/licoes/o-claude-md-da-pasta-de-cima-nao-chegou-ao-jogo.md
+  o-claude-md-nao-carrega-na-pasta-de-rascunho:
+    area: "processo"
+    tipo: "premissa-falsa"
+    data: "2026-12-31"
+    gatilho: "o teste parecia mostrar que o agente ignorava as regras, mas o arquivo delas nem tinha sido lido, porque o projeto de teste estava na pasta de rascunho"
+    gatilhos: ["(claude(\\.exe)?|\\$cc)\"?\\s+-p\\b"]
+    arquivo: docs/licoes/o-claude-md-nao-carrega-na-pasta-de-rascunho.md
   o-corte-que-o-opus-contorna-o-haiku-nao-ve:
     area: "processo"
     tipo: "premissa-falsa"
@@ -155,4 +162,4 @@ licoes:
     gatilho: "um teste manual da skill diagnostico: abrir o Claude Code com o LOCALAPPDATA numa pasta vazia, para ver o caminho de uma máquina sem Python"
     gatilhos: ["\\bLOCALAPPDATA=\\S", "\\$env:LOCALAPPDATA\\s*=", "\\bwinpty\\b"]
     arquivo: docs/licoes/trocar-o-localappdata-nao-esconde-o-python-do-agente.md
-total: 22
+total: 23
