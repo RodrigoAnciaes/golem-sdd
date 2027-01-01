@@ -75,6 +75,12 @@ As receitas são os recomendados do kit. Cada linha escrita no `golem.toml` vale
   Sem a linha, vale o padrão do Claude Code. A linha vai ao `AGENTS.md` do projeto: num repositório
   compartilhado, vale também para o agente das outras pessoas. O `sim` custa uns 80 tokens por
   conversa.
+- **`riscos`** (`avisar`, `perguntar`; fora das receitas): o que o agente faz quando o seu pedido pode
+  perder dado, quebrar o que já funciona ou abrir uma brecha de segurança. Com `avisar`, o padrão, ele faz
+  e avisa no fim, com três saídas: corrigir, deixar assim ou pedir a explicação. Com `perguntar`, ele para
+  antes de escrever. Nos testes, o Haiku não parou quando o pedido quebrava o que já funcionava (2 de 2):
+  ele fez e avisou depois. Num jogo do Roblox, as regras de `docs/regras-de-area.md` acrescentam os riscos da
+  plataforma. A linha está sempre no `AGENTS.md`, e custa uns 70 tokens por conversa.
 
 ## O que nenhuma receita corta
 
@@ -121,11 +127,13 @@ receita = "economico"            # so-eu | economico | completo
 # gancho_teto      = 2             # lições novas por ação, de 1 a 10
 # agents_teto      = 3000          # palavras do AGENTS.md antes do aviso da régua
 # emojis           = "sim"         # sim | nao (marcadores coloridos nas respostas a você)
+# riscos           = "perguntar"   # avisar (o padrão) | perguntar (para antes de um pedido com risco)
 ```
 
 ## Sem Python
 
 Escrever o `golem.toml` não precisa de Python; aplicá-lo, sim. Sem Python, a linha
-`gancho = "desligado"` vale assim mesmo: o gancho a lê em `sh` e para de avisar a cada ação. O resto
+`gancho = "desligado"` vale assim mesmo: o gancho a lê em `sh` e para de avisar a cada ação. A dos
+riscos também vale, no projeto aberto: a skill `configurar` a troca à mão no `AGENTS.md`. O resto
 da configuração fica escrito, esperando um Python para o `aplicar`. Para achar ou instalar um
 Python, peça o diagnóstico do Golem.

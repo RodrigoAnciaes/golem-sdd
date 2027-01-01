@@ -128,8 +128,9 @@ a ser cortada, e o limite de 7 regras de estilo da régua não muda.
 ## Fora de escopo
 
 - **O bloqueio por permissão** (`deny` ou `ask`): avaliado, e não entra. Ver a decisão A.
-- **O combinado que vale em todos os projetos.** Ele mora no `AGENTS.md`, que é de cada projeto. A pergunta foi à
-  conversa de estratégia; se a resposta for "em todos", a peça cabe na 6d, e esta spec não muda.
+- **O combinado que vale em todos os projetos.** Aqui ele vale só no projeto em que foi dado. A escolha entra na fase
+  6d, na mesma pergunta que oferece guardar. O autor do kit, em 2027-01-01: "Se é uma coisa só desse projeto ou se é
+  uma regra geral."; e, a "A escolha 'só neste projeto ou em todos' entra na fase 6d?", "Sim, na 6d".
 - **As regras de estilo combinadas em conversa, sem código pronto.** Também com a conversa de estratégia (6c ou 6d). Se
   vierem para cá, entram como um grupo novo, com nova aprovação.
 - **O pedido que contraria um ADR.** Com o `AGENTS.md` de hoje no contexto, o Haiku avisou em 2 de 2 sessões; com uma

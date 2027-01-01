@@ -10,21 +10,21 @@ fase, aprovado com a spec. Em cada grupo, as `refs:` das lições que a régua a
 
 **Reaproveita:** o caminho da chave `emojis` no `golem.py`, na `configurar` e nos testes.
 
-- [ ] `.claude/golem.py`: a chave em `VALORES`, o padrão `avisar`, a linha no `bloco()` e a origem "o padrão" no `onde`.
+- [x] `.claude/golem.py`: a chave em `VALORES`, o padrão `avisar`, a linha no `bloco()` e a origem "o padrão" no `onde`.
   Ela não entra em `FORA_DAS_RECEITAS`, que proíbe a linha no `golem.toml` do projeto (`golem.py:203`).
-- [ ] `test_golem.py`:
+- [x] `test_golem.py`:
   - sem a linha, o bloco diz `avisar` nas três receitas; com `perguntar`, a outra linha; valor errado falha com o número
     da linha;
   - o central chega a todos, o projeto vale por cima, e o `onde` diz a origem;
   - o teto do bloco passa a 1.500, com os dois valores da `riscos` nas combinações;
   - as duas linhas escritas na `configurar` são iguais às do `bloco()`;
   - a configuração inteira da `economico` (`test_golem.py:60`) ganha a chave.
-- [ ] `templates/AGENTS.md` e `AGENTS.md`: o bloco refeito pelo `aplicar`.
-- [ ] `templates/roblox/regras-de-area.md`: as sete regras e a introdução; e a ref da lição que cita essa introdução.
-- [ ] Um teste das regras do Roblox: nenhuma diz "avisar e deixar", e cada uma das sete aponta para a linha "Riscos".
-- [ ] `configurar/SKILL.md`: a quarta pergunta, a linha no arquivo e as duas linhas por extenso, para trocar ou acrescentar à
+- [x] `templates/AGENTS.md` e `AGENTS.md`: o bloco refeito pelo `aplicar`.
+- [x] `templates/roblox/regras-de-area.md`: as sete regras e a introdução; e a ref da lição que cita essa introdução.
+- [x] Um teste das regras do Roblox: nenhuma diz "avisar e deixar", e cada uma das sete aponta para a linha "Riscos".
+- [x] `configurar/SKILL.md`: a quarta pergunta, a linha no arquivo e as duas linhas por extenso, para trocar ou acrescentar à
   mão sem Python.
-- [ ] `docs/guia-configuracao.md` e `docs/guia-roblox.md`.
+- [x] `docs/guia-configuracao.md` e `docs/guia-roblox.md`.
 
 ## G2 — Os combinados (R3, R4, R5, R9)
 
@@ -65,3 +65,5 @@ dois `AGENTS.md`.
 
 | Data | O que mudou | Quem decidiu e por quê |
 |---|---|---|
+| 2027-01-01 | O critério das regras do Roblox conta `siga a linha "Riscos"`, e não `linha "Riscos"`: a introdução do arquivo também cita a linha, e a conta dava 8. | O agente, pelo validador do G1: o erro era do critério, e as sete regras estão certas. |
+| 2027-01-01 | O combinado "em todos os projetos" sai do "a responder": entra na 6d. | O autor do kit: "Sim, na 6d". |

@@ -60,7 +60,7 @@ def test_sem_golem_toml_vale_a_economico(tmp_path):
                  "modelo_revisor": "sonnet", "validador": "nunca", "modelo_validador": "opus",
                  "guardiao": "nunca", "parar_a_cada_parte": "sempre", "conversas": "uma",
                  "gancho": "ligado", "gancho_teto": 2, "agents_teto": 3000,
-                 "projetos_para_terceiros": "nao"}
+                 "projetos_para_terceiros": "nao", "riscos": "avisar"}
 
 
 def test_linha_vale_mais_que_a_receita(tmp_path):
@@ -78,16 +78,17 @@ def test_linha_vale_mais_que_a_receita(tmp_path):
     # conta no Windows. O teto 10 é o de dois dígitos. A linha dos emojis fica fora da conta: só a tem
     # quem a pediu, e o texto dela está preso em test_cada_resposta_poe_a_sua_linha_e_so_ela.
     maior = 0
-    for receita, (rev, val, gua), (m_rev, m_val), quando, gancho, conversas in itertools.product(
+    for receita, (rev, val, gua), (m_rev, m_val), quando, gancho, conversas, riscos in itertools.product(
             golem.RECEITAS, itertools.product(golem.ETAPA, repeat=3),
             itertools.product(golem.MODELOS, repeat=2), golem.VALORES["revisor_quando"],
-            golem.VALORES["gancho"], golem.VALORES["conversas"]):
+            golem.VALORES["gancho"], golem.VALORES["conversas"],
+            golem.VALORES["riscos"]):
         c = {"receita": receita, **golem.RECEITAS[receita], "revisor": rev, "validador": val,
              "guardiao": gua, "modelo_revisor": m_rev, "modelo_validador": m_val,
              "revisor_quando": quando, "gancho": gancho, "conversas": conversas,
-             "gancho_teto": 10}
+             "gancho_teto": 10, "riscos": riscos}
         maior = max(maior, len(golem.bloco(c).replace("\n", "\r\n").encode("utf-8")))
-    assert maior <= 1200, maior
+    assert maior <= 1500, maior
 
 
 def test_chave_repetida_vale_a_ultima():
@@ -688,6 +689,85 @@ def test_o_onde_diz_os_emojis_nos_tres_estados(plugin, copia_do_kit):
                        capture_output=True, text=True, encoding="utf-8", cwd=copia_do_kit,
                        env=plugin.env)
     assert "emojis: sem resposta (o padrão do Claude Code)" in r.stdout, r.stdout
+
+
+# ------------------------------------------- os riscos: avisar ou perguntar (fase 6c)
+
+# Os textos do R1 da fase 6c, por extenso: foram medidos assim, com o Claude.
+AVISAR = (
+    '- **Riscos:** avisar: o pedido perde dado, quebra o que funciona ou abre uma brecha? Faça-o e'
+    ' avise no fim da mensagem, com três saídas: corrigir, deixar assim, me explica (você explica o risco).')
+PERGUNTAR = (
+    '- **Riscos:** perguntar: o pedido perde dado, quebra o que funciona ou abre uma brecha? Pare'
+    ' antes de escrever e pergunte, com três saídas: corrigir, fazer assim mesmo, me explica '
+    '(você explica o risco). Vale também onde uma regra de área diz "avisar e deixar".')
+
+
+def _linhas_de_riscos(pasta: Path) -> list:
+    texto = (pasta / "AGENTS.md").read_text(encoding="utf-8")
+    return [l for l in texto.splitlines() if l.startswith("- **Riscos:**")]
+
+
+@pytest.mark.parametrize("receita", list(golem.RECEITAS))
+def test_sem_a_linha_os_riscos_valem_avisar_em_toda_receita(tmp_path, receita):
+    escrever(tmp_path, f'receita = "{receita}"\n')
+    c = golem.configuracao(tmp_path)
+    assert c["riscos"] == "avisar"
+    assert [l for l in golem.bloco(c).splitlines() if "**Riscos:**" in l] == [AVISAR]
+
+
+def test_com_perguntar_so_a_linha_dos_riscos_muda(tmp_path):
+    antes = golem.bloco(golem.configuracao(tmp_path)).splitlines()
+    escrever(tmp_path, 'riscos = "perguntar"\n')
+    depois = golem.bloco(golem.configuracao(tmp_path)).splitlines()
+    assert [PERGUNTAR if l == AVISAR else l for l in antes] == depois
+
+
+def test_outro_valor_de_riscos_falha_com_o_numero_da_linha():
+    erro = erro_de('receita = "economico"\nriscos = "talvez"\n')
+    assert "golem.toml:2" in erro and "avisar, perguntar" in erro, erro
+
+
+def test_os_riscos_do_central_chegam_a_todos_e_os_do_projeto_valem_por_cima(plugin, tmp_path):
+    def riscos(**kw):
+        r = plugin.rodar("golem.py", "onde", **kw)
+        assert r.returncode == 0, r.stdout + r.stderr
+        return [l.strip() for l in r.stdout.splitlines() if l.strip().startswith("riscos:")]
+
+    outro = tmp_path / "outro"
+    outro.mkdir()
+    for pasta in (plugin.projeto, outro):
+        (pasta / "AGENTS.md").write_text("# Regras\n", encoding="utf-8")
+        assert plugin.rodar("golem.py", "registrar", str(pasta)).returncode == 0
+    assert riscos() == ["riscos: avisar (o padrão)"]
+    escrever(plugin.central, 'riscos = "perguntar"\n')
+    escrever(outro, 'riscos = "avisar"\n')
+    r = plugin.rodar("golem.py", "aplicar", "--todos")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert _linhas_de_riscos(plugin.projeto) == [PERGUNTAR]
+    assert _linhas_de_riscos(outro) == [AVISAR]
+    assert riscos() == ["riscos: perguntar (do central)"]
+    assert riscos(cwd=outro) == ["riscos: avisar (deste projeto)"]
+
+
+def test_a_configurar_traz_as_duas_linhas_para_trocar_a_mao():
+    """Sem Python, o `aplicar` não roda: a skill traz as linhas que ele escreveria."""
+    skill = (RAIZ / ".claude" / "skills" / "configurar" / "SKILL.md").read_text(encoding="utf-8")
+    linhas = [l.strip() for l in skill.splitlines()]
+    for valor in golem.VALORES["riscos"]:
+        linha = next(l for l in golem.bloco({**golem.RECEITAS["economico"], "receita": "economico",
+                                             "riscos": valor}).splitlines() if "**Riscos:**" in l)
+        assert linha in linhas, linha
+
+
+def test_as_regras_do_roblox_apontam_para_a_linha_dos_riscos():
+    """O que fazer diante do risco é da chave `riscos`: a regra só diz qual é o risco."""
+    texto = (RAIZ / "templates" / "roblox" / "regras-de-area.md").read_text(encoding="utf-8")
+    regras = [" ".join(r.split()) for r in texto.split("\n## Regra ")[1:]]
+    assert len(regras) == 7
+    for regra in regras:
+        assert 'siga a linha "Riscos" do `AGENTS.md`' in regra, regra[:60]
+    assert "avisar e deixar" not in " ".join(texto.lower().split())
 
 
 @pytest.fixture

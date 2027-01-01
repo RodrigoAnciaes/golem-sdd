@@ -81,6 +81,7 @@ Receita `completo`; o guia é `docs/guia-configuracao.md`.
 - **Parar a cada parte:** nunca: siga grupo a grupo.
 - **Conversas:** os papéis de `docs/operacao-das-conversas.md`.
 - **Gancho das lições:** ligado, até 4 lições novas por ação.
+- **Riscos:** avisar: o pedido perde dado, quebra o que funciona ou abre uma brecha? Faça-o e avise no fim da mensagem, com três saídas: corrigir, deixar assim, me explica (você explica o risco).
 <!-- golem:fim -->
 
 ---

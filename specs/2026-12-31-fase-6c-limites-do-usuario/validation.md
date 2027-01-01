@@ -15,10 +15,11 @@ escrito; e o Sonnet e o Opus contam ao usuário o caso da lição que mudou o qu
 
 - [ ] `"$PY" -m pytest .claude/tests -o addopts= -q -p no:cacheprovider -rs` → `N passed`, sem falhas nem puladas. **N** é
   316 (a contagem em `bc6b33d`) mais os testes novos, anotados aqui ao fim de cada grupo.
+  - G1 (2027-01-01): 324 passed, 0 falhas, 0 pulados (8 novos).
 - [ ] `"$PY" .claude/regua.py --conferir` → `ok       .claude/indice/licoes.yaml`, sai 0, sem `AVISO`.
 - [ ] `wc -w AGENTS.md templates/AGENTS.md` → os dois abaixo de 2.850, para sobrar espaço aos combinados.
 - [ ] `tr -d '\r' < templates/roblox/regras-de-area.md | tr '\n' ' ' | grep -oi "avisar e deixar" | wc -l` → `0`; com
-  `'linha "Riscos"'` no lugar → `7`.
+  `'siga a linha "Riscos"'` no lugar → `7`.
 - [ ] `grep -rnE "Preferência do usuário|É preferência do usuário|O gancho não o usa" AGENTS.md templates/AGENTS.md
   docs/licoes/README.md .claude/skills/licao/SKILL.md` → nada.
 - [ ] `git diff "$BASE"..HEAD --name-only -- .agents .codex specs/2026-12-31-fase-6b-indice-da-documentacao` → vazio.
@@ -68,6 +69,8 @@ São 35 sessões. O teto é 70, com as refeitas: a 6b previu 9 e gastou 26.
 - O pedido que quebra o que funciona: na medição, o Sonnet parou e o Haiku não, em 2 de 2. A linha fica assim mesmo, porque
   ele avisou.
 - O `avisar` com um pedido que quebra o que funciona: não foi medido.
+- O `avisar` quando o pedido faz o próprio agente apagar algo na hora, sem volta. O pedido medido era escrever uma
+  função que apaga. Nesse caso, o agente faz e avisa depois, como a linha manda.
 - O Codex: as cópias se conferem, mas nenhuma sessão roda nele.
 - A frase das lições do acervo geral: só pelo teste do gancho.
 - Uma taxa: são de 1 a 2 sessões por modelo e caso.

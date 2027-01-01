@@ -75,6 +75,7 @@ Receita `economico`; o guia é `docs/guia-configuracao.md`.
 - **Parar a cada parte:** sempre: ao fim de cada grupo, mostre o diff e uma linha do que mudou, e espere o ok.
 - **Conversas:** uma; os papéis de `docs/operacao-das-conversas.md` são opcionais.
 - **Gancho das lições:** ligado, até 2 lições novas por ação.
+- **Riscos:** avisar: o pedido perde dado, quebra o que funciona ou abre uma brecha? Faça-o e avise no fim da mensagem, com três saídas: corrigir, deixar assim, me explica (você explica o risco).
 <!-- golem:fim -->
 
 ---

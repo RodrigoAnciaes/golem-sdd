@@ -1,6 +1,6 @@
 ---
 name: configurar
-description: Configura como o Golem trabalha neste projeto e quanto ele gasta. Pergunta com botões a receita (so-eu, economico ou completo), o revisor, se a implementação para a cada parte e se as respostas trazem emojis, escreve o golem.toml e roda o golem aplicar. Use quando o usuário disser "configurar o Golem", "mudar a receita", "quero gastar menos", "não quero o revisor", "parar a cada parte", "quero respostas com emojis", "tire a minha escolha dos emojis" ou invocar /configurar.
+description: Configura como o Golem trabalha neste projeto e quanto ele gasta. Pergunta com botões a receita (so-eu, economico ou completo), o revisor, se a implementação para a cada parte, se as respostas trazem emojis e o que fazer diante de um risco, escreve o golem.toml e roda o golem aplicar. Use quando o usuário disser "configurar o Golem", "mudar a receita", "quero gastar menos", "não quero o revisor", "parar a cada parte", "quero respostas com emojis", "tire a minha escolha dos emojis", "quero que o Golem pergunte antes quando houver risco" ou invocar /configurar.
 license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/RodrigoAnciaes/golem-sdd (texto em .claude/LICENSE)"
 ---
 
@@ -9,8 +9,8 @@ license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/R
 **Lê:** o `golem.toml` da raiz (no Golem central, também o do central), se existir, e a linha
 `python` do `golem.local.toml`.
 **Escreve:** o `golem.toml` da raiz (no Golem central, o do central, que vale em todos os projetos). Pelo `aplicar`, escreve também o bloco "Como o Golem trabalha
-aqui" do `AGENTS.md` e o `model:` dos agentes `revisor` e `validador`. Sem Python, com o modo sem
-Python aceito, troca à mão só a linha do gancho nesse bloco.
+aqui" do `AGENTS.md` e o `model:` dos agentes `revisor` e `validador`. Sem Python, troca à mão
+nesse bloco só a linha "Riscos" e, com o modo sem Python aceito, a do gancho.
 **Decide:** nada sozinha. Pergunta, mostra o arquivo e só grava depois do ok. O commit é do
 usuário.
 
@@ -48,14 +48,14 @@ texto da primeira pergunta em qual dos dois arquivos vai gravar e que ele pode r
 projeto". Sem nenhum dos dois, vale a receita `economico`.
 
 **Num projeto registrado, nunca na pasta do central** (ali o `golem.toml` é o próprio central): se o
-`golem.toml` do projeto já tem a linha `receita`, `revisor`, `parar_a_cada_parte` ou `emojis`, ela ganha
-da do central. Siga como no "só neste projeto", e diga isso na primeira pergunta. Se ele pedir "em todos",
+`golem.toml` do projeto já tem a linha `receita`, `revisor`, `parar_a_cada_parte`, `emojis` ou `riscos`,
+ela ganha da do central. Siga como no "só neste projeto", e diga isso na primeira pergunta. Se ele pedir "em todos",
 grave no central e diga, na pergunta de gravar, que linhas deste projeto continuam valendo aqui.
 
 Se o arquivo existe, ponha-o inteiro no texto da primeira pergunta do passo 2: um texto à parte,
 entre a leitura e a pergunta, se perde (lição `o-aviso-entre-duas-perguntas-fica-no-raciocinio`).
 As linhas das chaves que esta skill não pergunta (todas, menos
-`receita`, `revisor`, `parar_a_cada_parte` e `emojis`) ficam como estão.
+`receita`, `revisor`, `parar_a_cada_parte`, `emojis` e `riscos`) ficam como estão.
 
 A linha `emojis` vale já nas mensagens desta skill: a pasta do central não tem `AGENTS.md` que a traga.
 Com `"sim"`, use marcadores (✅ feito, ❌ falhou, ⚠️ atenção, 💡 recomendação, ❓ espera resposta), um
@@ -65,7 +65,7 @@ sempre. A resposta nova, do passo 2, já vale na mensagem final.
 ## 2. Perguntar
 
 Pergunte com botões (no Claude Code, a ferramenta de pergunta), em duas chamadas: primeiro a
-receita, sozinha; depois as outras três, já sabendo a receita. Onde não houver botões, faça em texto
+receita, sozinha; depois as outras quatro, já sabendo a receita. Onde não houver botões, faça em texto
 numerado. Cada opção tem um rótulo curto ("Sempre") e o resto na descrição. A recomendada vem
 primeiro.
 
@@ -101,8 +101,13 @@ Diga o valor por extenso e de qual receita ele vem, pela tabela do guia.
 4. **"Como você prefere as respostas?"**, com "Com marcadores coloridos (✅ ⚠️ 💡)" e "Só texto". Os
    rótulos são esses, inteiros, com os três marcadores no primeiro. Nenhuma é recomendada: é gosto. Na
    descrição das duas: "Só nas respostas a você; nunca em código, commits nem arquivos."
+5. **"Quando o seu pedido tiver um risco (perder dado, quebrar o que já funciona ou abrir uma brecha de
+   segurança), o que o Golem faz?"**
+   - "Faz e avisa (Recomendado)": faz o que você pediu e avisa no fim, com as saídas: corrigir, deixar
+     assim ou pedir a explicação;
+   - "Para e pergunta antes": não escreve nada até você responder.
 
-Se já há uma linha `revisor`, `parar_a_cada_parte` ou `emojis`, ponha "(o atual)" no fim do rótulo do valor que
+Se já há uma linha `revisor`, `parar_a_cada_parte`, `emojis` ou `riscos`, ponha "(o atual)" no fim do rótulo do valor que
 vale agora (a linha do projeto ganha da do central). Não há opção "manter": o valor atual já é uma das
 opções.
 
@@ -118,8 +123,12 @@ Escreva a `receita` e só as linhas que diferem dela: o `revisor`, se a resposta
 valor da receita; o `parar_a_cada_parte` (`sempre` para sim, `nunca` para não), pela mesma regra.
 Uma linha `revisor` ou `parar_a_cada_parte` que já existia sai quando a resposta é o valor da
 receita. A `emojis` não vem da receita: escreva sempre a linha, `"sim"` (com marcadores) ou `"nao"` (só
-texto). Com o "só neste projeto", compare cada uma das quatro, também a `receita`, com o que valeria sem ela,
-que é a linha do central, se há, e só depois a receita (sem nenhuma, a `economico`): escreva a que for
+texto). A `riscos` também não vem da receita, mas tem um padrão, `"avisar"`: escreva a linha só para
+`"perguntar"` ("Para e pergunta antes"), e tire a que existia quando a resposta é o padrão.
+A exceção é o "só neste projeto": com `"perguntar"` no central, "Faz e avisa" grava `riscos = "avisar"`.
+Com o "só neste projeto", compare cada uma das cinco, também a `receita`, com o que valeria sem ela,
+que é a linha do central, se há, e só depois a receita (sem nenhuma, a `economico`) ou o padrão da
+`riscos`: escreva a que for
 diferente, e tire a que for igual.
 Mantenha as linhas das outras chaves e os comentários que já existiam. A tabela das receitas está no
 guia.
@@ -141,7 +150,7 @@ dentro do texto da própria pergunta, porque um texto à parte, antes dela, se p
    vale agora, venha da linha ou da receita (no "em todos", o que vale pelo central). Sem nome de chave. Por exemplo:
    - "O revisor: hoje roda uma vez por fase → passa a não rodar";
    - "As respostas: hoje com marcadores coloridos → passam a só texto" (sem a linha `emojis`, o "hoje" é
-     "do jeito padrão do Claude Code");
+     "do jeito padrão do Claude Code"; sem a `riscos`, "faz e avisa");
 2. **onde grava e para quem vale:** o caminho inteiro do `golem.toml`, e "vale nos seus N projetos" (as
    linhas do `projetos.md` do central; sem nenhuma, "nos projetos que você registrar") ou "só neste
    projeto";
@@ -176,16 +185,27 @@ o caminho que o primeiro a passar imprime (o `sys.executable`), e não o nome do
 **Sem nenhum Python:** faça a pergunta do Python da skill `diagnostico`, passos 2 a 6, sem a oferta
 do modo sem Python do passo 6 (ela vem aqui, uma vez só). Se ainda não houver Python:
 - o `golem.toml` fica escrito;
+- a escolha dos riscos não espera o `aplicar`: no bloco do `AGENTS.md` do projeto aberto, troque à mão a
+  linha "Riscos" pela do valor que vale ali (a do projeto ganha da do central), uma destas duas, que são as
+  que o `aplicar` gera. Se o bloco é de antes dela, acrescente-a depois da linha do gancho. Na pasta do
+  central não há `AGENTS.md`: não crie um, e diga que a escolha só chega aos projetos com o `aplicar`.
+
+  ```markdown
+  - **Riscos:** avisar: o pedido perde dado, quebra o que funciona ou abre uma brecha? Faça-o e avise no fim da mensagem, com três saídas: corrigir, deixar assim, me explica (você explica o risco).
+  - **Riscos:** perguntar: o pedido perde dado, quebra o que funciona ou abre uma brecha? Pare antes de escrever e pergunte, com três saídas: corrigir, fazer assim mesmo, me explica (você explica o risco). Vale também onde uma regra de área diz "avisar e deixar".
+  ```
+
 - ofereça o modo sem Python, com botões ("Desligar o gancho das lições?", sim ou não), e ponha no
-  texto da própria pergunta que o `aplicar` fica pendente e que o bloco do `AGENTS.md` continua com
-  a configuração anterior até o `aplicar` rodar numa máquina com Python. Com o sim,
+  texto da própria pergunta que o `aplicar` fica pendente e que o resto do bloco do `AGENTS.md` continua
+  com a configuração anterior até o `aplicar` rodar numa máquina com Python. Com o sim,
   ponha `gancho = "desligado"` no `golem.toml`. Isso vale já, sem Python: o gancho para de avisar a
   cada ação, e as lições e as regras de área passam a ser buscadas à mão (`docs/licoes/` e
   `docs/regras-de-area.md`). Troque também, à mão, no
   bloco do `AGENTS.md`, só a linha do gancho pela que o `aplicar` gera (o texto está no passo 6 da
   skill `diagnostico`): sem isso, o bloco continua dizendo "ligado" a cada turno;
-- feche com o que mudou, onde gravou e como voltar, como no passo 5, e diga que o `AGENTS.md` ainda tem a
-  configuração anterior.
+- feche com o que mudou, onde gravou (também o `AGENTS.md`, se trocou uma linha dele: o commit é do
+  usuário) e como voltar, como no passo 5. Diga que vale numa conversa nova e que o resto do
+  bloco do `AGENTS.md` (e, no central, o dos outros projetos) ainda tem a configuração anterior.
 
 ## 5. Aplicar
 

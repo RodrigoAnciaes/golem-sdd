@@ -110,11 +110,15 @@ VALORES = {
     "agents_teto": None,  # um inteiro de 1 em diante
     "projetos_para_terceiros": ("sim", "nao"),
     "emojis": ("sim", "nao"),  # sem a linha, sem resposta: vale o padrão do Claude Code
+    "riscos": ("avisar", "perguntar"),
 }
 # As chaves que não dependem da receita, com o valor sem a linha. A `projetos_para_terceiros` é a
 # resposta da pergunta geral do registro (fase 4b), e só se lê do golem.toml do central. A `emojis`
 # fica fora daqui de propósito: ela vale também no projeto e, sem a linha, não tem valor.
 FORA_DAS_RECEITAS = {"projetos_para_terceiros": "nao"}
+# A `riscos` também não vem da receita (é o quanto o usuário quer ser interrompido, e não o quanto
+# quer gastar), mas vale no projeto e no central, com este valor sem a linha.
+RISCOS_PADRAO = "avisar"
 
 # Os recomendados do kit (docs/guia-configuracao.md mostra esta tabela).
 RECEITAS = {
@@ -219,8 +223,8 @@ def configuracao(raiz: Path = RAIZ) -> dict:
     """
     do_central, do_projeto = niveis(raiz)
     receita = do_projeto.get("receita", do_central.get("receita", PADRAO))
-    return {**FORA_DAS_RECEITAS, **RECEITAS[receita], **do_central, **do_projeto,
-            "receita": receita}
+    return {**FORA_DAS_RECEITAS, "riscos": RISCOS_PADRAO, **RECEITAS[receita], **do_central,
+            **do_projeto, "receita": receita}
 
 
 def teto_do_gancho(raiz: Path = RAIZ) -> int:
@@ -250,6 +254,21 @@ def _etapa(valor: str, quando: str, o_que: str) -> str:
 
 def _modelo(valor: str) -> str:
     return " Modelo: o da conversa." if valor == "inherit" else f" Modelo `{valor}`."
+
+
+# A linha "Riscos" do bloco. As duas estão também na skill `configurar`, para a troca à mão sem
+# Python: mudou aqui, muda lá (um teste confere).
+RISCOS = {
+    "avisar":
+        "- **Riscos:** avisar: o pedido perde dado, quebra o que funciona ou abre uma brecha? "
+        "Faça-o e avise no fim da mensagem, com três saídas: corrigir, deixar assim, me explica "
+        "(você explica o risco).",
+    "perguntar":
+        "- **Riscos:** perguntar: o pedido perde dado, quebra o que funciona ou abre uma brecha? "
+        "Pare antes de escrever e pergunte, com três saídas: corrigir, fazer assim mesmo, me "
+        "explica (você explica o risco). Vale também onde uma regra de área diz \"avisar e "
+        "deixar\".",
+}
 
 
 def bloco(c: dict, plugin: bool = False) -> str:
@@ -286,6 +305,7 @@ def bloco(c: dict, plugin: bool = False) -> str:
             f"ligado, até {c['gancho_teto']} lições novas por ação." if c["gancho"] == "ligado"
             else "desligado: antes de editar ou rodar algo, procure o nome dele em `docs/licoes/` "
                  "e leia o `docs/regras-de-area.md`, se existir."),
+        RISCOS[c["riscos"]],
     ]
     if c.get("emojis") == "sim":
         linhas.append(
@@ -619,7 +639,8 @@ def onde(raiz: Path = RAIZ) -> int:
         elif chave in do_central:
             origem = "do central"
         else:
-            origem = "o padrão" if chave == "receita" or chave in FORA_DAS_RECEITAS else "da receita"
+            origem = ("o padrão" if chave in ("receita", "riscos", *FORA_DAS_RECEITAS)
+                      else "da receita")
         print(f"  {chave}: {cfg[chave]} ({origem})")
     return 0
 
