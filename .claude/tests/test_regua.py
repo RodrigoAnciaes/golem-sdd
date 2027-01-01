@@ -484,8 +484,11 @@ def test_as_refs_das_licoes_do_kit_estao_em_dia(regua):
 
 
 def test_toda_licao_do_kit_traz_a_origem_kit(regua):
-    """A marca que cala o arquivo ausente na cópia do projeto. Lição nova no kit leva `origem: kit`."""
-    sem = [a.name for a in regua.arquivos_de_licao(todos=True)
+    """A marca que cala o arquivo ausente na cópia do projeto, e que faz o agente contar o caso como
+    sendo do kit. Lição nova no kit leva `origem: kit`, também as que vão só ao projeto do Roblox."""
+    do_roblox = sorted((RAIZ / "templates" / "roblox" / "licoes").glob("*.md"))
+    assert do_roblox
+    sem = [a.name for a in [*regua.arquivos_de_licao(todos=True), *do_roblox]
            if regua.campo(regua.ler(a), "origem") != "kit"]
     assert sem == [], f"ponha `origem: kit` no frontmatter (logo abaixo do `tipo:`): {sem}"
 

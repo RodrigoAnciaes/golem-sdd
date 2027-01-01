@@ -3,8 +3,8 @@
 
 É um gancho PreToolUse do agente (Claude Code ou Codex). Lê o JSON da ferramenta no stdin, decide
 a área pelo caminho do arquivo ou pelo comando, testa os `gatilhos:` de cada lição contra a ação,
-e devolve em `additionalContext` o id e a seção "Como perceber da próxima vez" das lições
-escolhidas.
+e devolve em `additionalContext` o id, o caso (o `gatilho:`, no singular) e a seção "Como perceber
+da próxima vez" das lições escolhidas, com a frase que pede ao agente para contar o caso ao usuário.
 
 As entradas que ele entende:
 - Claude Code: `tool_input.file_path` (Edit, Write) ou `tool_input.command` (Bash, PowerShell);
@@ -33,8 +33,9 @@ Como escolhe:
    cada ação da mesma área, e o agente para de ler. O teto (`teto_do_gancho`) vale sobre o que
    é NOVO: a ação seguinte na mesma área entrega as próximas, até esgotar.
 5. O sinal sai **inteiro**. Truncar entrega meia verdade, e o agente completa de memória. Quem corta
-   é o agente: acima de 10.000 bytes, o texto abre com um aviso que manda ler o arquivo em que o
-   agente salvou o texto inteiro (`LIMITE_DO_AGENTE`).
+   é o agente: acima de 10.000 bytes, saem primeiro os casos e a frase deles; se ainda passa, o
+   texto abre com um aviso que manda ler o arquivo em que o agente salvou o texto inteiro
+   (`LIMITE_DO_AGENTE`).
 
 Dois acervos (fase 4b): o do projeto, em `docs/licoes/` da raiz, e, só no modo plugin (o kit tem
 `.claude-plugin/plugin.json` e a raiz é outra pasta), o acervo geral do Golem central, em
@@ -721,9 +722,23 @@ def aviso_defasado(faltam, geral) -> str:
             f"({', '.join(faltam)}). Elas chegam mesmo assim, lidas do Markdown. {regerar}")
 
 
-def _itens(entregar) -> list:
+def o_caso(ident: str, licoes: Path) -> tuple:
+    """O que vai em volta do tipo de uma lição: `do kit, ` antes, e o caso (o `gatilho:`) depois."""
+    arq = licoes / f"{ident}.md"
+    if not arq.is_file():
+        return "", ""
+    texto = arq.read_text(encoding="utf-8", errors="ignore")
+    caso = campo(texto, "gatilho").replace('\\"', '"')
+    return ("do kit, " if campo(texto, "origem") == "kit" else "",
+            f"; o caso: {caso}" if caso else "")
+
+
+def _itens(entregar, com_caso: bool) -> list:
     linhas = []
     for ident, _area, tipo, licoes in entregar:
+        if com_caso:
+            antes, depois = o_caso(ident, licoes)
+            tipo = f"{antes}{tipo}{depois}"
         sinal = sinal_de(ident, licoes)
         if not sinal:
             linhas.append(f"- **{ident}** ({tipo})")
@@ -751,8 +766,16 @@ FRASE_DO_GOSTO = (
     "pedir diferente, faça o que ele pediu e avise no fim da parte, com três saídas: corrigir, "
     "deixar assim, me explica.")
 
+# O que fazer com o caso de cada lição. Foi medida assim, com o Claude (a spec da fase 6c).
+FRASE_DO_CASO = (
+    "Se uma destas lições mudar o que você faz agora, conte o caso ao usuário no fim do turno, numa "
+    "linha, em palavras simples e sem o nome da lição: \"Da outra vez, <o que aconteceu>; por isso, "
+    "<o que você fez diferente>.\" Da marcada `do kit`, que não foi neste projeto, comece por \"Uma "
+    "lição do Golem:\".")
+FRASE_DO_CASO_GERAL = " Das do acervo geral, por \"Uma lição de outro projeto:\"."
 
-def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None) -> None:
+
+def _montar(areas, avisos, regras_novas, entregar, restantes, geral, com_caso: bool) -> str:
     linhas = []
     for aviso in avisos:
         linhas.append(aviso)
@@ -780,7 +803,7 @@ def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None)
             f"(docs/licoes/ — armadilhas registradas neste projeto):"
         )
         linhas.append("")
-        linhas.extend(_itens(do_projeto))
+        linhas.extend(_itens(do_projeto, com_caso))
     if gerais:
         if do_projeto:
             linhas.append("")
@@ -790,7 +813,7 @@ def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None)
             f"no Golem central):"
         )
         linhas.append("")
-        linhas.extend(_itens(gerais))
+        linhas.extend(_itens(gerais, com_caso))
     if entregar and restantes:
         # Com ações paralelas este número é aproximado; a entrega em si é exata.
         onde = "docs/licoes/<id>.md" if geral is None else "o <id>.md na pasta de cada bloco"
@@ -798,8 +821,18 @@ def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None)
             f"- (+{restantes} ainda não vistas nessa área: chegam na próxima ação que a "
             f"tocar, ou leia {onde})"
         )
+    if entregar and com_caso:
+        linhas.append("")
+        linhas.append(FRASE_DO_CASO + (FRASE_DO_CASO_GERAL if gerais else ""))
+    return "\n".join(linhas)
 
-    texto = "\n".join(linhas)
+
+def entregar_saida(areas, avisos, regras_novas, entregar, restantes, geral=None) -> None:
+    partes = (areas, avisos, regras_novas, entregar, restantes, geral)
+    texto = _montar(*partes, com_caso=True)
+    if len(texto.encode("utf-8")) > LIMITE_DO_AGENTE:
+        # O caso serve à conversa, e o sinal, à ação: falta espaço, sai o caso.
+        texto = _montar(*partes, com_caso=False)
     if len(texto.encode("utf-8")) > LIMITE_DO_AGENTE:
         # No topo, para caber na prévia que o agente mostra. O `saved to:` é como os dois agentes
         # apresentam o caminho do arquivo.

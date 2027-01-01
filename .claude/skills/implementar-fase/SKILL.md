@@ -102,10 +102,11 @@ Na etapa 3, a linha leva a parte, com o nome dela, e o "Depois" muda:
   erro.
 - **Fim de grupo também não é PR pronto.** Com grupo pela frente, o PR fica em rascunho.
 - **Só toque no que a fase pede.** Achou problema fora do escopo? Na primeira que servir: urgente,
-  à GER; armadilha que cumpre um dos quatro motivos da regra 7, lição na hora (skill `licao`); afeta
-  uma frente em andamento, à GER; o resto, uma linha em "Depois (não planejado)" do
-  `specs/roadmap.md`, ou no lugar que `docs/operacao-das-conversas.md` indicar. Registre, siga a
-  fase e cite o registro na mensagem final.
+  à GER; armadilha que cumpre um dos quatro motivos da regra 7, lição (skill `licao`): com os papéis, na
+  hora; sem eles, a oferta de guardá-la vai na mensagem que termina o turno (com o parar a cada parte, a
+  do fim da parte); afeta uma frente em andamento, à GER; o resto, uma linha em
+  "Depois (não planejado)" do `specs/roadmap.md`, ou no lugar que `docs/operacao-das-conversas.md`
+  indicar. Registre, siga a fase e cite o registro na mensagem final.
 - **O usuário pediu algo fora do estilo aprovado** (as regras de `tipo: gosto`)? Faça como ele pediu e
   anote na hora, na tabela "Alterações de escopo durante a fase" do `plan.md`, com as palavras dele; no
   formato curto, sem `plan.md`, nas Decisões do `requirements.md`. O revisor não vê a conversa: sem a

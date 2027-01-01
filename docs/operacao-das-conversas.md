@@ -15,6 +15,7 @@ leia ali "o usuário leva à GER" (ou "à EST").
 
 A memória do agente guarda o que é sobre o usuário e o estado do dia. **A regra de fluxo mora
 aqui.** Quando as duas divergirem, este documento manda, e quem notar corrige a memória.
+Os limites que o usuário dá também não vão à memória: ficam nos "Combinados" do `AGENTS.md`.
 
 ---
 
@@ -342,7 +343,8 @@ Defeito ou limitação achado fora da tarefa: a primeira que servir.
 
 1. **Está no escopo:** corrija ali mesmo.
 2. **Urgente** (produção, perda de dado, segurança, custo disparando): direto à GER.
-3. **Armadilha** que cumpre um dos quatro motivos da regra 7 do `AGENTS.md`: vira lição na hora.
+3. **Armadilha** que cumpre um dos quatro motivos da regra 7 do `AGENTS.md`: vira lição. Com os papéis,
+   na hora; sem eles, a skill `licao` oferece antes.
 4. **Afeta uma frente em andamento:** à GER.
 5. **O resto:** um arquivo curto na caixa de achados (<< ex.: `achados/entrada/` >>), com onde,
    o quê, a evidência, o impacto e o tamanho; a tarefa segue. A EST tria a caixa com o usuário de

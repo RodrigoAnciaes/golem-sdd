@@ -79,6 +79,9 @@ Percorra `specs/AAAA-MM-DD-<<nome>>/validation.md` item por item.
     e, depois,
     `New-Item -ItemType Directory -Force "$HOME\.golem" | Out-Null; $s = Read-Host "Cole o token" -AsSecureString; Set-Content -NoNewline -Encoding Ascii "$HOME\.golem\token-claude" ([Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)))`.
     No Git Bash: `mkdir -p ~/.golem && read -rsp 'Cole o token: ' t && echo && printf '%s' "$t" > ~/.golem/token-claude`.
+  - O projeto de teste fica fora da pasta de rascunho da sessão (`…/claude/…/scratchpad`): dali o Claude
+    Code não carrega o `CLAUDE.md`, e o agente age sem as regras do projeto. Rode com
+    `--debug-file <arquivo>` e confira que ele não traz `not loading` para o `CLAUDE.md`.
   - Uma rodada não prova comportamento do agente: o critério de comportamento pede duas.
   - Sem o CLI do Claude Code (no Codex, por exemplo), o item vai ao usuário, como as verificações
     manuais pelo usuário.

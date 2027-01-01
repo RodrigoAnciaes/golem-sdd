@@ -1,6 +1,6 @@
 ---
 name: licao
-description: Registra uma armadilha técnica ou erro de diagnóstico em docs/licoes/, no formato do projeto, e regera o índice das lições. Use quando uma hipótese sua foi refutada por evidência, uma premissa do projeto se revelou falsa, um defeito custou mais de uma rodada para diagnosticar, ou o usuário corrigiu um entendimento seu — e também quando ele disser "registre essa lição", "isso vale uma lição" ou invocar /licao.
+description: Oferece ao usuário guardar uma armadilha técnica ou erro de diagnóstico e, com o sim, registra a lição em docs/licoes/, no formato do projeto, e regera o índice das lições. Use quando uma hipótese sua foi refutada por evidência, uma premissa do projeto se revelou falsa, um defeito custou mais de uma rodada para diagnosticar, ou o usuário corrigiu um entendimento seu — e também quando ele disser "registre essa lição", "isso vale uma lição" ou invocar /licao.
 license: "MIT. © 2026 Rodrigo Anciães Patelli. Golem SDD, https://github.com/RodrigoAnciaes/golem-sdd (texto em .claude/LICENSE)"
 ---
 
@@ -32,6 +32,23 @@ Os quatro motivos, e só eles:
 
 Escrever demais estraga o acervo. Na dúvida, não escreva.
 
+## Oferecer, antes de guardar
+
+É lição? Pergunte antes de escrever qualquer arquivo, com botões (onde não houver, em texto numerado). O
+caso vai no texto da própria pergunta, em palavras simples, sem nome de arquivo nem termo que o usuário
+não conheça:
+
+- **"Aprendi uma coisa: <o que se achava>, e na verdade <o que é>. Guardo como lição, para não repetir?"**
+  - "Guardar (Recomendado)";
+  - "Não guardar".
+
+A oferta vai no fim da parte ou do turno, e não para o trabalho no meio. Com o "Não guardar", nada se
+escreve, e o mesmo caso não se oferece de novo.
+
+**Registre direto, sem a pergunta, em dois casos:** o usuário já pediu a lição; ou o projeto trabalha com os
+papéis (o bloco "Como o Golem trabalha aqui" do `AGENTS.md` diz "Conversas: os papéis de
+`docs/operacao-das-conversas.md`").
+
 ## 1. Conferir se já existe
 
 ```bash
@@ -59,7 +76,7 @@ data: AAAA-MM-DD
 area: <uma das áreas listadas no README>
 tipo: premissa-falsa | armadilha | erro-de-diagnostico | custo-escondido
 custo: "uma linha: tempo, rodada, deploy, dinheiro"
-gatilho: "em que circunstância apareceu"
+gatilho: "o caso, numa linha: o que aconteceu, em palavras simples"
 refs:                                 # entre aspas simples, como os gatilhos
   - 'caminho/do/arquivo.py:123 `def a_funcao_citada`'
 gatilhos:                             # opcional: em que ação o gancho entrega
@@ -99,8 +116,10 @@ Regras de escrita:
 
 Os nomes se parecem; o papel não.
 
-- **`gatilho:`** (singular, obrigatório na prática): a **circunstância**, em prosa, em que a
-  armadilha apareceu. É para quem lê a lição. O gancho não o usa.
+- **`gatilho:`** (singular, obrigatório na prática): o **caso**, em prosa: o que aconteceu, e em que
+  circunstância. O gancho o entrega com a lição, para o agente contá-lo ao usuário ("Da outra vez, …; por
+  isso, …"). Escreva-o numa linha, em palavras que ele entenda sem abrir a lição: "o total da venda saiu
+  sem o desconto, porque a função já arredondava", e não "chamar calc_total() duas vezes".
 - **`gatilhos:`** (plural, opcional): a lista de **expressões regulares** que dizem **em que ação**
   o gancho entrega a lição. Cada uma é testada, sem diferenciar maiúsculas, contra o caminho do
   arquivo que o agente vai editar e contra o comando que ele vai rodar; basta uma casar. Sem
@@ -114,7 +133,7 @@ Os nomes se parecem; o papel não.
   - O detalhe está em `docs/licoes/README.md`, "`gatilhos:` — em que ação a lição chega".
 
 E nenhum dos dois é um dos **quatro motivos** (o que justifica escrever a lição, acima): os motivos
-decidem **se** a lição existe; o `gatilho:` conta **onde** ela nasceu; os `gatilhos:` decidem
+decidem **se** a lição existe; o `gatilho:` conta **o que** aconteceu; os `gatilhos:` decidem
 **quando** ela chega.
 
 ## 3. Propagar, se for o caso
@@ -148,7 +167,9 @@ decidem **se** a lição existe; o `gatilho:` conta **onde** ela nasceu; os `gat
   O `AGENTS.md` tem teto de palavras (`agents_teto`, no `golem.toml`), e a régua avisa quando ele
   passa.
 - **Contradiz uma spec ou um ADR?** Diga ao usuário. Não corrija spec fechada por conta própria.
-- **É preferência do usuário ou estado do projeto?** Não é lição: vai para a memória do agente.
+- **É um limite que o usuário deu** ("nunca apague sem me perguntar")? Não é lição: ofereça gravá-lo nos
+  "Combinados" do `AGENTS.md`. O gosto de código vai à skill `estilo`; outra preferência e o estado do
+  projeto, à memória do agente.
 
 ## 4. Regerar o índice: sem isto o gancho avisa em toda sessão
 

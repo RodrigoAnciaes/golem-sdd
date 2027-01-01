@@ -27,8 +27,9 @@ Por que isso importa com agentes:
 - **O agente faz mais do que o pedido.** Uma spec com "fora de escopo" e uma regra de simplicidade
   seguram o código no tamanho do problema.
 - **Os erros se repetem.** Uma armadilha descoberta numa semana volta na outra, em outra conversa.
-  O kit registra cada uma como **lição** e a entrega ao agente na hora em que ele está prestes a
-  cair nela de novo.
+  O kit oferece guardar cada uma como **lição** e a entrega ao agente na hora em que ele está prestes a
+  cair nela de novo. Se ela muda o que ele faz, ele costuma contar a você o que
+  aconteceu da outra vez.
 
 ## O fluxo
 
@@ -134,8 +135,10 @@ você registra. Os seus outros projetos não mudam. A configuração também se 
 5. **Opcional: configure o Golem.** Sem configuração, vale a receita `economico`: um revisor por
    fase, e a implementação para a cada parte para o seu ok. Para mudar, abra o Claude Code no
    `~/Golem` (ou num projeto) e peça "configurar o Golem": a resposta vale para todos os projetos, salvo
-   se você disser "só neste projeto" ou se o projeto já tiver a configuração dele. É ali também que se muda a escolha das respostas com emojis ou só
-   texto. Antes de gravar, o Golem mostra o que muda e, depois, como voltar. As receitas e o
+   se você disser "só neste projeto" ou se o projeto já tiver a configuração dele. É ali também
+   que se escolhem as respostas com emojis ou só texto e o que o agente faz diante de um risco (avisa ou
+   pergunta antes). Dentro de um projeto, ele pergunta também que limites deixar combinados, como "não
+   apagar arquivo sem me perguntar": esses valem só naquele projeto. Antes de gravar, o Golem mostra o que muda e, depois, como voltar. As receitas e o
    que cada uma custa estão em `docs/guia-configuracao.md`.
 
 ## Registrar um projeto
@@ -335,8 +338,8 @@ Code. No Codex, você repassa as mensagens à mão, como no terminal (abaixo).
   WSL ou ponha o `sh.exe` do Git for Windows no PATH.
 - **Tamanho:** os dois agentes cortam o texto longo do gancho e guardam o inteiro num arquivo: o Claude
   Code acima de 10.000 caracteres, o Codex acima de uns 2.500 tokens. Quando as regras e as lições de
-  uma ação passam de 10.000 bytes, o texto abre com um aviso que manda o agente ler esse arquivo. É uma
-  leitura a mais: mantenha a regra de área e o "Como perceber" curtos, como o modelo pede.
+  uma ação passam de 10.000 bytes, sai primeiro o caso de cada lição; se ainda passam, o texto abre com um
+  aviso que manda o agente ler esse arquivo. É uma leitura a mais: mantenha a regra de área e o "Como perceber" curtos, como o modelo pede.
 
 ## Começar
 

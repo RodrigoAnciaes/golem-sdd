@@ -53,8 +53,8 @@ ela não faz:
 - troque o bloco "Comandos reais" do `AGENTS.md` pelo `templates/roblox/comandos-reais.md`;
 - copie `templates/roblox/tech-stack.md` para `specs/tech-stack.md` e ajuste ao seu jogo;
 - copie as lições de `templates/roblox/licoes/` para `docs/licoes/`, e o
-  `templates/roblox/regras-de-area.md` para `docs/regras-de-area.md` (os riscos do Roblox, que o
-  agente avisa quando o seu pedido bate num deles);
+  `templates/roblox/regras-de-area.md` para `docs/regras-de-area.md` (os riscos do Roblox: quando o
+  seu pedido bate num deles, o agente avisa ou pergunta antes, como você escolher em "configurar o Golem");
 - rode `git add docs/licoes docs/regras-de-area.md` e depois a régua (`python .claude/regua.py
   --gerar`): o gancho lê as lições pelo índice, a régua só indexa o que o git conhece, e uma lição copiada sem
   esses dois passos chega lida do Markdown, mas com o aviso de índice defasado em toda sessão.

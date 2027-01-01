@@ -34,7 +34,9 @@ em que ação a lição chega):
 4. **o usuário corrigiu** um entendimento seu.
 
 Se você não consegue escrever a seção "O que se achava", não é lição: é documentação, e o lugar
-dela é outro. Preferência do usuário e estado do projeto vão para a memória do agente.
+dela é outro. O limite que o usuário dá ("nunca apague sem me perguntar") vai aos "Combinados" do
+`AGENTS.md`, com o sim dele; o gosto de código, à skill `estilo`; outra preferência e o estado do
+projeto, à memória do agente.
 
 ## Atualizar em vez de criar
 
@@ -59,7 +61,7 @@ data: AAAA-MM-DD                      # quando foi descoberta
 area: codigo                          # codigo | deploy | contrato | processo
 tipo: armadilha                       # premissa-falsa | armadilha | erro-de-diagnostico | custo-escondido
 custo: "uma linha: tempo, rodadas, deploy, dinheiro"
-gatilho: "em que circunstância apareceu"
+gatilho: "o caso, numa linha: o que aconteceu, em palavras simples"
 refs:                                 # o caminho, a linha e, entre crases, um trecho dela
   - 'caminho/do/arquivo.py:123 `def a_funcao_citada`'
   - 'specs/AAAA-MM-DD-nome/validation.md'
@@ -77,12 +79,14 @@ gatilhos:                             # opcional: em que ação o gancho entrega
 A terceira seção é a que dá valor ao acervo. "Tome cuidado" não serve; serve *"a lista de horários
 vem vazia só para os médicos cujo expediente passa da meia-noite"*.
 
-Os dois campos de nome parecido: **`gatilho:`** (singular) é a circunstância, em prosa, em que a
-armadilha apareceu, para quem lê; **`gatilhos:`** (plural, opcional) é a lista de expressões
+Os dois campos de nome parecido: **`gatilho:`** (singular) é o caso, em prosa: o que aconteceu, e em que
+circunstância. O gancho o entrega com a lição, e pede ao agente que o conte ao usuário, em palavras simples;
+**`gatilhos:`** (plural, opcional) é a lista de expressões
 regulares que dizem ao gancho em que ação entregar a lição (abaixo).
 
 As lições de `docs/licoes/` que vêm com o kit trazem também **`origem: kit`**, logo abaixo do
-`tipo:`. Não ponha esse campo nas suas: numa lição do kit, a régua não avisa da ref a um arquivo que
+`tipo:`. Não ponha esse campo nas suas: com ele, o agente conta o caso como "Uma lição do Golem", e não
+como algo que aconteceu no seu projeto. E, numa lição do kit, a régua não avisa da ref a um arquivo que
 não existe, porque o projeto recebe as lições do kit, e não os testes e as specs que elas citam. (No
 repositório do próprio kit é o contrário: toda lição leva o campo, e um teste confere.)
 
@@ -116,8 +120,10 @@ para todos os projetos.
 ## Como o gancho entrega as lições
 
 O gancho do kit (`.claude/hooks/`) roda antes de uma ação do agente (editar ou escrever um arquivo,
-rodar um comando) e põe no contexto o "Como perceber da próxima vez" das lições que importam para
-aquela ação. Ele não lê os arquivos de lição um a um: lê o **índice** que a régua gera
+rodar um comando) e põe no contexto o caso (o `gatilho:`) e o "Como perceber da próxima vez" das lições
+que importam para aquela ação. Uma frase pede ao agente que conte o caso ao usuário, numa linha, se a
+lição mudar o que ele faz. Quando o texto todo passa de 10.000 bytes, os casos saem primeiro. Para escolher, o gancho não lê
+os arquivos de lição um a um: lê o **índice** que a régua gera
 (`.claude/indice/licoes.yaml`) e confere, pelos nomes em `docs/licoes/`, se falta alguma lição nele.
 Por isso, **depois de criar ou editar uma lição, rode:**
 

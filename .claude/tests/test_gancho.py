@@ -1454,7 +1454,7 @@ def test_geral_chega_no_bloco_dele_com_o_sinal_do_geral(plugin, sessao):
     assert ids_de(texto) == ["so-no-geral"]
     assert GERAL in texto and (plugin.central / "docs" / "licoes").as_posix() in texto
     assert "armadilhas que valem para todo projeto" in texto, texto
-    assert "neste projeto" not in texto, "a geral não é do projeto"
+    assert "armadilhas registradas neste projeto" not in texto, "a geral não é do projeto"
     assert "sinal de so-no-geral" in texto
 
 
@@ -1547,9 +1547,13 @@ def test_sete_regras_de_gosto_cabem_com_o_roblox(plugin, sessao, gancho, regua):
     for raiz, ident in ((plugin.projeto, maiores[0]), (plugin.central, maiores[1]),
                         (plugin.central, "z-por-vir")):
         arq = escrever_licao(raiz, ident, r"'loja\.luau$'")
-        sinal = sinais.get(ident, "x")
-        arq.write_text(arq.read_text(encoding="utf-8").replace(f"sinal de {ident}.", sinal),
-                       encoding="utf-8")
+        texto = arq.read_text(encoding="utf-8").replace(f"sinal de {ident}.", sinais.get(ident, "x"))
+        if ident in sinais:     # com o caso e a origem reais, que entram na conta da entrega
+            real = (pasta / f"{ident}.md").read_text(encoding="utf-8")
+            caso = re.search(r"^gatilho: .*$", real, re.M).group(0)
+            assert "\norigem: kit\n" in real
+            texto = texto.replace('gatilho: "x"', "origem: kit\n" + caso)
+        arq.write_text(texto, encoding="utf-8")
     for pasta_do_indice in (plugin.projeto, plugin.central):
         subprocess.run(["git", "add", "-A", "docs"], cwd=plugin.projeto, check=True,
                        capture_output=True)
@@ -1561,6 +1565,94 @@ def test_sete_regras_de_gosto_cabem_com_o_roblox(plugin, sessao, gancho, regua):
     assert texto.count("**Regra ") == ultimo + regua.REGRAS_DE_GOSTO and GOSTO in texto
     assert all(sinais[i].splitlines()[0] in texto for i in maiores), "a lição saiu sem o sinal real"
     assert AVISO_DE_CORTE not in texto, len(texto.encode("utf-8"))
+
+
+# ------------------------------------------- o caso da lição, contado ao usuário (fase 6c)
+
+# O texto do R7 da fase 6c, por extenso: foi medido assim, com o Claude.
+CASO = (
+    'Se uma destas lições mudar o que você faz agora, conte o caso ao usuário no fim do turno, numa '
+    'linha, em palavras simples e sem o nome da lição: "Da outra vez, <o que aconteceu>; por isso, '
+    '<o que você fez diferente>." Da marcada `do kit`, que não foi neste projeto, comece por "Uma '
+    'lição do Golem:".')
+CASO_GERAL = ' Das do acervo geral, por "Uma lição de outro projeto:".'
+
+
+def _com_o_caso(raiz: Path, ident: str, caso: str, antes: str = "") -> None:
+    """A lição de teste com o `gatilho:` dado ('' tira a linha) e mais linhas de frontmatter."""
+    arq = raiz / "docs" / "licoes" / f"{ident}.md"
+    linha = f"gatilho: {caso}\n" if caso else ""
+    arq.write_text(arq.read_text(encoding="utf-8").replace('gatilho: "x"\n', antes + linha),
+                   encoding="utf-8")
+
+
+def test_a_licao_traz_o_caso_e_a_frase_uma_vez(plugin, sessao):
+    escrever_licao(plugin.projeto, "do-kit")
+    _com_o_caso(plugin.projeto, "do-kit", '"o `git push` com \\"aspas\\" travou"', "origem: kit\n")
+    _com_o_caso(plugin.projeto, "licao-do-projeto", '"o total saiu sem o desconto"')
+    linhas = _no_projeto(plugin, sessao, "pytest -q").splitlines()
+    assert ("- **licao-do-projeto** (armadilha; o caso: o total saiu sem o desconto): "
+            "sinal de licao-do-projeto.") in linhas
+    assert ('- **do-kit** (do kit, armadilha; o caso: o `git push` com "aspas" travou): '
+            "sinal de do-kit.") in linhas
+    assert linhas.count(CASO) == 1 and linhas[-2:] == ["", CASO]
+
+
+def test_sem_gatilho_a_linha_da_licao_sai_como_antes(plugin, sessao):
+    _com_o_caso(plugin.projeto, "licao-do-projeto", "")
+    texto = _no_projeto(plugin, sessao, "pytest -q")
+    assert "- **licao-do-projeto** (armadilha): sinal de licao-do-projeto." in texto.splitlines()
+
+
+def test_so_com_regras_a_frase_do_caso_nao_sai(plugin, sessao):
+    (plugin.projeto / "docs" / "regras-de-area.md").write_text(
+        "## Regra 1 — Curta\nareas: deploy\n\nFaça assim.\n", encoding="utf-8")
+    texto = _no_projeto(plugin, sessao, "docker ps")
+    assert "**Regra 1 — Curta**" in texto and ids_de(texto) == []
+    assert "conte o caso" not in texto
+
+
+def test_com_licao_do_geral_a_frase_diz_de_outro_projeto(plugin, sessao):
+    _geral(plugin, ("so-no-geral", r"'\bcomando-geral\b'"))
+    linhas = _no_projeto(plugin, sessao, "comando-geral").splitlines()
+    assert "- **so-no-geral** (armadilha; o caso: x): sinal de so-no-geral." in linhas
+    assert linhas[-1] == CASO + CASO_GERAL
+
+
+@pytest.mark.parametrize("a_mais", [0, 1])
+def test_sem_espaco_o_caso_e_o_primeiro_a_sair(plugin, tmp_path, gancho, a_mais):
+    """O que cabe sem o caso não passa a ser cortado por causa dele. Com o caso, a entrega vai até
+    o limite, e um byte a mais o tira dos dois acervos, com a frase."""
+    _geral(plugin, ("so-no-geral", r"'\bpytest\b'"))
+
+    def entregar(tamanho_da_regra: int) -> str:
+        (plugin.projeto / "docs" / "regras-de-area.md").write_text(
+            "## Regra 1 — Longa\nareas: deploy\n\n" + "x" * tamanho_da_regra + "\n", encoding="utf-8")
+        sessao = tmp_path / f"sessao-{tamanho_da_regra}"
+        sessao.mkdir()
+        return _no_projeto(plugin, sessao, "docker ps && pytest -q")
+
+    curta = entregar(5_000)
+    assert curta.endswith(CASO + CASO_GERAL)
+    texto = entregar(5_000 + gancho.LIMITE_DO_AGENTE - len(curta.encode("utf-8")) + a_mais)
+    assert AVISO_DE_CORTE not in texto
+    if a_mais:
+        assert "- **licao-do-projeto** (armadilha): sinal de licao-do-projeto." in texto.splitlines()
+        assert "- **so-no-geral** (armadilha): sinal de so-no-geral." in texto.splitlines()
+        assert "conte o caso" not in texto
+    else:
+        assert len(texto.encode("utf-8")) == gancho.LIMITE_DO_AGENTE
+        assert texto.count("; o caso: x)") == 2 and texto.endswith(CASO + CASO_GERAL)
+
+
+def test_a_licao_apagada_ainda_no_indice_nao_cala_as_outras(plugin, sessao):
+    escrever_licao(plugin.projeto, "apagada")
+    subprocess.run(["git", "add", "docs"], cwd=plugin.projeto, check=True, capture_output=True)
+    assert plugin.rodar("regua.py", "--gerar").returncode == 0
+    (plugin.projeto / "docs" / "licoes" / "apagada.md").unlink()
+    linhas = _no_projeto(plugin, sessao, "pytest -q").splitlines()
+    assert "- **apagada** (armadilha)" in linhas
+    assert "- **licao-do-projeto** (armadilha; o caso: x): sinal de licao-do-projeto." in linhas
 
 
 def test_no_teto_o_projeto_vem_antes_e_a_geral_na_acao_seguinte(plugin, sessao):

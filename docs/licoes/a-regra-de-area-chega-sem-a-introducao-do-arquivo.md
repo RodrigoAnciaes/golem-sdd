@@ -7,7 +7,7 @@ origem: kit
 custo: "a rodada A da conferência 4 da verificação manual 1 da fase 2 sem o \"me explica\", e as rodadas seguintes até provar o conserto (E e F)"
 gatilho: "escrever uma regra de área que se apoia num texto da introdução do docs/regras-de-area.md (o modelo templates/roblox/regras-de-area.md da fase 2)"
 refs:
-  - "templates/roblox/regras-de-area.md (a introdução \"Avisar e deixar\" e o fim de cada regra)"
+  - "templates/roblox/regras-de-area.md (o fim de cada regra; a introdução \"Avisar e deixar\" saiu na fase 6c)"
   - ".claude/hooks/licoes_relevantes.py (a docstring: o bloco `## Regra N` é o que se entrega)"
 gatilhos:
   - '\bregras-de-area\.md$'
@@ -26,6 +26,7 @@ explica". Com cada regra nomeando as três saídas, as rodadas E e F trouxeram a
 
 **Como perceber da próxima vez:**
 1. Uma regra de área que diz "as três saídas", "o formato acima" ou "como na introdução": o que ela
-   cita não chega com ela. Cada `## Regra N` precisa se bastar.
+   cita não chega com ela. Cada `## Regra N` precisa se bastar, ou
+   apontar para o `AGENTS.md`, que está sempre no contexto.
 2. Um agente que segue a regra pela metade (faz o aviso, mas com outras palavras) é o sinal de que
    faltou na regra o pedaço que ficou fora do bloco.
